@@ -1,0 +1,66 @@
+{
+ "chain": {
+  "type": "bridge_8lvl_detail_29",
+  "pitch_m": 24.76,
+  "plate_top_m": 1.15,
+  "plate_offset_m": [
+   0.064,
+   0.001
+  ],
+  "bearing_m": 8,
+  "centre_x_m": 0.73,
+  "rails": true,
+  "rail_types": [
+   "bridge_fence_8lvl_1",
+   "bridge_fence_8lvl_1"
+  ],
+  "rail_offset_m": 9.85,
+  "why": "as Los Alamos (\ud83d\udcc42b): detail_29 has health 0 and a passmaker",
+  "rail_why": "20 Nov: bridge_fence_8lvl_2 is a damaged fence (post missing, top rail sagging); alternating 1/2 broke every other panel"
+ },
+ "foot_piece": "bridge_8lvl_detail_16",
+ "pieces": {
+  "bridge_8lvl_detail_29": {
+   "pitch_m": 24.76,
+   "plate_top_m": 1.15,
+   "centre_x_m": 0.73,
+   "centre_y_m": 0.0,
+   "rails": true,
+   "rail_offset_m": 9.85,
+   "mesh_width_m": 19.9
+  },
+  "bridge_8lvl_detail_16": {
+   "pitch_m": 102.82,
+   "plate_top_m": 9.49,
+   "centre_x_m": 0.01,
+   "centre_y_m": -0.44,
+   "rails": false,
+   "why": "19 Nov user: Walnut St is a footbridge, use a narrower deck: 102.8 x 13.8 m mesh, walkable plate 105.3 x 10.5 at z 9.42, health 0, own parapets",
+   "mesh_width_m": 13.84
+  }
+ },
+ "tilt_quat": "z,y,x,w;-1,1,-1",
+ "allow_tilt": true,
+ "tilt_why": "20 Nov tdf_tilt2 (user screenshot): z,y,x,w;-1,1,-1 gives a seamless incline; the other reading saw-tooths. Tilt loads once a .path exists.",
+ "abutment": {
+  "type": "bridge_8lvl_detail_17",
+  "thick_m": 3.36,
+  "width_m": 13.37,
+  "height_m": 5.79,
+  "centre": [
+   -0.61,
+   -0.97
+  ],
+  "why": "20 Nov user: walls where a road runs under a deck end (bridge_ends.py); stock concrete block 3.4 x 13.4 x 5.8 m, 243 stock placements"
+ },
+ "models": {
+  "bridge_8lvl_1_3": {
+   "length_m": 61.74,
+   "width_m": 18.76,
+   "top_m": 9.35,
+   "opening_m": 16.0,
+   "underside_m": 6.4,
+   "why": "21 Nov: Oklahoma (8th_mission) overpass, one stock model = deck + two solid 23 m abutments with stepped planters, 16 m opening, deck top 9.35 m over its base (\ud83d\udcc42b)"
+  }
+ }
+}

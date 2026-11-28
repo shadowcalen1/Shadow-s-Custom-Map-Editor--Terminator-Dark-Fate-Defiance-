@@ -1,0 +1,2841 @@
+[
+{
+"name": "curbs_2_b",
+"type": "curbs_2_b",
+"length_m": 1.09,
+"census_m": 1.09,
+"uses": 89678,
+"maps": 69,
+"stops": [],
+"breakable": false,
+"kerb": true,
+"thumb": true
+},
+{
+"name": "curbs_2_a",
+"type": "curbs_2_a",
+"length_m": 1.14,
+"census_m": 1.14,
+"uses": 40738,
+"maps": 65,
+"stops": [],
+"breakable": false,
+"kerb": true,
+"thumb": true
+},
+{
+"name": "curbs_small",
+"type": "curbs_small",
+"length_m": 9.88,
+"census_m": 9.88,
+"uses": 11317,
+"maps": 69,
+"stops": [],
+"breakable": false,
+"kerb": true,
+"thumb": true
+},
+{
+"name": "curbs_middle",
+"type": "curbs_middle",
+"length_m": 17.57,
+"census_m": 17.57,
+"uses": 2772,
+"maps": 60,
+"stops": [],
+"breakable": false,
+"kerb": true,
+"thumb": true
+},
+{
+"name": "fencechainlink",
+"type": "fencechainlink",
+"length_m": 4.14,
+"census_m": 4.18,
+"uses": 2075,
+"maps": 64,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_1_2",
+"type": "gardian_wire_1_2",
+"length_m": 4.14,
+"census_m": 4.18,
+"uses": 2045,
+"maps": 72,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_1_1",
+"type": "gardian_wire_1_1",
+"length_m": 3.66,
+"census_m": 3.66,
+"uses": 2032,
+"maps": 68,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "curbs_2_a_burn",
+"type": "curbs_2_a_burn",
+"length_m": 1.09,
+"census_m": 1.24,
+"uses": 1862,
+"maps": 8,
+"stops": [],
+"breakable": false,
+"kerb": true,
+"thumb": true
+},
+{
+"name": "curbs_long",
+"type": "curbs_long",
+"length_m": 27.44,
+"census_m": 27.44,
+"uses": 1491,
+"maps": 59,
+"stops": [],
+"breakable": false,
+"kerb": true,
+"thumb": true
+},
+{
+"name": "gardian_wire_2_2",
+"type": "gardian_wire_2_2",
+"length_m": 8.33,
+"census_m": 8.41,
+"uses": 1082,
+"maps": 28,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "curbs_1_b",
+"type": "curbs_1_b",
+"length_m": 0.59,
+"census_m": 0.59,
+"uses": 1080,
+"maps": 8,
+"stops": [],
+"breakable": false,
+"kerb": true,
+"thumb": true
+},
+{
+"name": "gardian_wire_1_3",
+"type": "gardian_wire_1_3",
+"length_m": 4.16,
+"census_m": 4.17,
+"uses": 935,
+"maps": 66,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gate_6lvl_end_2",
+"type": "gate_6lvl_end_2",
+"length_m": 1.94,
+"census_m": 1.93,
+"uses": 929,
+"maps": 19,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_smallwood4",
+"type": "gardennew_smallwood4",
+"length_m": 3.52,
+"census_m": 3.52,
+"uses": 900,
+"maps": 36,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_4",
+"type": "gardian_wire_4",
+"length_m": 4.33,
+"census_m": 4.27,
+"uses": 840,
+"maps": 29,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_6",
+"type": "gardian_wire_6",
+"length_m": 4.33,
+"census_m": 4.24,
+"uses": 839,
+"maps": 26,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian20",
+"type": "gardian20",
+"length_m": 4.0,
+"census_m": 4.0,
+"uses": 803,
+"maps": 44,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian12",
+"type": "gardian12",
+"length_m": 5.67,
+"census_m": 5.67,
+"uses": 785,
+"maps": 33,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "small_gardian_wire_3",
+"type": "small_gardian_wire_3",
+"length_m": 5.82,
+"census_m": 5.82,
+"uses": 705,
+"maps": 7,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian10",
+"type": "gardian10",
+"length_m": 3.57,
+"census_m": 3.57,
+"uses": 692,
+"maps": 22,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "curbs_1_a",
+"type": "curbs_1_a",
+"length_m": 0.52,
+"census_m": 0.52,
+"uses": 681,
+"maps": 6,
+"stops": [],
+"breakable": false,
+"kerb": true,
+"thumb": true
+},
+{
+"name": "gardian18",
+"type": "gardian18",
+"length_m": 4.01,
+"census_m": 4.01,
+"uses": 680,
+"maps": 44,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian19",
+"type": "gardian19",
+"length_m": 4.0,
+"census_m": 4.0,
+"uses": 645,
+"maps": 36,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian13",
+"type": "gardian13",
+"length_m": 5.67,
+"census_m": 5.67,
+"uses": 610,
+"maps": 33,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_2",
+"type": "gardian_wire_2",
+"length_m": 4.36,
+"census_m": 4.22,
+"uses": 594,
+"maps": 29,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "6lvl_props_6",
+"type": "6lvl_props_6",
+"length_m": 5.32,
+"census_m": 5.32,
+"uses": 570,
+"maps": 16,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_smallwood5",
+"type": "gardennew_smallwood5",
+"length_m": 3.52,
+"census_m": 3.53,
+"uses": 482,
+"maps": 29,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_villa_2_fence_1",
+"type": "tm_bld_mx_villa_2_fence_1",
+"length_m": 3.0,
+"census_m": 3.0,
+"uses": 472,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian11",
+"type": "gardian11",
+"length_m": 3.52,
+"census_m": 3.52,
+"uses": 462,
+"maps": 26,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian9",
+"type": "gardian9",
+"length_m": 3.52,
+"census_m": 3.52,
+"uses": 440,
+"maps": 22,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian14",
+"type": "gardian14",
+"length_m": 5.51,
+"census_m": 5.51,
+"uses": 439,
+"maps": 34,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian17",
+"type": "gardian17",
+"length_m": 4.23,
+"census_m": 4.23,
+"uses": 430,
+"maps": 37,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_5",
+"type": "gardian_wire_5",
+"length_m": 4.38,
+"census_m": 4.34,
+"uses": 420,
+"maps": 23,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_smallwood",
+"type": "gardennew_smallwood",
+"length_m": 3.57,
+"census_m": 3.57,
+"uses": 412,
+"maps": 40,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gate_6lvl_end_1",
+"type": "gate_6lvl_end_1",
+"length_m": 1.88,
+"census_m": 1.89,
+"uses": 394,
+"maps": 13,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_smallwood2",
+"type": "gardennew_smallwood2",
+"length_m": 3.56,
+"census_m": 3.57,
+"uses": 394,
+"maps": 29,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian6",
+"type": "gardian6",
+"length_m": 4.17,
+"census_m": 4.18,
+"uses": 381,
+"maps": 25,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_3",
+"type": "gardian_wire_3",
+"length_m": 4.33,
+"census_m": 4.2,
+"uses": 377,
+"maps": 29,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian16",
+"type": "gardian16",
+"length_m": 5.56,
+"census_m": 5.56,
+"uses": 374,
+"maps": 34,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "6lvl_props_3",
+"type": "6lvl_props_3",
+"length_m": 5.02,
+"census_m": 5.01,
+"uses": 358,
+"maps": 10,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "wire_fence_1",
+"type": "wire_fence_1",
+"length_m": 10.88,
+"census_m": 10.88,
+"uses": 351,
+"maps": 18,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_horsehouse_1",
+"type": "fence_horsehouse_1",
+"length_m": 11.56,
+"census_m": 11.56,
+"uses": 332,
+"maps": 13,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_2_3",
+"type": "gardian_wire_2_3",
+"length_m": 8.33,
+"census_m": 8.41,
+"uses": 303,
+"maps": 30,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_smallwood3",
+"type": "gardennew_smallwood3",
+"length_m": 3.52,
+"census_m": 3.53,
+"uses": 298,
+"maps": 29,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "6lvl_props_8",
+"type": "6lvl_props_8",
+"length_m": 5.32,
+"census_m": 5.32,
+"uses": 292,
+"maps": 17,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_darkwood2",
+"type": "gardennew_darkwood2",
+"length_m": 4.07,
+"census_m": 4.07,
+"uses": 288,
+"maps": 25,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_7",
+"type": "gardian_wire_7",
+"length_m": 4.84,
+"census_m": 4.78,
+"uses": 285,
+"maps": 32,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_2_4",
+"type": "gardian_wire_2_4",
+"length_m": 8.33,
+"census_m": 8.41,
+"uses": 284,
+"maps": 30,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_8",
+"type": "gardian_wire_8",
+"length_m": 4.17,
+"census_m": 4.27,
+"uses": 282,
+"maps": 14,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "6lvl_props_9",
+"type": "6lvl_props_9",
+"length_m": 4.96,
+"census_m": 4.98,
+"uses": 242,
+"maps": 10,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_darkwood1",
+"type": "gardennew_darkwood1",
+"length_m": 4.04,
+"census_m": 4.04,
+"uses": 235,
+"maps": 25,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_darkwood3",
+"type": "gardennew_darkwood3",
+"length_m": 4.04,
+"census_m": 4.04,
+"uses": 217,
+"maps": 25,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_horsehouse_2",
+"type": "fence_horsehouse_2",
+"length_m": 6.12,
+"census_m": 5.76,
+"uses": 216,
+"maps": 20,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "6lvl_props_7",
+"type": "6lvl_props_7",
+"length_m": 5.36,
+"census_m": 5.36,
+"uses": 215,
+"maps": 24,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian5",
+"type": "gardian5",
+"length_m": 4.04,
+"census_m": 4.04,
+"uses": 206,
+"maps": 25,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_7",
+"type": "newfence_for_8lvl_1_7",
+"length_m": 1.6,
+"census_m": 1.61,
+"uses": 198,
+"maps": 17,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_2",
+"type": "newfence_for_8lvl_1_2",
+"length_m": 3.79,
+"census_m": 3.79,
+"uses": 191,
+"maps": 13,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_6",
+"type": "newfence_for_8lvl_1_6",
+"length_m": 1.07,
+"census_m": 1.07,
+"uses": 186,
+"maps": 11,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gate_6lvl_2",
+"type": "gate_6lvl_2",
+"length_m": 5.07,
+"census_m": 5.06,
+"uses": 179,
+"maps": 20,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_5",
+"type": "newfence_for_8lvl_1_5",
+"length_m": 6.04,
+"census_m": 6.05,
+"uses": 174,
+"maps": 13,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "Barricade_1",
+"type": "Barricade_1",
+"length_m": 11.26,
+"census_m": 11.26,
+"uses": 171,
+"maps": 20,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_1",
+"type": "gardian_wire_1",
+"length_m": 4.55,
+"census_m": 4.51,
+"uses": 170,
+"maps": 29,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "west_fence_3m_1",
+"type": "west_fence_3m_1",
+"length_m": 4.0,
+"census_m": 4.06,
+"uses": 169,
+"maps": 17,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian7",
+"type": "gardian7",
+"length_m": 4.04,
+"census_m": 4.04,
+"uses": 165,
+"maps": 25,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_8",
+"type": "newfence_for_8lvl_1_8",
+"length_m": 1.13,
+"census_m": 1.12,
+"uses": 159,
+"maps": 13,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gate_6lvl_middle_1",
+"type": "gate_6lvl_middle_1",
+"length_m": 1.76,
+"census_m": 1.77,
+"uses": 158,
+"maps": 11,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_stone7",
+"type": "gardennew_stone7",
+"length_m": 4.0,
+"census_m": 4.0,
+"uses": 152,
+"maps": 28,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "lgnbs_wall_1_v2",
+"type": "lgnbs_wall_1_v2",
+"length_m": 8.03,
+"census_m": 8.01,
+"uses": 138,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "lgnbs_wall_1_v3",
+"type": "lgnbs_wall_1_v3",
+"length_m": 8.07,
+"census_m": 8.01,
+"uses": 138,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_stone4",
+"type": "gardennew_stone4",
+"length_m": 3.68,
+"census_m": 3.68,
+"uses": 131,
+"maps": 18,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_stone3",
+"type": "gardennew_stone3",
+"length_m": 4.02,
+"census_m": 4.01,
+"uses": 128,
+"maps": 22,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "lgnbs_wall_1",
+"type": "lgnbs_wall_1",
+"length_m": 8.03,
+"census_m": 8.04,
+"uses": 126,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "6lvl_props_5",
+"type": "6lvl_props_5",
+"length_m": 5.36,
+"census_m": 5.36,
+"uses": 124,
+"maps": 11,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_fence_oil_2v5",
+"type": "tm_fence_oil_2v5",
+"length_m": 6.0,
+"census_m": 6.24,
+"uses": 124,
+"maps": 15,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_stone5",
+"type": "gardennew_stone5",
+"length_m": 4.06,
+"census_m": 4.05,
+"uses": 117,
+"maps": 20,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_1_2",
+"type": "fence_for_8lvl_1_2",
+"length_m": 6.18,
+"census_m": 6.19,
+"uses": 116,
+"maps": 15,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_stone2",
+"type": "gardennew_stone2",
+"length_m": 3.54,
+"census_m": 3.54,
+"uses": 110,
+"maps": 20,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_6",
+"type": "fence_for_8lvl_6",
+"length_m": 6.13,
+"census_m": 4.99,
+"uses": 105,
+"maps": 25,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_1_6",
+"type": "fence_for_8lvl_1_6",
+"length_m": 5.72,
+"census_m": 5.72,
+"uses": 104,
+"maps": 35,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_6lvl_3",
+"type": "fence_6lvl_3",
+"length_m": 5.88,
+"census_m": 6.08,
+"uses": 102,
+"maps": 21,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_1_3",
+"type": "fence_for_8lvl_1_3",
+"length_m": 5.7,
+"census_m": 5.69,
+"uses": 102,
+"maps": 15,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_5",
+"type": "fence_for_8lvl_5",
+"length_m": 7.06,
+"census_m": 5.95,
+"uses": 99,
+"maps": 17,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_stone6",
+"type": "gardennew_stone6",
+"length_m": 3.36,
+"census_m": 3.37,
+"uses": 99,
+"maps": 20,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_4",
+"type": "newfence_for_8lvl_1_4",
+"length_m": 6.12,
+"census_m": 6.12,
+"uses": 98,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_4",
+"type": "fence_for_8lvl_4",
+"length_m": 6.48,
+"census_m": 5.3,
+"uses": 98,
+"maps": 29,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gate_6lvl_3",
+"type": "gate_6lvl_3",
+"length_m": 3.64,
+"census_m": 3.63,
+"uses": 89,
+"maps": 13,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian_wire_2_1",
+"type": "gardian_wire_2_1",
+"length_m": 8.33,
+"census_m": 8.34,
+"uses": 87,
+"maps": 11,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_1",
+"type": "newfence_for_8lvl_1_1",
+"length_m": 6.83,
+"census_m": 6.83,
+"uses": 86,
+"maps": 9,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "6lvl_props_1",
+"type": "6lvl_props_1",
+"length_m": 3.94,
+"census_m": 3.95,
+"uses": 84,
+"maps": 4,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_6_end_1",
+"type": "fence_for_8lvl_6_end_1",
+"length_m": 1.3,
+"census_m": 1.3,
+"uses": 83,
+"maps": 9,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardennew_stone1",
+"type": "gardennew_stone1",
+"length_m": 5.5,
+"census_m": 5.5,
+"uses": 82,
+"maps": 20,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_1_1",
+"type": "fence_for_8lvl_1_1",
+"length_m": 6.22,
+"census_m": 6.22,
+"uses": 79,
+"maps": 15,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian8",
+"type": "gardian8",
+"length_m": 4.04,
+"census_m": 4.04,
+"uses": 79,
+"maps": 19,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_fence_post_1",
+"type": "tm_bld_mx_fence_post_1",
+"length_m": 0.46,
+"census_m": 0.46,
+"uses": 77,
+"maps": 7,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_1_4",
+"type": "fence_for_8lvl_1_4",
+"length_m": 6.18,
+"census_m": 6.19,
+"uses": 77,
+"maps": 27,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_1",
+"type": "fence_for_8lvl_1",
+"length_m": 7.12,
+"census_m": 6.35,
+"uses": 72,
+"maps": 19,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_12",
+"type": "newfence_for_8lvl_1_12",
+"length_m": 5.3,
+"census_m": 5.3,
+"uses": 72,
+"maps": 19,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian1",
+"type": "gardian1",
+"length_m": 4.0,
+"census_m": 4.45,
+"uses": 69,
+"maps": 9,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f2_section_2",
+"type": "tm_bld_mx_f2_section_2",
+"length_m": 5.0,
+"census_m": 5.0,
+"uses": 68,
+"maps": 9,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_6lvl_1",
+"type": "fence_6lvl_1",
+"length_m": 5.92,
+"census_m": 6.92,
+"uses": 67,
+"maps": 13,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "lgnbs_wall_1_for_turret",
+"type": "lgnbs_wall_1_for_turret",
+"length_m": 7.96,
+"census_m": 7.96,
+"uses": 66,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_3",
+"type": "fence_for_8lvl_3",
+"length_m": 7.23,
+"census_m": 6.05,
+"uses": 60,
+"maps": 19,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_13",
+"type": "newfence_for_8lvl_1_13",
+"length_m": 5.96,
+"census_m": 5.95,
+"uses": 59,
+"maps": 19,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_horsehouse_5",
+"type": "fence_horsehouse_5",
+"length_m": 13.97,
+"census_m": 13.72,
+"uses": 59,
+"maps": 17,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "wall_fence_for_8lvl_1",
+"type": "wall_fence_for_8lvl_1",
+"length_m": 5.56,
+"census_m": 5.56,
+"uses": 58,
+"maps": 9,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "wall_fence_for_8lvl_5",
+"type": "wall_fence_for_8lvl_5",
+"length_m": 5.56,
+"census_m": 5.56,
+"uses": 56,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "mexican_fence_1_3",
+"type": "mexican_fence_1_3",
+"length_m": 12.16,
+"census_m": 12.15,
+"uses": 56,
+"maps": 17,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_11",
+"type": "newfence_for_8lvl_1_11",
+"length_m": 6.06,
+"census_m": 6.05,
+"uses": 55,
+"maps": 13,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_2",
+"type": "fence_for_8lvl_2",
+"length_m": 10.14,
+"census_m": 10.14,
+"uses": 55,
+"maps": 29,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_villa_2_fence_post",
+"type": "tm_bld_mx_villa_2_fence_post",
+"length_m": 0.38,
+"census_m": 0.34,
+"uses": 54,
+"maps": 4,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gate_6lvl_4",
+"type": "gate_6lvl_4",
+"length_m": 3.64,
+"census_m": 3.63,
+"uses": 52,
+"maps": 11,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_fence_oil_1v3",
+"type": "tm_fence_oil_1v3",
+"length_m": 4.12,
+"census_m": 4.4,
+"uses": 52,
+"maps": 9,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_horsehouse_6",
+"type": "fence_horsehouse_6",
+"length_m": 3.86,
+"census_m": 3.63,
+"uses": 51,
+"maps": 19,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_fence_w2",
+"type": "tm_fence_w2",
+"length_m": 4.3,
+"census_m": 4.97,
+"uses": 50,
+"maps": 8,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f2_section_1",
+"type": "tm_bld_mx_f2_section_1",
+"length_m": 5.0,
+"census_m": 5.0,
+"uses": 50,
+"maps": 9,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "benzin_barrel_1",
+"type": "benzin_barrel_1",
+"length_m": 0.9,
+"census_m": 0.89,
+"uses": 49,
+"maps": 7,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "lgnbs_wall_2",
+"type": "lgnbs_wall_2",
+"length_m": 8.25,
+"census_m": 8.01,
+"uses": 48,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_10",
+"type": "newfence_for_8lvl_1_10",
+"length_m": 6.06,
+"census_m": 6.05,
+"uses": 47,
+"maps": 13,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_horsehouse_11",
+"type": "fence_horsehouse_11",
+"length_m": 8.58,
+"census_m": 8.03,
+"uses": 46,
+"maps": 16,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_3",
+"type": "newfence_for_8lvl_1_3",
+"length_m": 6.12,
+"census_m": 6.11,
+"uses": 42,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "mexican_fence_1_2",
+"type": "mexican_fence_1_2",
+"length_m": 12.16,
+"census_m": 12.15,
+"uses": 42,
+"maps": 15,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f2_section_3",
+"type": "tm_bld_mx_f2_section_3",
+"length_m": 5.0,
+"census_m": 5.0,
+"uses": 42,
+"maps": 9,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_villa_2_gate",
+"type": "tm_bld_mx_villa_2_gate",
+"length_m": 3.0,
+"census_m": 3.0,
+"uses": 42,
+"maps": 4,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_villa_2_fence_2",
+"type": "tm_bld_mx_villa_2_fence_2",
+"length_m": 2.06,
+"census_m": 2.07,
+"uses": 42,
+"maps": 4,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "lgnbs_wall_1_damage",
+"type": "lgnbs_wall_1_damage",
+"length_m": 8.4,
+"census_m": 8.02,
+"uses": 42,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "mexican_fence_1_1",
+"type": "mexican_fence_1_1",
+"length_m": 12.16,
+"census_m": 12.15,
+"uses": 41,
+"maps": 11,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_14",
+"type": "newfence_for_8lvl_1_14",
+"length_m": 5.0,
+"census_m": 4.99,
+"uses": 40,
+"maps": 19,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "wall_fence_for_8lvl_2",
+"type": "wall_fence_for_8lvl_2",
+"length_m": 5.56,
+"census_m": 5.56,
+"uses": 36,
+"maps": 11,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_1_5",
+"type": "fence_for_8lvl_1_5",
+"length_m": 5.72,
+"census_m": 5.72,
+"uses": 36,
+"maps": 15,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_horsehouse_3",
+"type": "fence_horsehouse_3",
+"length_m": 8.22,
+"census_m": 7.97,
+"uses": 36,
+"maps": 13,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_horsehouse_4",
+"type": "fence_horsehouse_4",
+"length_m": 11.54,
+"census_m": 11.53,
+"uses": 36,
+"maps": 10,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "stone_fence_for_8lvl_2",
+"type": "stone_fence_for_8lvl_2",
+"length_m": 3.17,
+"census_m": 3.87,
+"uses": 32,
+"maps": 12,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_1_7",
+"type": "fence_for_8lvl_1_7",
+"length_m": 5.66,
+"census_m": 5.67,
+"uses": 29,
+"maps": 13,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "curbs_2_a_yellow",
+"type": "curbs_2_a_yellow",
+"length_m": 1.09,
+"census_m": 1.06,
+"uses": 29,
+"maps": 8,
+"stops": [],
+"breakable": false,
+"kerb": true,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f2_end_4",
+"type": "tm_bld_mx_f2_end_4",
+"length_m": 3.52,
+"census_m": 3.51,
+"uses": 28,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f2_section_4",
+"type": "tm_bld_mx_f2_section_4",
+"length_m": 5.0,
+"census_m": 5.0,
+"uses": 27,
+"maps": 9,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_fence_oil_2v4",
+"type": "tm_fence_oil_2v4",
+"length_m": 6.01,
+"census_m": 6.4,
+"uses": 27,
+"maps": 3,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_fence_w4",
+"type": "tm_fence_w4",
+"length_m": 4.52,
+"census_m": 4.14,
+"uses": 26,
+"maps": 8,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_6lvl_4",
+"type": "fence_6lvl_4",
+"length_m": 0.84,
+"census_m": 1.03,
+"uses": 26,
+"maps": 10,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_for_8lvl_1_8",
+"type": "fence_for_8lvl_1_8",
+"length_m": 8.93,
+"census_m": 8.93,
+"uses": 25,
+"maps": 25,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_fence_w3",
+"type": "tm_fence_w3",
+"length_m": 5.87,
+"census_m": 5.87,
+"uses": 24,
+"maps": 8,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_fence_w1",
+"type": "tm_fence_w1",
+"length_m": 4.3,
+"census_m": 5.22,
+"uses": 24,
+"maps": 8,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_fence_gate_2",
+"type": "tm_bld_mx_fence_gate_2",
+"length_m": 1.81,
+"census_m": 1.81,
+"uses": 24,
+"maps": 12,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_6lvl_2",
+"type": "fence_6lvl_2",
+"length_m": 5.88,
+"census_m": 5.95,
+"uses": 23,
+"maps": 9,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "stone_fence_for_8lvl_1_damage",
+"type": "stone_fence_for_8lvl_1_damage",
+"length_m": 4.14,
+"census_m": 4.14,
+"uses": 22,
+"maps": 8,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_fence_1d",
+"type": "tm_bld_mx_fence_1d",
+"length_m": 0.26,
+"census_m": 0.26,
+"uses": 21,
+"maps": 7,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_fence_1e",
+"type": "tm_bld_mx_fence_1e",
+"length_m": 0.26,
+"census_m": 0.26,
+"uses": 21,
+"maps": 7,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f1_section_4",
+"type": "tm_bld_mx_f1_section_4",
+"length_m": 5.0,
+"census_m": 5.0,
+"uses": 21,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "small_gardian_wire_2",
+"type": "small_gardian_wire_2",
+"length_m": 5.78,
+"census_m": 5.78,
+"uses": 20,
+"maps": 5,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "mexican_fence_1_4",
+"type": "mexican_fence_1_4",
+"length_m": 12.16,
+"census_m": 12.22,
+"uses": 19,
+"maps": 11,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_horsehouse_10",
+"type": "fence_horsehouse_10",
+"length_m": 2.39,
+"census_m": 2.39,
+"uses": 19,
+"maps": 13,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "wall_fence_for_8lvl_4",
+"type": "wall_fence_for_8lvl_4",
+"length_m": 5.56,
+"census_m": 5.56,
+"uses": 18,
+"maps": 11,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "stone_fence_for_8lvl_5",
+"type": "stone_fence_for_8lvl_5",
+"length_m": 3.08,
+"census_m": 3.28,
+"uses": 18,
+"maps": 18,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "stone_fence_for_8lvl_3",
+"type": "stone_fence_for_8lvl_3",
+"length_m": 3.17,
+"census_m": 3.23,
+"uses": 17,
+"maps": 16,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f2_section_6",
+"type": "tm_bld_mx_f2_section_6",
+"length_m": 5.0,
+"census_m": 5.0,
+"uses": 17,
+"maps": 9,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "stone_fence_for_8lvl_4_damage",
+"type": "stone_fence_for_8lvl_4_damage",
+"length_m": 0.65,
+"census_m": 0.56,
+"uses": 16,
+"maps": 10,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "stone_fence_for_8lvl_4",
+"type": "stone_fence_for_8lvl_4",
+"length_m": 3.08,
+"census_m": 3.08,
+"uses": 16,
+"maps": 16,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "stone_fence_for_8lvl_6",
+"type": "stone_fence_for_8lvl_6",
+"length_m": 4.22,
+"census_m": 4.22,
+"uses": 15,
+"maps": 5,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_fence_1c",
+"type": "tm_bld_mx_fence_1c",
+"length_m": 0.26,
+"census_m": 0.26,
+"uses": 14,
+"maps": 7,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_fence_1b",
+"type": "tm_bld_mx_fence_1b",
+"length_m": 0.26,
+"census_m": 0.26,
+"uses": 14,
+"maps": 7,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f2_section_5",
+"type": "tm_bld_mx_f2_section_5",
+"length_m": 5.0,
+"census_m": 5.63,
+"uses": 14,
+"maps": 2,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f2_end_3",
+"type": "tm_bld_mx_f2_end_3",
+"length_m": 3.0,
+"census_m": 3.0,
+"uses": 14,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "stone_fence_for_8lvl_3_damage",
+"type": "stone_fence_for_8lvl_3_damage",
+"length_m": 2.17,
+"census_m": 2.17,
+"uses": 13,
+"maps": 11,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "stone_fence_for_8lvl_2_damage",
+"type": "stone_fence_for_8lvl_2_damage",
+"length_m": 3.08,
+"census_m": 3.73,
+"uses": 13,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "6lvl_props_4",
+"type": "6lvl_props_4",
+"length_m": 0.32,
+"census_m": 0.31,
+"uses": 12,
+"maps": 4,
+"stops": [],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "bridge_fence3",
+"type": "bridge_fence3",
+"length_m": 4.9,
+"census_m": 4.67,
+"uses": 12,
+"maps": 6,
+"stops": [],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_fence_gate_1",
+"type": "tm_bld_mx_fence_gate_1",
+"length_m": 1.27,
+"census_m": 1.27,
+"uses": 11,
+"maps": 11,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian3",
+"type": "gardian3",
+"length_m": 3.29,
+"census_m": 3.95,
+"uses": 11,
+"maps": 4,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_horsehouse_8",
+"type": "fence_horsehouse_8",
+"length_m": 6.05,
+"census_m": 5.66,
+"uses": 10,
+"maps": 10,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "woodwall3",
+"type": "woodwall3",
+"length_m": 25.16,
+"census_m": 25.16,
+"uses": 10,
+"maps": 7,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "stone_fence_for_8lvl_5_damage",
+"type": "stone_fence_for_8lvl_5_damage",
+"length_m": 0.65,
+"census_m": 0.56,
+"uses": 10,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "benzin_barrel_3",
+"type": "benzin_barrel_3",
+"length_m": 9.32,
+"census_m": 9.31,
+"uses": 9,
+"maps": 9,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian15",
+"type": "gardian15",
+"length_m": 3.58,
+"census_m": 3.57,
+"uses": 9,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian2",
+"type": "gardian2",
+"length_m": 4.0,
+"census_m": 4.0,
+"uses": 9,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_horsehouse_9",
+"type": "fence_horsehouse_9",
+"length_m": 8.99,
+"census_m": 9.04,
+"uses": 8,
+"maps": 8,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f2_end_2",
+"type": "tm_bld_mx_f2_end_2",
+"length_m": 2.0,
+"census_m": 2.09,
+"uses": 8,
+"maps": 2,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_villa_2_gate_2v1",
+"type": "tm_bld_mx_villa_2_gate_2v1",
+"length_m": 0.46,
+"census_m": 0.46,
+"uses": 8,
+"maps": 4,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "wall_fence_for_8lvl_3",
+"type": "wall_fence_for_8lvl_3",
+"length_m": 5.56,
+"census_m": 5.56,
+"uses": 7,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "newfence_for_8lvl_1_9",
+"type": "newfence_for_8lvl_1_9",
+"length_m": 6.06,
+"census_m": 6.06,
+"uses": 7,
+"maps": 7,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "Burnt_wood_6",
+"type": "Burnt_wood_6",
+"length_m": 21.25,
+"census_m": 21.25,
+"uses": 7,
+"maps": 7,
+"stops": [],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "Burnt_wood_8",
+"type": "Burnt_wood_8",
+"length_m": 9.08,
+"census_m": 9.08,
+"uses": 7,
+"maps": 7,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "Burnt_wood_9",
+"type": "Burnt_wood_9",
+"length_m": 7.76,
+"census_m": 7.76,
+"uses": 7,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f2_end_1",
+"type": "tm_bld_mx_f2_end_1",
+"length_m": 0.92,
+"census_m": 0.92,
+"uses": 7,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f2_section_7",
+"type": "tm_bld_mx_f2_section_7",
+"length_m": 5.0,
+"census_m": 5.0,
+"uses": 7,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f1_section_3",
+"type": "tm_bld_mx_f1_section_3",
+"length_m": 5.0,
+"census_m": 5.0,
+"uses": 7,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f1_section_5",
+"type": "tm_bld_mx_f1_section_5",
+"length_m": 5.0,
+"census_m": 5.0,
+"uses": 7,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_f1_section_1",
+"type": "tm_bld_mx_f1_section_1",
+"length_m": 5.0,
+"census_m": 5.0,
+"uses": 7,
+"maps": 7,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_fence_oil_2v2",
+"type": "tm_fence_oil_2v2",
+"length_m": 6.01,
+"census_m": 6.1,
+"uses": 6,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_fence_oil_2",
+"type": "tm_fence_oil_2",
+"length_m": 6.01,
+"census_m": 6.08,
+"uses": 6,
+"maps": 6,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_villa_2_gate_3",
+"type": "tm_bld_mx_villa_2_gate_3",
+"length_m": 3.87,
+"census_m": 3.86,
+"uses": 6,
+"maps": 4,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "gardian4",
+"type": "gardian4",
+"length_m": 5.5,
+"census_m": 5.54,
+"uses": 6,
+"maps": 4,
+"stops": [
+"infantry",
+"wheeled"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "fence_horsehouse_7",
+"type": "fence_horsehouse_7",
+"length_m": 17.2,
+"census_m": 17.2,
+"uses": 4,
+"maps": 4,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_bld_mx_villa_2_gate_2v2",
+"type": "tm_bld_mx_villa_2_gate_2v2",
+"length_m": 0.47,
+"census_m": 0.47,
+"uses": 4,
+"maps": 4,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "benzin_barrel_2",
+"type": "benzin_barrel_2",
+"length_m": 9.32,
+"census_m": 9.59,
+"uses": 4,
+"maps": 4,
+"stops": [
+"infantry",
+"wheeled",
+"tanks"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_fence_w5",
+"type": "tm_fence_w5",
+"length_m": 0.92,
+"census_m": 0.92,
+"uses": 4,
+"maps": 2,
+"stops": [
+"infantry"
+],
+"breakable": false,
+"kerb": false,
+"thumb": true
+},
+{
+"name": "tm_fence_oil_1v2",
+"type": "tm_fence_oil_1v2",
+"length_m": 4.12,
+"census_m": 4.29,
+"uses": 4,
+"maps": 2,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": false
+},
+{
+"name": "small_gardian_wire_1",
+"type": "small_gardian_wire_1",
+"length_m": 5.75,
+"census_m": 5.81,
+"uses": 2,
+"maps": 2,
+"stops": [
+"infantry"
+],
+"breakable": true,
+"kerb": false,
+"thumb": true
+}
+]

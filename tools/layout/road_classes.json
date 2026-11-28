@@ -1,0 +1,262 @@
+{
+ "_doc": "Road and path standards (📄5.2b), calibrated on Fort Worth (11th_mission, Uprising sector 10): 12 km of streets, 6.5 km at 6 m, 3.2 km at 7-8 m, 0.8 km at 10-12 m, 0.9 km at 4 m; one main asphalt for nearly everything with the damaged variant on minor streets and alleys; lots painted with the road asphalt and marked with parking_sign2 rows 16-17 m apart. Order = paint priority.",
+ "classes": [
+  {
+   "cls": "primary",
+   "kind": "road",
+   "width": 12,
+   "material": "asphalt_1_bright",
+   "label": "arterial (4 lanes)",
+   "lanes": 4
+  },
+  {
+   "cls": "secondary",
+   "kind": "road",
+   "width": 12,
+   "material": "asphalt_1_bright",
+   "label": "main road",
+   "lanes": 4
+  },
+  {
+   "cls": "secondary_link",
+   "kind": "road",
+   "width": 6,
+   "material": "asphalt_1_bright",
+   "label": "ramp",
+   "lanes": 1
+  },
+  {
+   "cls": "tertiary",
+   "kind": "road",
+   "width": 7,
+   "material": "asphalt_1_bright",
+   "label": "collector street",
+   "lanes": 2
+  },
+  {
+   "cls": "residential",
+   "kind": "road",
+   "width": 6,
+   "material": "asphalt_1_bright",
+   "label": "local street",
+   "lanes": 2
+  },
+  {
+   "cls": "unclassified",
+   "kind": "road",
+   "width": 6,
+   "material": "asphalt_1_bright",
+   "label": "minor street",
+   "lanes": 2
+  },
+  {
+   "cls": "service",
+   "kind": "road",
+   "width": 4,
+   "material": "asphalt_1_bright",
+   "label": "service road / alley / driveway",
+   "lanes": 2
+  },
+  {
+   "cls": "parking_aisle",
+   "kind": "road",
+   "width": 6,
+   "material": "asphalt_1_bright",
+   "label": "parking aisle",
+   "lanes": 2
+  },
+  {
+   "cls": "track",
+   "kind": "road",
+   "width": 4,
+   "material": "road_gravel_1",
+   "label": "dirt track",
+   "lanes": 1
+  },
+  {
+   "cls": "footway",
+   "kind": "path",
+   "width": 2.5,
+   "material": "asphalt_sandy_1",
+   "label": "walkway / sidewalk"
+  },
+  {
+   "cls": "trail",
+   "kind": "path",
+   "width": 2,
+   "material": "road_gravel_1",
+   "label": "trail"
+  },
+  {
+   "cls": "driveway",
+   "kind": "road",
+   "width": 3.5,
+   "material": "asphalt_1_bright",
+   "label": "driveway (streetscape.py)",
+   "lanes": 1
+  },
+  {
+   "cls": "sidewalk",
+   "kind": "path",
+   "width": 1.5,
+   "material": "asphalt_sandy_1",
+   "label": "sidewalk (streetscape.py)"
+  },
+  {
+   "cls": "walk",
+   "kind": "path",
+   "width": 1.2,
+   "material": "asphalt_sandy_1",
+   "label": "front walk (streetscape.py)"
+  }
+ ],
+ "materials": [
+  "asphalt_1_bright",
+  "asphalt_1_damaged_bright",
+  "asphalt_1",
+  "asphalt_1_light_damaged",
+  "asphalt_sandy_1",
+  "asphalt_alt_1",
+  "asphalt_4_bright",
+  "parking_2",
+  "road_gravel_1",
+  "tiles_city_3_dirty",
+  "tiles_city_2a",
+  "tiles_city_1",
+  "lgnbs_concrete_1",
+  "purple_surface_1"
+ ],
+ "zone_materials": [
+  "grass_4",
+  "purple_surface_1",
+  "tiles_city_2a",
+  "tiles_city_3_dirty",
+  "tiles_city_1",
+  "lgnbs_concrete_1",
+  "parking_2",
+  "asphalt_1_bright",
+  "road_gravel_1",
+  "santa_fe_soil_grass_1",
+  "soil_grass_3b"
+ ],
+ "markings": {
+  "primary": [
+   {
+    "texture": "roads/santafe/road_lines_white_1",
+    "at": "edge",
+    "inset": 0.6
+   },
+   {
+    "texture": "roads/santafe/road_lines_orange_4",
+    "at": "centre"
+   },
+   {
+    "texture": "roads/santafe/road_lines_white_1a",
+    "at": "lanes"
+   }
+  ],
+  "secondary": [
+   {
+    "texture": "roads/santafe/road_lines_white_1",
+    "at": "edge",
+    "inset": 0.6
+   },
+   {
+    "texture": "roads/santafe/road_lines_orange_4",
+    "at": "centre"
+   },
+   {
+    "texture": "roads/santafe/road_lines_white_1a",
+    "at": "lanes"
+   }
+  ],
+  "secondary_link": [
+   {
+    "texture": "roads/santafe/road_lines_white_1",
+    "at": "edge",
+    "inset": 0.5
+   }
+  ],
+  "tertiary": [
+   {
+    "texture": "roads/santafe/road_lines_orange_2",
+    "at": "centre"
+   },
+   {
+    "texture": "roads/santafe/road_lines_white_1a",
+    "at": "lanes"
+   }
+  ],
+  "residential": [
+   {
+    "texture": "roads/santafe/road_tires_2",
+    "at": "centre",
+    "transparency": 0.5
+   }
+  ],
+  "unclassified": [
+   {
+    "texture": "roads/santafe/road_tires_2",
+    "at": "centre",
+    "transparency": 0.5
+   }
+  ],
+  "service": [
+   {
+    "texture": "roads/santafe/road_tires_2",
+    "at": "centre",
+    "transparency": 0.5
+   }
+  ],
+  "track": [
+   {
+    "texture": "roads/santafe/road_tires_sand_2",
+    "at": "centre"
+   }
+  ],
+  "carriageway": [
+   {
+    "texture": "roads/santafe/road_lines_white_1",
+    "at": "edge",
+    "inset": 0.6
+   },
+   {
+    "texture": "roads/santafe/road_lines_white_1a",
+    "at": "lanes"
+   }
+  ]
+ },
+ "markings_doc": "spline decals laid along each road by class (export.py): at=edge -> both edges at half width (minus inset m), at=centre -> the centre line; cut where another road crosses; pieces under 4 m dropped. Textures are stock `$spline_decal` textures (📄2b); the decal width comes from the texture, not from the record. at=lanes -> dashed lines between lanes of the same direction (undivided: not the centre; carriageways: all dividers).",
+ "carriageway": {
+  "width": 7,
+  "doc": "one side of a divided road (standardize_roads.py marks primary/secondary/tertiary spines that run 6-30 m beside another for 2/3 of their length): 2 lanes one way"
+ },
+ "parking": {
+  "texture": "roads/santafe/parking_sign2",
+  "row_spacing_m": 16.5,
+  "margin_m": 4.0,
+  "min_len_m": 8,
+  "transparency": 0.2,
+  "lot_material": "asphalt_1_bright"
+ },
+ "lane_width_m": 3.0,
+ "lanes_doc": "a spine's `lanes` (else its class's) sets the width when it is 3 or more (lanes x lane_width_m); 1-2 lanes keep the class width. Undivided multi-lane roads get dashed white lines between same-direction lanes.",
+ "name_lanes": {
+  "Diamond Drive": 4,
+  "Trinity Drive": null,
+  "East Jemez Road": 4,
+  "West Jemez Road": 4,
+  "Canyon Road": 2
+ },
+ "name_lanes_doc": "Los Alamos lane counts by street name where the class alone is wrong (null = leave to the class); standardize_roads.py writes them as `lanes` unless the user set one",
+ "kerbs": {
+  "fence": "curbs_2_b",
+  "piece_m": 1.093,
+  "max_pieces": 6,
+  "corner_radius_m": 4.0,
+  "doc": "kerb chains along the outline of the street network next to streets with `kerbs: true`; corners filleted at corner_radius_m, driveways leave gaps. curbs_2_b is a fixed 1.093 m model (Fort Worth: links are whole multiples, up to 6 pieces); a link of any other length makes the model overshoot."
+ },
+ "notes": [
+  "13 Nov: cracked edge strips (roads/sides/*) dropped from every class (user: campus edges looked cracked; Fort Worth has almost none)."
+ ]
+}

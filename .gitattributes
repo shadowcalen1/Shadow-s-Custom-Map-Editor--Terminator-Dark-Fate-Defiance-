@@ -1,0 +1,16 @@
+# Windows scripts must keep CRLF line endings or cmd and PowerShell misread them
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+# game files are kept byte for byte
+*.swt binary
+*.set binary
+*.swp binary
+*.sws binary
+*.dds binary
+*.land binary
+*.webp binary
+*.whl binary
+*.pyd binary
+*.dll binary
+*.zip binary

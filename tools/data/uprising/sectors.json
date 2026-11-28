@@ -1,0 +1,217 @@
+{
+ "1": {
+  "name": "Mount Vernon Arsenal",
+  "start_attack": "dlc2_1_assault",
+  "start_defense": "dlc2_1_assault",
+  "rotation": false,
+  "battles": [
+   "dlc2_1_assault"
+  ]
+ },
+ "2": {
+  "name": "Space Center",
+  "start_attack": "dlc2_2_total_elimination",
+  "start_defense": "dlc2_2_total_elimination",
+  "rotation": true,
+  "battles": [
+   "dlc2_2_domination",
+   "dlc2_2_total_elimination"
+  ]
+ },
+ "3": {
+  "name": "Riverside village",
+  "start_attack": "dlc2_3_capture",
+  "start_defense": "dlc2_3_capture",
+  "rotation": true,
+  "battles": [
+   "dlc2_3_capture",
+   "dlc2_3_total_elimination"
+  ]
+ },
+ "4": {
+  "name": "Forward Integrators Base",
+  "start_attack": "dlc2_4_assault_attack",
+  "start_defense": "dlc2_4_assault_attack",
+  "rotation": false,
+  "battles": [
+   "dlc2_4_assault_attack"
+  ]
+ },
+ "5": {
+  "name": "Canal",
+  "start_attack": "dlc2_5_total_elimination",
+  "start_defense": "dlc2_5_total_elimination",
+  "rotation": true,
+  "battles": [
+   "dlc2_5_domination",
+   "dlc2_5_total_elimination"
+  ]
+ },
+ "6": {
+  "name": "Interchange",
+  "start_attack": "dlc2_6_total_elimination",
+  "start_defense": "dlc2_6_total_elimination",
+  "rotation": true,
+  "battles": [
+   "dlc2_6_domination",
+   "dlc2_6_total_elimination"
+  ]
+ },
+ "7": {
+  "name": "Island",
+  "start_attack": "dlc2_7_domination",
+  "start_defense": "dlc2_7_domination",
+  "rotation": true,
+  "battles": [
+   "dlc2_7_domination",
+   "dlc2_7_total_elimination"
+  ]
+ },
+ "8": {
+  "name": "Galveston",
+  "start_attack": "dlc2_8_domination",
+  "start_defense": "dlc2_8_domination",
+  "rotation": true,
+  "battles": [
+   "dlc2_8_domination",
+   "dlc2_8_total_elimination"
+  ]
+ },
+ "9": {
+  "name": "Austin",
+  "start_attack": "dlc2_9_domination",
+  "start_defense": "dlc2_9_domination",
+  "rotation": true,
+  "battles": [
+   "dlc2_9_domination",
+   "dlc2_9_total_elimination"
+  ]
+ },
+ "10": {
+  "name": "Fort Worth",
+  "start_attack": "dlc2_10_domination",
+  "start_defense": "dlc2_10_domination",
+  "rotation": true,
+  "battles": [
+   "dlc2_10_domination",
+   "dlc2_10_total_elimination"
+  ]
+ },
+ "11": {
+  "name": "Oklahoma",
+  "start_attack": "dlc2_11_domination",
+  "start_defense": "dlc2_11_domination",
+  "rotation": true,
+  "battles": [
+   "dlc2_11_domination",
+   "dlc2_11_total_elimination"
+  ]
+ },
+ "12": {
+  "name": "Vega",
+  "start_attack": "dlc2_12_assault_attack",
+  "start_defense": "dlc2_12_assault_attack",
+  "rotation": false,
+  "battles": [
+   "dlc2_12_assault_attack"
+  ]
+ },
+ "13": {
+  "name": "Old Integrators Camp",
+  "start_attack": "dlc2_13_domination",
+  "start_defense": "dlc2_13_domination",
+  "rotation": true,
+  "battles": [
+   "dlc2_13_domination",
+   "dlc2_13_total_elimination"
+  ]
+ },
+ "14": {
+  "name": "Midland",
+  "start_attack": "dlc2_14_domination",
+  "start_defense": "dlc2_14_domination",
+  "rotation": true,
+  "battles": [
+   "dlc2_14_domination",
+   "dlc2_14_total_elimination"
+  ]
+ },
+ "15": {
+  "name": "Bridges",
+  "start_attack": "dlc2_15_capture",
+  "start_defense": "dlc2_15_domination",
+  "rotation": true,
+  "battles": [
+   "dlc2_15_capture",
+   "dlc2_15_domination",
+   "dlc2_15_total_elimination_1",
+   "dlc2_15_total_elimination_2"
+  ]
+ },
+ "16": {
+  "name": "Wasteland",
+  "start_attack": "dlc2_16_capture",
+  "start_defense": "dlc2_16_capture",
+  "rotation": true,
+  "battles": [
+   "dlc2_16_capture",
+   "dlc2_16_total_elimination"
+  ]
+ },
+ "17": {
+  "name": "Old Marauders Camp",
+  "start_attack": "dlc2_17_capture",
+  "start_defense": "dlc2_17_capture",
+  "rotation": true,
+  "battles": [
+   "dlc2_17_capture",
+   "dlc2_17_total_elimination"
+  ]
+ },
+ "18": {
+  "name": "Mount Taylor Research Facility",
+  "start_attack": "dlc2_18_assault_attack",
+  "start_defense": "dlc2_18_assault_attack",
+  "rotation": false,
+  "battles": [
+   "dlc2_18_assault_attack"
+  ]
+ },
+ "19": {
+  "name": "Near Santa-Fe",
+  "start_attack": "dlc2_19_elimination",
+  "start_defense": "dlc2_19_elimination",
+  "rotation": false,
+  "battles": [
+   "dlc2_19_elimination"
+  ]
+ },
+ "20": {
+  "name": "Destroyed Integrators Camp",
+  "start_attack": "dlc2_20_domination",
+  "start_defense": "dlc2_20_domination",
+  "rotation": true,
+  "battles": [
+   "dlc2_20_domination",
+   "dlc2_20_total_elimination"
+  ]
+ },
+ "21": {
+  "name": "New Tortuga",
+  "start_attack": "dlc2_21_assault_attack",
+  "start_defense": "dlc2_21_assault_attack",
+  "rotation": false,
+  "battles": [
+   "dlc2_21_assault_attack"
+  ]
+ },
+ "22": {
+  "name": "Chihuahua",
+  "start_attack": "dlc2_22_assault_attack",
+  "start_defense": "dlc2_22_assault_attack",
+  "rotation": false,
+  "battles": [
+   "dlc2_22_assault_attack"
+  ]
+ }
+}

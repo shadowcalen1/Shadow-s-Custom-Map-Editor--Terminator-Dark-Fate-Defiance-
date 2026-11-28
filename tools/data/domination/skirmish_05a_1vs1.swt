@@ -1,0 +1,5911 @@
+<Root>
+<Variable name="conc" type="string" default="north_concentrator1,north_concentrator2,south_concentrator1,south_concentrator2" />
+<Variable name="p1win" type="int" default="0" />
+<Variable name="p2win" type="int" default="0" />
+<Variable name="patrol_zones1" type="string" default="patrol1,patrol2,patrol3,patrol6,patrol7" />
+<Variable name="patrol_zones2" type="string" default="patrol3,patrol4,patrol5,patrol6" />
+<Variable name="player1_blocks" type="string" default="player1_north_block,player1_south_block" />
+<Variable name="player1_points" type="int" default="0" />
+<Variable name="player2_blocks" type="string" default="player2_north_block,player2_south_block" />
+<Variable name="player2_points" type="int" default="0" />
+<Variable name="point" type="int" default="0" />
+<Variable name="ready" type="int" default="0" />
+<Variable name="timeline_1" type="int" default="0" />
+<Variable name="timeline_2" type="int" default="0" />
+<Variable name="timeline_3" type="int" default="0" />
+<Variable name="timeline_4" type="int" default="0" />
+<Variable name="timer" type="int" default="0" />
+<Trigger any="0" active="1" cutsceneActive="0" guid="2032"><Name>timer</Name>
+<ExecNumber>0</ExecNumber>
+<Action guid="2030" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="2031" disabled="0"><Name>a_setVariable</Name>
+<Param>timer</Param>
+<Param>increase</Param>
+<Param>1</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="1" cutsceneActive="0" guid="2402"><Name>reinf1_1</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2401" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>player</Param>
+</Condition>
+<Action guid="2403" disabled="0"><Name>a_setCamera</Name>
+<Param>zone</Param>
+<Param>player1_spwn</Param>
+<Param>350</Param>
+<Param>50</Param>
+<Param>90</Param>
+<Param>0</Param>
+<Param>cubic</Param>
+</Action>
+<Action guid="2951" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>3055</Param>
+</Action>
+<Action guid="2952" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>0</Param>
+</Action>
+<Action guid="2950" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>0</Param>
+</Action>
+<Action guid="2393" disabled="0"><Name>a_gotoIf</Name>
+<Param>g_s_p_fraction==&quot;founders&quot;</Param>
+<Param>founders</Param>
+</Action>
+<Action guid="2392" disabled="0"><Name>a_gotoIf</Name>
+<Param>g_s_p_fraction==&quot;legion&quot;</Param>
+<Param>legion</Param>
+</Action>
+<Action guid="2397" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="2398" disabled="0"><Name>a_label</Name>
+<Param>founders</Param>
+</Action>
+<Action guid="2396" disabled="0"><Name>a_callReinforcement</Name>
+<Param>5th_mp_1</Param>
+<Param>player1_spwn</Param>
+<Param>window</Param>
+</Action>
+<Action guid="2399" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="2400" disabled="0"><Name>a_label</Name>
+<Param>legion</Param>
+</Action>
+<Action guid="2395" disabled="0"><Name>a_callReinforcement</Name>
+<Param>5th_mp_1_legio</Param>
+<Param>player1_spwn</Param>
+<Param>window</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="1" cutsceneActive="0" guid="2415"><Name>reinf1_2</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2404" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>player</Param>
+</Condition>
+<Action guid="2406" disabled="0"><Name>a_setCamera</Name>
+<Param>zone</Param>
+<Param>player2_spwn</Param>
+<Param>350</Param>
+<Param>50</Param>
+<Param>90</Param>
+<Param>0</Param>
+<Param>cubic</Param>
+</Action>
+<Action guid="2948" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2897</Param>
+</Action>
+<Action guid="2949" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>0</Param>
+</Action>
+<Action guid="2947" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>0</Param>
+</Action>
+<Action guid="2408" disabled="0"><Name>a_gotoIf</Name>
+<Param>g_s_p_fraction==&quot;founders&quot;</Param>
+<Param>founders</Param>
+</Action>
+<Action guid="2407" disabled="0"><Name>a_gotoIf</Name>
+<Param>g_s_p_fraction==&quot;legion&quot;</Param>
+<Param>legion</Param>
+</Action>
+<Action guid="2409" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="2411" disabled="0"><Name>a_label</Name>
+<Param>founders</Param>
+</Action>
+<Action guid="2410" disabled="0"><Name>a_callReinforcement</Name>
+<Param>5th_mp_1</Param>
+<Param>player2_spwn</Param>
+<Param>window</Param>
+</Action>
+<Action guid="2412" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="2413" disabled="0"><Name>a_label</Name>
+<Param>legion</Param>
+</Action>
+<Action guid="2414" disabled="0"><Name>a_callReinforcement</Name>
+<Param>5th_mp_1_legio</Param>
+<Param>player2_spwn</Param>
+<Param>window</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="1" cutsceneActive="0" guid="2274"><Name>reinfwork_1_f</Name>
+<ExecNumber>40</ExecNumber>
+<Condition guid="2051" disabled="1"><Name>c_variableOperations</Name>
+<Param>ready</Param>
+<Param>equal</Param>
+<Param>2</Param>
+</Condition>
+<Condition guid="2273" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>player</Param>
+</Condition>
+<Condition guid="2219" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_p_fraction</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2275" disabled="0"><Name>a_addDelayedReinforcement</Name>
+<Param>5th_mp_0</Param>
+<Param>player1_spwn</Param>
+<Param>60</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="1" cutsceneActive="0" guid="2278"><Name>reinfwork_2_f</Name>
+<ExecNumber>40</ExecNumber>
+<Condition guid="2222" disabled="1"><Name>c_variableOperations</Name>
+<Param>ready</Param>
+<Param>equal</Param>
+<Param>2</Param>
+</Condition>
+<Condition guid="2276" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>player</Param>
+</Condition>
+<Condition guid="2223" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_p_fraction</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2277" disabled="0"><Name>a_addDelayedReinforcement</Name>
+<Param>5th_mp_0</Param>
+<Param>player2_spwn</Param>
+<Param>60</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="1" cutsceneActive="0" guid="2281"><Name>reinfwork_1_l</Name>
+<ExecNumber>40</ExecNumber>
+<Condition guid="2236" disabled="1"><Name>c_variableOperations</Name>
+<Param>ready</Param>
+<Param>equal</Param>
+<Param>2</Param>
+</Condition>
+<Condition guid="2279" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>player</Param>
+</Condition>
+<Condition guid="2237" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_p_fraction</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2280" disabled="0"><Name>a_addDelayedReinforcement</Name>
+<Param>5th_mp_0_legio</Param>
+<Param>player1_spwn</Param>
+<Param>60</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="1" cutsceneActive="0" guid="2284"><Name>reinfwork_2_l</Name>
+<ExecNumber>40</ExecNumber>
+<Condition guid="2233" disabled="1"><Name>c_variableOperations</Name>
+<Param>ready</Param>
+<Param>equal</Param>
+<Param>2</Param>
+</Condition>
+<Condition guid="2282" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>player</Param>
+</Condition>
+<Condition guid="2064" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_p_fraction</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2283" disabled="0"><Name>a_addDelayedReinforcement</Name>
+<Param>5th_mp_0_legio</Param>
+<Param>player2_spwn</Param>
+<Param>60</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="1" cutsceneActive="0" guid="3370"><Name>end_match_1</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2197" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_timer</Param>
+<Param>equal</Param>
+<Param>0</Param>
+</Condition>
+<Condition guid="3367" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>player</Param>
+</Condition>
+<Action guid="2269" disabled="0"><Name>a_gotoIf</Name>
+<Param>g_team1_score==1</Param>
+<Param>win</Param>
+</Action>
+<Action guid="2198" disabled="0"><Name>a_gotoIf</Name>
+<Param>g_team2_score==1</Param>
+<Param>lose</Param>
+</Action>
+<Action guid="2199" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="2200" disabled="0"><Name>a_label</Name>
+<Param>win</Param>
+</Action>
+<Action guid="3369" disabled="0"><Name>a_endMission</Name>
+<Param>victory</Param>
+<Param>prm=?</Param>
+<Param>true</Param>
+</Action>
+<Action guid="2270" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="2271" disabled="0"><Name>a_label</Name>
+<Param>lose</Param>
+</Action>
+<Action guid="3368" disabled="0"><Name>a_endMission</Name>
+<Param>failed</Param>
+<Param>prm=?</Param>
+<Param>true</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="1" cutsceneActive="0" guid="3371"><Name>end_match_2</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="3372" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_timer</Param>
+<Param>equal</Param>
+<Param>0</Param>
+</Condition>
+<Condition guid="3373" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>player</Param>
+</Condition>
+<Action guid="3374" disabled="0"><Name>a_gotoIf</Name>
+<Param>g_team1_score==1</Param>
+<Param>lose</Param>
+</Action>
+<Action guid="3375" disabled="0"><Name>a_gotoIf</Name>
+<Param>g_team2_score==1</Param>
+<Param>win</Param>
+</Action>
+<Action guid="3376" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="3377" disabled="0"><Name>a_label</Name>
+<Param>win</Param>
+</Action>
+<Action guid="3378" disabled="0"><Name>a_endMission</Name>
+<Param>victory</Param>
+<Param>prm=?</Param>
+<Param>true</Param>
+</Action>
+<Action guid="3379" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="3380" disabled="0"><Name>a_label</Name>
+<Param>lose</Param>
+</Action>
+<Action guid="3381" disabled="0"><Name>a_endMission</Name>
+<Param>failed</Param>
+<Param>prm=?</Param>
+<Param>true</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="1" cutsceneActive="0" guid="3382"><Name>end_match_3</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="3383" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_timer</Param>
+<Param>equal</Param>
+<Param>0</Param>
+</Condition>
+<Condition guid="3384" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>player</Param>
+</Condition>
+<Action guid="3385" disabled="0"><Name>a_gotoIf</Name>
+<Param>g_team1_score==1</Param>
+<Param>lose</Param>
+</Action>
+<Action guid="3386" disabled="0"><Name>a_gotoIf</Name>
+<Param>g_team2_score==1</Param>
+<Param>win</Param>
+</Action>
+<Action guid="3387" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="3388" disabled="0"><Name>a_label</Name>
+<Param>win</Param>
+</Action>
+<Action guid="3389" disabled="0"><Name>a_endMission</Name>
+<Param>victory</Param>
+<Param>prm=?</Param>
+<Param>true</Param>
+</Action>
+<Action guid="3390" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="3391" disabled="0"><Name>a_label</Name>
+<Param>lose</Param>
+</Action>
+<Action guid="3392" disabled="0"><Name>a_endMission</Name>
+<Param>failed</Param>
+<Param>prm=?</Param>
+<Param>true</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="1" cutsceneActive="0" guid="3393"><Name>end_match_4</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="3394" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_timer</Param>
+<Param>equal</Param>
+<Param>0</Param>
+</Condition>
+<Condition guid="3395" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>player</Param>
+</Condition>
+<Action guid="3396" disabled="0"><Name>a_gotoIf</Name>
+<Param>g_team1_score==1</Param>
+<Param>win</Param>
+</Action>
+<Action guid="3397" disabled="0"><Name>a_gotoIf</Name>
+<Param>g_team2_score==1</Param>
+<Param>lose</Param>
+</Action>
+<Action guid="3398" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="3399" disabled="0"><Name>a_label</Name>
+<Param>win</Param>
+</Action>
+<Action guid="3400" disabled="0"><Name>a_endMission</Name>
+<Param>victory</Param>
+<Param>prm=?</Param>
+<Param>true</Param>
+</Action>
+<Action guid="3401" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="3402" disabled="0"><Name>a_label</Name>
+<Param>lose</Param>
+</Action>
+<Action guid="3403" disabled="0"><Name>a_endMission</Name>
+<Param>failed</Param>
+<Param>prm=?</Param>
+<Param>true</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2576"><Name>p1_1_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2577" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="3358" disabled="0"><Name>a_gotoIfObjectAlive</Name>
+<Param>group</Param>
+<Param>patrol1_1</Param>
+<Param>normal</Param>
+<Param>alive</Param>
+</Action>
+<Action guid="2578" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>sniper1_1</Param>
+<Param>patrol1_1</Param>
+<Param>squad</Param>
+<Param>Fnd_snipers</Param>
+<Param>fnd_snipers_camo_damage</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2579" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>car1_1</Param>
+<Param>patrol1_1</Param>
+<Param>car</Param>
+<Param>Fnd_hamvee</Param>
+<Param>Hamvee_plasma_hmg_steel_armor</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="3359" disabled="0"><Name>a_label</Name>
+<Param>alive</Param>
+</Action>
+<Action guid="2580" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack1_1</Param>
+<Param>attack1_1</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2581" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack2_1</Param>
+<Param>attack1_1</Param>
+<Param>tank</Param>
+<Param>Fnd_m113</Param>
+<Param>m113_plasma_hmg</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2588" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>patrol1_1</Param>
+<Param>patrol1_1</Param>
+</Action>
+<Action guid="2586" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>attack1_1</Param>
+<Param>attack1_1</Param>
+</Action>
+<Action guid="2582" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack1_1</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2619" disabled="0"><Name>a_waitTime</Name>
+<Param>1</Param>
+</Action>
+<Action guid="2587" disabled="0"><Name>a_dropOffUnitsTo</Name>
+<Param>attack2_1</Param>
+<Param>prm=?</Param>
+<Param>point_1</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2584" disabled="0"><Name>a_setUnitPatrolZones</Name>
+<Param>car1_1</Param>
+<Param>prm=?</Param>
+<Param>patrol1 patrol2 patrol3 patrol4 patrol7</Param>
+</Action>
+<Action guid="2585" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>car1_1</Param>
+<Param>prm=?</Param>
+<Param>aggressive</Param>
+<Param>patrol</Param>
+</Action>
+<Action guid="2589" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2597</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2620"><Name>p2_1_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2621" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="3360" disabled="0"><Name>a_gotoIfObjectAlive</Name>
+<Param>group</Param>
+<Param>patrol1_2</Param>
+<Param>normal</Param>
+<Param>alive</Param>
+</Action>
+<Action guid="2622" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>sniper1_2</Param>
+<Param>patrol1_2</Param>
+<Param>squad</Param>
+<Param>Fnd_snipers</Param>
+<Param>fnd_snipers_camo_damage</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2623" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>car1_2</Param>
+<Param>patrol1_2</Param>
+<Param>car</Param>
+<Param>Fnd_hamvee</Param>
+<Param>Hamvee_plasma_hmg_steel_armor</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="3361" disabled="0"><Name>a_label</Name>
+<Param>alive</Param>
+</Action>
+<Action guid="2624" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack1_2</Param>
+<Param>attack1_2</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2625" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack2_2</Param>
+<Param>attack1_2</Param>
+<Param>tank</Param>
+<Param>Fnd_m113</Param>
+<Param>m113_plasma_hmg</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2631" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>patrol1_2</Param>
+<Param>patrol1_2</Param>
+</Action>
+<Action guid="2630" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>attack1_2</Param>
+<Param>attack1_2</Param>
+</Action>
+<Action guid="2626" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack1_2</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2634" disabled="0"><Name>a_waitTime</Name>
+<Param>1</Param>
+</Action>
+<Action guid="2632" disabled="0"><Name>a_dropOffUnitsTo</Name>
+<Param>attack2_2</Param>
+<Param>prm=?</Param>
+<Param>point_1</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2628" disabled="0"><Name>a_setUnitPatrolZones</Name>
+<Param>car1_2</Param>
+<Param>prm=?</Param>
+<Param>patrol3 patrol4 patrol5 patrol6</Param>
+</Action>
+<Action guid="2629" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>car1_2</Param>
+<Param>prm=?</Param>
+<Param>aggressive</Param>
+<Param>patrol</Param>
+</Action>
+<Action guid="2633" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2598</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2635"><Name>p3_1_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2636" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="3362" disabled="0"><Name>a_gotoIfObjectAlive</Name>
+<Param>group</Param>
+<Param>patrol1_3</Param>
+<Param>normal</Param>
+<Param>alive</Param>
+</Action>
+<Action guid="2637" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>sniper1_3</Param>
+<Param>patrol1_3</Param>
+<Param>squad</Param>
+<Param>Fnd_snipers</Param>
+<Param>fnd_snipers_camo_damage</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2638" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>car1_3</Param>
+<Param>patrol1_3</Param>
+<Param>car</Param>
+<Param>Fnd_hamvee</Param>
+<Param>Hamvee_plasma_hmg_steel_armor</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="3363" disabled="0"><Name>a_label</Name>
+<Param>alive</Param>
+</Action>
+<Action guid="2639" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack1_3</Param>
+<Param>attack1_3</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2640" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack2_3</Param>
+<Param>attack1_3</Param>
+<Param>tank</Param>
+<Param>Fnd_m113</Param>
+<Param>m113_hmg_ceramic</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2641" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>patrol1_3</Param>
+<Param>patrol1_3</Param>
+</Action>
+<Action guid="2642" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>attack1_3</Param>
+<Param>attack1_3</Param>
+</Action>
+<Action guid="2643" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack1_3</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2644" disabled="0"><Name>a_waitTime</Name>
+<Param>1</Param>
+</Action>
+<Action guid="2645" disabled="0"><Name>a_dropOffUnitsTo</Name>
+<Param>attack2_3</Param>
+<Param>prm=?</Param>
+<Param>point_1</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2646" disabled="0"><Name>a_setUnitPatrolZones</Name>
+<Param>car1_3</Param>
+<Param>prm=?</Param>
+<Param>patrol3 patrol4 patrol5 patrol6</Param>
+</Action>
+<Action guid="2647" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>car1_3</Param>
+<Param>prm=?</Param>
+<Param>aggressive</Param>
+<Param>patrol</Param>
+</Action>
+<Action guid="2648" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2605</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2649"><Name>p4_1_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2650" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="3365" disabled="0"><Name>a_gotoIfObjectAlive</Name>
+<Param>group</Param>
+<Param>patrol1_4</Param>
+<Param>normal</Param>
+<Param>alive</Param>
+</Action>
+<Action guid="2651" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>sniper1_4</Param>
+<Param>patrol1_4</Param>
+<Param>squad</Param>
+<Param>Fnd_snipers</Param>
+<Param>fnd_snipers_camo_damage</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2652" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>car1_4</Param>
+<Param>patrol1_4</Param>
+<Param>car</Param>
+<Param>Fnd_hamvee</Param>
+<Param>Hamvee_plasma_hmg_steel_armor</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="3366" disabled="0"><Name>a_label</Name>
+<Param>alive</Param>
+</Action>
+<Action guid="2653" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack1_4</Param>
+<Param>attack1_4</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2654" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack2_4</Param>
+<Param>attack1_4</Param>
+<Param>tank</Param>
+<Param>Fnd_m113</Param>
+<Param>m113_hmg_ceramic</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2655" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>patrol1_4</Param>
+<Param>patrol1_4</Param>
+</Action>
+<Action guid="2656" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>attack1_4</Param>
+<Param>attack1_4</Param>
+</Action>
+<Action guid="2657" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack1_4</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2658" disabled="0"><Name>a_waitTime</Name>
+<Param>1</Param>
+</Action>
+<Action guid="2659" disabled="0"><Name>a_dropOffUnitsTo</Name>
+<Param>attack2_4</Param>
+<Param>prm=?</Param>
+<Param>point_1</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2660" disabled="0"><Name>a_setUnitPatrolZones</Name>
+<Param>car1_4</Param>
+<Param>prm=?</Param>
+<Param>patrol1 patrol2 patrol3 patrol4 patrol7</Param>
+</Action>
+<Action guid="2661" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>car1_4</Param>
+<Param>prm=?</Param>
+<Param>aggressive</Param>
+<Param>patrol</Param>
+</Action>
+<Action guid="2662" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2612</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2673"><Name>p1_2_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2674" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2675" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_1</Param>
+<Param>squad</Param>
+<Param>Fnd_rangers</Param>
+<Param>rangers_emp</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2676" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_1</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2677" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack3_1</Param>
+<Param>attack2_1</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>prm=?</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2678" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack4_1</Param>
+<Param>waiter2_1</Param>
+<Param>tank</Param>
+<Param>Fnd_m113</Param>
+<Param>m113_atgm_launcher</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2679" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack2_1</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2680" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter2_1</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2681" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack2_1</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2682" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter2_1</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="3436" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>3411</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2683"><Name>p2_2_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2684" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2685" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_2</Param>
+<Param>squad</Param>
+<Param>Fnd_rangers</Param>
+<Param>rangers_emp</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2686" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_2</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2687" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack3_2</Param>
+<Param>attack2_2</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>prm=?</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2688" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack4_2</Param>
+<Param>waiter2_2</Param>
+<Param>tank</Param>
+<Param>Fnd_m113</Param>
+<Param>m113_atgm_launcher</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2689" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack2_2</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2690" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter2_2</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2691" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack2_2</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2692" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter2_2</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="3437" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>3412</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2693"><Name>p3_2_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2694" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2695" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_3</Param>
+<Param>squad</Param>
+<Param>Fnd_rangers</Param>
+<Param>rangers_emp</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2696" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_3</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2697" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack3_3</Param>
+<Param>attack2_3</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>prm=?</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2698" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack4_3</Param>
+<Param>waiter2_3</Param>
+<Param>tank</Param>
+<Param>Fnd_m113</Param>
+<Param>m113_atgm_launcher</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2699" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack2_3</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2700" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter2_3</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2701" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack2_3</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2702" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter2_3</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="3438" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>3420</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2703"><Name>p4_2_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2704" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2705" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_4</Param>
+<Param>squad</Param>
+<Param>Fnd_rangers</Param>
+<Param>rangers_emp</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2706" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_4</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2707" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack3_4</Param>
+<Param>attack2_4</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>prm=?</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2708" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack4_4</Param>
+<Param>waiter2_4</Param>
+<Param>tank</Param>
+<Param>Fnd_m113</Param>
+<Param>m113_atgm_launcher</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2709" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack2_4</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2710" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter2_4</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2711" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack2_4</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2712" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter2_4</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="3439" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>3428</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2713"><Name>p1_3_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2714" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2715" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait1_1</Param>
+<Param>waiter3_1</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2716" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait2_1</Param>
+<Param>waiter3_1</Param>
+<Param>squad</Param>
+<Param>Fnd_engineers</Param>
+<Param>engineer_emp_hacking_plasma</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2717" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack5_1</Param>
+<Param>attack3_1</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2718" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack6_1</Param>
+<Param>attack3_1</Param>
+<Param>car</Param>
+<Param>Fnd_stryker</Param>
+<Param>Stryker_gl_mk19</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2719" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>attack3_1</Param>
+<Param>attack3_1</Param>
+</Action>
+<Action guid="2720" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack3_1</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2721" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter3_1</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2722" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack6_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2723" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter3_1</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2724" disabled="0"><Name>a_moveUnits</Name>
+<Param>wait1_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#player1_blocks</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2725" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2726" disabled="0"><Name>a_smartMoveToBuilding</Name>
+<Param>group</Param>
+<Param>waiter3_1</Param>
+<Param>25</Param>
+<Param>neutral</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2727"><Name>p2_3_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2728" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2729" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait1_2</Param>
+<Param>waiter3_2</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2730" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait2_2</Param>
+<Param>waiter3_2</Param>
+<Param>squad</Param>
+<Param>Fnd_engineers</Param>
+<Param>engineer_emp_hacking_plasma</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2731" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack5_2</Param>
+<Param>attack3_2</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2732" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack6_2</Param>
+<Param>attack3_2</Param>
+<Param>car</Param>
+<Param>Fnd_stryker</Param>
+<Param>Stryker_gl_mk19</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2733" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>attack3_2</Param>
+<Param>attack3_2</Param>
+</Action>
+<Action guid="2734" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack3_2</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2735" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter3_2</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2736" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack6_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2737" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter3_2</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2738" disabled="0"><Name>a_moveUnits</Name>
+<Param>wait1_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#player2_blocks</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2739" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2740" disabled="0"><Name>a_smartMoveToBuilding</Name>
+<Param>group</Param>
+<Param>waiter3_2</Param>
+<Param>25</Param>
+<Param>neutral</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2741"><Name>p3_3_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2742" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2743" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait1_3</Param>
+<Param>waiter3_3</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2744" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait2_3</Param>
+<Param>waiter3_3</Param>
+<Param>squad</Param>
+<Param>Fnd_engineers</Param>
+<Param>engineer_emp_hacking_plasma</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2745" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack5_3</Param>
+<Param>attack3_3</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2746" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack6_3</Param>
+<Param>attack3_3</Param>
+<Param>car</Param>
+<Param>Fnd_stryker</Param>
+<Param>Stryker_gl_mk19</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2747" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>attack3_3</Param>
+<Param>attack3_3</Param>
+</Action>
+<Action guid="2748" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack3_3</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2749" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter3_3</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2750" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack6_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2751" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter3_3</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2752" disabled="0"><Name>a_moveUnits</Name>
+<Param>wait1_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#player2_blocks</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2753" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2754" disabled="0"><Name>a_smartMoveToBuilding</Name>
+<Param>group</Param>
+<Param>waiter3_3</Param>
+<Param>25</Param>
+<Param>neutral</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2755"><Name>p4_3_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2756" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2757" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait1_4</Param>
+<Param>waiter3_4</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2758" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait2_4</Param>
+<Param>waiter3_4</Param>
+<Param>squad</Param>
+<Param>Fnd_engineers</Param>
+<Param>engineer_emp_hacking_plasma</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2759" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack5_4</Param>
+<Param>attack3_4</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2760" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack6_4</Param>
+<Param>attack3_4</Param>
+<Param>car</Param>
+<Param>Fnd_stryker</Param>
+<Param>Stryker_gl_mk19</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2761" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>attack3_4</Param>
+<Param>attack3_4</Param>
+</Action>
+<Action guid="2762" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack3_4</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2763" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter3_4</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2764" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack6_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2765" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter3_4</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2766" disabled="0"><Name>a_moveUnits</Name>
+<Param>wait1_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#player1_blocks</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2767" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2768" disabled="0"><Name>a_smartMoveToBuilding</Name>
+<Param>group</Param>
+<Param>waiter3_4</Param>
+<Param>25</Param>
+<Param>neutral</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2769"><Name>p1_4_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2770" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2782" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack10_1_1</Param>
+<Param>attack4_1</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2771" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack10_1</Param>
+<Param>attack4_1</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2772" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack9_1</Param>
+<Param>attack4_1</Param>
+<Param>squad</Param>
+<Param>Fnd_engineers</Param>
+<Param>engineer_emp_hacking</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2773" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack7_1</Param>
+<Param>attack4_1</Param>
+<Param>squad</Param>
+<Param>Fnd_missile_squad</Param>
+<Param>prm=?</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2774" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack8_1</Param>
+<Param>attack4_1</Param>
+<Param>tank</Param>
+<Param>Fnd_bradley</Param>
+<Param>brd_atgm_rotary_cannon</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2775" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack4_1</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2776" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack7_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2777" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack8_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2778" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack9_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2798" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack10_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2779" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack10_1_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2780" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2781" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack4_1</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2783"><Name>p2_4_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2784" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2796" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack10_1_2</Param>
+<Param>attack4_2</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2785" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack10_2</Param>
+<Param>attack4_2</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2786" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack9_2</Param>
+<Param>attack4_2</Param>
+<Param>squad</Param>
+<Param>Fnd_engineers</Param>
+<Param>engineer_emp_hacking</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2787" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack7_2</Param>
+<Param>attack4_2</Param>
+<Param>squad</Param>
+<Param>Fnd_missile_squad</Param>
+<Param>prm=?</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2788" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack8_2</Param>
+<Param>attack4_2</Param>
+<Param>tank</Param>
+<Param>Fnd_bradley</Param>
+<Param>brd_atgm_rotary_cannon</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2789" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack4_2</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2790" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack7_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2791" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack8_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2792" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack9_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2797" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack10_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2793" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack10_1_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2794" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2795" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack4_2</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2799"><Name>p3_4_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2800" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2801" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack10_1_3</Param>
+<Param>attack4_3</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2802" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack10_3</Param>
+<Param>attack4_3</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2803" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack9_3</Param>
+<Param>attack4_3</Param>
+<Param>squad</Param>
+<Param>Fnd_engineers</Param>
+<Param>engineer_emp_hacking</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2804" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack7_3</Param>
+<Param>attack4_3</Param>
+<Param>squad</Param>
+<Param>Fnd_missile_squad</Param>
+<Param>prm=?</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2805" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack8_3</Param>
+<Param>attack4_3</Param>
+<Param>tank</Param>
+<Param>Fnd_bradley</Param>
+<Param>brd_atgm_plasma</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2806" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack4_3</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2807" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack7_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2808" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack8_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2809" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack9_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2810" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack10_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2811" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack10_1_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2812" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2813" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack4_3</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2814"><Name>p4_4_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2815" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2816" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack10_1_4</Param>
+<Param>attack4_4</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2817" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack10_4</Param>
+<Param>attack4_4</Param>
+<Param>squad</Param>
+<Param>Fnd_infantry</Param>
+<Param>inf_NGSW-R_LWMMG</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2818" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack9_4</Param>
+<Param>attack4_4</Param>
+<Param>squad</Param>
+<Param>Fnd_engineers</Param>
+<Param>engineer_emp_hacking</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2819" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack7_4</Param>
+<Param>attack4_4</Param>
+<Param>squad</Param>
+<Param>Fnd_missile_squad</Param>
+<Param>prm=?</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2820" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack8_4</Param>
+<Param>attack4_4</Param>
+<Param>tank</Param>
+<Param>Fnd_bradley</Param>
+<Param>brd_atgm_plasma</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2821" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack4_4</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2822" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack7_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2823" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack8_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2824" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack9_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2825" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack10_1_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2826" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack10_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2827" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2828" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack4_4</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2829"><Name>p1_5_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2830" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2831" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack11_1</Param>
+<Param>attack5_1</Param>
+<Param>squad</Param>
+<Param>Fnd_snipers</Param>
+<Param>prm=?</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2832" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack12_1</Param>
+<Param>attack5_1</Param>
+<Param>tank</Param>
+<Param>Fnd_abrams</Param>
+<Param>abrms_plasma</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2833" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack5_1</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2834" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack11_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>player1_check</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2835" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack12_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2836" disabled="0"><Name>a_waitTime</Name>
+<Param>20</Param>
+</Action>
+<Action guid="2837" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack5_1</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2838"><Name>p2_5_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2839" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2840" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack11_2</Param>
+<Param>attack5_2</Param>
+<Param>squad</Param>
+<Param>Fnd_snipers</Param>
+<Param>prm=?</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2841" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack12_2</Param>
+<Param>attack5_2</Param>
+<Param>tank</Param>
+<Param>Fnd_abrams</Param>
+<Param>abrms_plasma</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2842" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack5_2</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2843" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack11_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>player2_attack</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2844" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack12_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2845" disabled="0"><Name>a_waitTime</Name>
+<Param>20</Param>
+</Action>
+<Action guid="2846" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack5_2</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2847"><Name>p3_5_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2848" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2849" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack11_3</Param>
+<Param>attack5_3</Param>
+<Param>squad</Param>
+<Param>Fnd_snipers</Param>
+<Param>prm=?</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2850" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack12_3</Param>
+<Param>attack5_3</Param>
+<Param>tank</Param>
+<Param>Fnd_abrams</Param>
+<Param>abrms_cannon_carbon</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2851" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack5_3</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2852" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack11_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>player2_attack</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2853" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack12_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2854" disabled="0"><Name>a_waitTime</Name>
+<Param>20</Param>
+</Action>
+<Action guid="2855" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack5_3</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2856"><Name>p4_5_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2857" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2858" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack11_4</Param>
+<Param>attack5_4</Param>
+<Param>squad</Param>
+<Param>Fnd_snipers</Param>
+<Param>prm=?</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2859" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack12_4</Param>
+<Param>attack5_4</Param>
+<Param>tank</Param>
+<Param>Fnd_abrams</Param>
+<Param>abrms_plasma</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2860" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack5_4</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2861" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack11_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>player1_check</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2862" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack12_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2863" disabled="0"><Name>a_waitTime</Name>
+<Param>20</Param>
+</Action>
+<Action guid="2864" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack5_4</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2865"><Name>p1_6_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2866" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2867" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack13_1</Param>
+<Param>attack6_1</Param>
+<Param>squad</Param>
+<Param>Fnd_rangers</Param>
+<Param>rangers_emp</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2868" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack14_1</Param>
+<Param>attack6_1</Param>
+<Param>tank</Param>
+<Param>Fnd_m113</Param>
+<Param>m113_plasma_recoilless_gun</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2869" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack6_1</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2870" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_1</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2871" disabled="0"><Name>a_waitTime</Name>
+<Param>35</Param>
+</Action>
+<Action guid="2872" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_1</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2873"><Name>p2_6_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2874" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2875" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack13_2</Param>
+<Param>attack6_2</Param>
+<Param>squad</Param>
+<Param>Fnd_rangers</Param>
+<Param>rangers_emp</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2876" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack14_2</Param>
+<Param>attack6_2</Param>
+<Param>tank</Param>
+<Param>Fnd_m113</Param>
+<Param>m113_plasma_recoilless_gun</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2877" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack6_2</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2878" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_2</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2879" disabled="0"><Name>a_waitTime</Name>
+<Param>35</Param>
+</Action>
+<Action guid="2880" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_2</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2881"><Name>p3_6_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2882" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2883" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack13_3</Param>
+<Param>attack6_3</Param>
+<Param>squad</Param>
+<Param>Fnd_rangers</Param>
+<Param>rangers_emp</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2884" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack14_3</Param>
+<Param>attack6_3</Param>
+<Param>tank</Param>
+<Param>Fnd_m113</Param>
+<Param>m113_atgm_launcher</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2885" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack6_3</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2886" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_3</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2887" disabled="0"><Name>a_waitTime</Name>
+<Param>35</Param>
+</Action>
+<Action guid="2888" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_3</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2889"><Name>p4_6_f</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2890" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>founders</Param>
+</Condition>
+<Action guid="2891" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack13_4</Param>
+<Param>attack6_4</Param>
+<Param>squad</Param>
+<Param>Fnd_rangers</Param>
+<Param>rangers_emp</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2892" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack14_4</Param>
+<Param>attack6_4</Param>
+<Param>tank</Param>
+<Param>Fnd_m113</Param>
+<Param>m113_atgm_launcher</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2893" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack6_4</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2894" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_4</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2895" disabled="0"><Name>a_waitTime</Name>
+<Param>35</Param>
+</Action>
+<Action guid="2896" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_4</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2290"><Name>p1_1_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2285" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2286" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>dogz1_1</Param>
+<Param>patrol1_1</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2288" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>dogz2_1</Param>
+<Param>patrol1_1</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>prm=?</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2289" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack1_1</Param>
+<Param>attack1_1</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2287" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack2_1</Param>
+<Param>attack1_1</Param>
+<Param>tank</Param>
+<Param>Lgn_spider</Param>
+<Param>spdr_rotary_cannon</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2291" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack1_1</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2293" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack1_1</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2294" disabled="0"><Name>a_setUnitPatrolZones</Name>
+<Param>prm=?</Param>
+<Param>patrol1_1</Param>
+<Param>patrol1 patrol2 patrol3 patrol4 patrol7</Param>
+</Action>
+<Action guid="2292" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>patrol1_1</Param>
+<Param>aggressive</Param>
+<Param>patrol</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2359"><Name>p2_1_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2360" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2361" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>dogz1_2</Param>
+<Param>patrol1_2</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2362" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>dogz1_2</Param>
+<Param>patrol1_2</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>prm=?</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2363" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack1_2</Param>
+<Param>attack1_2</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2364" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack2_2</Param>
+<Param>attack1_2</Param>
+<Param>tank</Param>
+<Param>Lgn_spider</Param>
+<Param>spdr_rotary_cannon</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2365" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack1_2</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2366" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack1_2</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2367" disabled="0"><Name>a_setUnitPatrolZones</Name>
+<Param>prm=?</Param>
+<Param>patrol1_2</Param>
+<Param>patrol3 patrol4 patrol5 patrol6</Param>
+</Action>
+<Action guid="2368" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>patrol1_2</Param>
+<Param>aggressive</Param>
+<Param>patrol</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2448"><Name>p3_1_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2449" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2450" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>dogz1_3</Param>
+<Param>patrol1_3</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2451" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>dogz1_3</Param>
+<Param>patrol1_3</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>prm=?</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2452" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack1_3</Param>
+<Param>attack1_3</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2453" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack2_3</Param>
+<Param>attack1_3</Param>
+<Param>tank</Param>
+<Param>Lgn_spider</Param>
+<Param>spdr_rotary_cannon</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2454" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack1_3</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2455" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack1_3</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2456" disabled="0"><Name>a_setUnitPatrolZones</Name>
+<Param>prm=?</Param>
+<Param>patrol1_3</Param>
+<Param>patrol3 patrol4 patrol5 patrol6</Param>
+</Action>
+<Action guid="2457" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>patrol1_3</Param>
+<Param>aggressive</Param>
+<Param>patrol</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2458"><Name>p4_1_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2459" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2460" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>dogz1_4</Param>
+<Param>patrol1_4</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2461" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>dogz2_4</Param>
+<Param>patrol1_4</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>prm=?</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2462" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack1_4</Param>
+<Param>attack1_4</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2463" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack2_4</Param>
+<Param>attack1_4</Param>
+<Param>tank</Param>
+<Param>Lgn_spider</Param>
+<Param>spdr_rotary_cannon</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2464" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack1_4</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2465" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack1_4</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2466" disabled="0"><Name>a_setUnitPatrolZones</Name>
+<Param>prm=?</Param>
+<Param>patrol1_4</Param>
+<Param>patrol1 patrol2 patrol3 patrol4 patrol7</Param>
+</Action>
+<Action guid="2467" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>patrol1_4</Param>
+<Param>aggressive</Param>
+<Param>patrol</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2295"><Name>p1_2_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2296" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2297" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_1</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2298" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_1</Param>
+<Param>squad</Param>
+<Param>Lgn_swarm</Param>
+<Param>swarm_explosive</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2299" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack3_1</Param>
+<Param>attack2_1</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2300" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack4_1</Param>
+<Param>waiter2_1</Param>
+<Param>tank</Param>
+<Param>Lgn_spider</Param>
+<Param>spdr_atgm&amp;cannon</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2305" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack2_1</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2301" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter2_1</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2306" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack2_1</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2302" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter2_1</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="3442" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>3411</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2369"><Name>p2_2_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2370" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2371" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_2</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2372" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_2</Param>
+<Param>squad</Param>
+<Param>Lgn_swarm</Param>
+<Param>swarm_explosive</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2373" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack3_2</Param>
+<Param>attack2_2</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2374" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack4_2</Param>
+<Param>waiter2_2</Param>
+<Param>tank</Param>
+<Param>Lgn_spider</Param>
+<Param>spdr_atgm&amp;cannon</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2375" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack2_2</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2376" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter2_2</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2377" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack2_2</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2378" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter2_2</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="3443" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>3412</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2468"><Name>p3_2_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2469" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2470" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_3</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2471" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_3</Param>
+<Param>squad</Param>
+<Param>Lgn_swarm</Param>
+<Param>swarm_explosive</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2472" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack3_3</Param>
+<Param>attack2_3</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2473" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack4_3</Param>
+<Param>waiter2_3</Param>
+<Param>tank</Param>
+<Param>Lgn_spider</Param>
+<Param>spdr_atgm&amp;cannon</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2474" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack2_3</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2475" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter2_3</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2476" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack2_3</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2477" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter2_3</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="3444" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>3420</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2478"><Name>p4_2_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2479" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2480" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_4</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2481" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>prm=?</Param>
+<Param>attack2_4</Param>
+<Param>squad</Param>
+<Param>Lgn_swarm</Param>
+<Param>swarm_explosive</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2482" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack3_4</Param>
+<Param>attack2_4</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2483" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack4_4</Param>
+<Param>waiter2_4</Param>
+<Param>tank</Param>
+<Param>Lgn_spider</Param>
+<Param>spdr_atgm&amp;cannon</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2484" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack2_4</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2485" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter2_4</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2486" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack2_4</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2487" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter2_4</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="3445" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>3428</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2307"><Name>p1_3_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2308" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2309" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait1_1</Param>
+<Param>waiter3_1</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2310" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait2_1</Param>
+<Param>waiter3_1</Param>
+<Param>squad</Param>
+<Param>Lgn_swarm</Param>
+<Param>swarm_explosive</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2311" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack5_1</Param>
+<Param>attack3_1</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2312" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack6_1</Param>
+<Param>attack3_1</Param>
+<Param>car</Param>
+<Param>Lgn_platform</Param>
+<Param>Platform_mg&amp;cannon</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2317" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>attack3_1</Param>
+<Param>attack3_1</Param>
+</Action>
+<Action guid="2313" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack3_1</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2314" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter3_1</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2315" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack6_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2447" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter3_1</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2316" disabled="0"><Name>a_moveUnits</Name>
+<Param>wait1_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#player1_blocks</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2318" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2319" disabled="0"><Name>a_smartMoveToBuilding</Name>
+<Param>group</Param>
+<Param>waiter3_1</Param>
+<Param>25</Param>
+<Param>neutral</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2379"><Name>p2_3_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2380" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2381" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait1_2</Param>
+<Param>waiter3_2</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2382" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait2_2</Param>
+<Param>waiter3_2</Param>
+<Param>squad</Param>
+<Param>Lgn_swarm</Param>
+<Param>swarm_explosive</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2383" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack5_2</Param>
+<Param>attack3_2</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2384" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack6_2</Param>
+<Param>attack3_2</Param>
+<Param>car</Param>
+<Param>Lgn_platform</Param>
+<Param>Platform_mg&amp;cannon</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2385" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>attack3_2</Param>
+<Param>attack3_2</Param>
+</Action>
+<Action guid="2386" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack3_2</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2387" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter3_2</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2388" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack6_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2446" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter3_2</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2389" disabled="0"><Name>a_moveUnits</Name>
+<Param>wait1_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#player2_blocks</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2390" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2391" disabled="0"><Name>a_smartMoveToBuilding</Name>
+<Param>group</Param>
+<Param>waiter3_2</Param>
+<Param>25</Param>
+<Param>neutral</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2488"><Name>p3_3_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2489" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2490" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait1_3</Param>
+<Param>waiter3_3</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2491" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait2_3</Param>
+<Param>waiter3_3</Param>
+<Param>squad</Param>
+<Param>Lgn_swarm</Param>
+<Param>swarm_explosive</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2492" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack5_3</Param>
+<Param>attack3_3</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2493" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack6_3</Param>
+<Param>attack3_3</Param>
+<Param>car</Param>
+<Param>Lgn_platform</Param>
+<Param>Platform_mg&amp;plasma_cannon</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2494" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>attack3_3</Param>
+<Param>attack3_3</Param>
+</Action>
+<Action guid="2495" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack3_3</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2496" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter3_3</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2497" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack6_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2498" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter3_3</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2499" disabled="0"><Name>a_moveUnits</Name>
+<Param>wait1_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#player2_blocks</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2500" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2501" disabled="0"><Name>a_smartMoveToBuilding</Name>
+<Param>group</Param>
+<Param>waiter3_3</Param>
+<Param>25</Param>
+<Param>neutral</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2502"><Name>p4_3_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2503" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2504" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait1_4</Param>
+<Param>waiter3_4</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2505" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>wait2_4</Param>
+<Param>waiter3_4</Param>
+<Param>squad</Param>
+<Param>Lgn_swarm</Param>
+<Param>swarm_explosive</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2506" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack5_4</Param>
+<Param>attack3_4</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2507" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack6_4</Param>
+<Param>attack3_4</Param>
+<Param>car</Param>
+<Param>Lgn_platform</Param>
+<Param>Platform_plasma_mg&amp;plasma_cannon</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2508" disabled="0"><Name>a_loadGroupToTransportGroup</Name>
+<Param>attack3_4</Param>
+<Param>attack3_4</Param>
+</Action>
+<Action guid="2509" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack3_4</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2510" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>waiter3_4</Param>
+<Param>aggressive</Param>
+<Param>mobile-invader</Param>
+</Action>
+<Action guid="2511" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack6_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2512" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>waiter3_4</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2513" disabled="0"><Name>a_moveUnits</Name>
+<Param>wait1_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#player1_blocks</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2514" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2515" disabled="0"><Name>a_smartMoveToBuilding</Name>
+<Param>group</Param>
+<Param>waiter3_4</Param>
+<Param>25</Param>
+<Param>neutral</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2320"><Name>p1_4_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2321" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2322" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack10_1</Param>
+<Param>attack4_1</Param>
+<Param>squad</Param>
+<Param>Lgn_rev</Param>
+<Param>prm=?</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2323" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack9_1</Param>
+<Param>attack4_1</Param>
+<Param>squad</Param>
+<Param>Lgn_swarm</Param>
+<Param>swarm_explosive</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2324" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack7_1</Param>
+<Param>attack4_1</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2325" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack8_1</Param>
+<Param>attack4_1</Param>
+<Param>car</Param>
+<Param>Lgn_platform</Param>
+<Param>Platform_heavy_rotary_cannon</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2327" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack4_1</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2333" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack7_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2334" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack8_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2335" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack9_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2329" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack10_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2331" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2336" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack4_1</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2416"><Name>p2_4_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2417" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2418" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack10_2</Param>
+<Param>attack4_2</Param>
+<Param>squad</Param>
+<Param>Lgn_rev</Param>
+<Param>prm=?</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2419" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack9_2</Param>
+<Param>attack4_2</Param>
+<Param>squad</Param>
+<Param>Lgn_swarm</Param>
+<Param>swarm_explosive</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2420" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack7_2</Param>
+<Param>attack4_2</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2421" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack8_2</Param>
+<Param>attack4_2</Param>
+<Param>car</Param>
+<Param>Lgn_platform</Param>
+<Param>Platform_heavy_rotary_cannon</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2422" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack4_2</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2423" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack7_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2424" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack8_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2425" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack9_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2426" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack10_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2427" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2428" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack4_2</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2516"><Name>p3_4_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2517" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2518" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack10_3</Param>
+<Param>attack4_3</Param>
+<Param>squad</Param>
+<Param>Lgn_rev</Param>
+<Param>prm=?</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2519" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack9_3</Param>
+<Param>attack4_3</Param>
+<Param>squad</Param>
+<Param>Lgn_swarm</Param>
+<Param>swarm_explosive</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2520" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack7_3</Param>
+<Param>attack4_3</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2521" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack8_3</Param>
+<Param>attack4_3</Param>
+<Param>car</Param>
+<Param>Lgn_platform</Param>
+<Param>Platform_heavy_twinplasma</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2522" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack4_3</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2523" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack7_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2524" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack8_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2525" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack9_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2526" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack10_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2527" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2528" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack4_3</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2529"><Name>p4_4_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2530" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2531" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack10_4</Param>
+<Param>attack4_4</Param>
+<Param>squad</Param>
+<Param>Lgn_rev</Param>
+<Param>prm=?</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2532" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack9_4</Param>
+<Param>attack4_4</Param>
+<Param>squad</Param>
+<Param>Lgn_swarm</Param>
+<Param>swarm_explosive</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2533" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack7_4</Param>
+<Param>attack4_4</Param>
+<Param>squad</Param>
+<Param>Lgn_homunculus</Param>
+<Param>homunculus_NGSW-R_SMAW</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2534" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack8_4</Param>
+<Param>attack4_4</Param>
+<Param>car</Param>
+<Param>Lgn_platform</Param>
+<Param>Platform_heavy_twinplasma</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2535" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack4_4</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2536" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack7_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2537" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack8_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2538" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack9_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2539" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack10_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>#patrol_zones2</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2540" disabled="0"><Name>a_waitTime</Name>
+<Param>50</Param>
+</Action>
+<Action guid="2541" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack4_4</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2337"><Name>p1_5_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2338" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2341" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack11_1</Param>
+<Param>attack5_1</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2342" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack12_1</Param>
+<Param>attack5_1</Param>
+<Param>tank</Param>
+<Param>Lgn_tank</Param>
+<Param>lgn_tank_smoke_gl</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2343" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack5_1</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2346" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack11_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>player1_check</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2347" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack12_1</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2348" disabled="0"><Name>a_waitTime</Name>
+<Param>20</Param>
+</Action>
+<Action guid="2349" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack5_1</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2429"><Name>p2_5_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2430" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2431" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack11_2</Param>
+<Param>attack5_2</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2432" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack12_2</Param>
+<Param>attack5_2</Param>
+<Param>tank</Param>
+<Param>Lgn_tank</Param>
+<Param>lgn_tank_smoke_gl</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2433" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack5_2</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2434" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack11_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>player2_attack</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2435" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack12_2</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2436" disabled="0"><Name>a_waitTime</Name>
+<Param>20</Param>
+</Action>
+<Action guid="2437" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack5_2</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2542"><Name>p3_5_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2543" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2544" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack11_3</Param>
+<Param>attack5_3</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2545" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack12_3</Param>
+<Param>attack5_3</Param>
+<Param>tank</Param>
+<Param>Lgn_tank</Param>
+<Param>lgn_tank_smoke_gl</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2546" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack5_3</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2547" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack11_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>player2_attack</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2548" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack12_3</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2549" disabled="0"><Name>a_waitTime</Name>
+<Param>20</Param>
+</Action>
+<Action guid="2550" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack5_3</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2551"><Name>p4_5_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2552" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2553" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack11_4</Param>
+<Param>attack5_4</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2554" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack12_4</Param>
+<Param>attack5_4</Param>
+<Param>tank</Param>
+<Param>Lgn_tank</Param>
+<Param>lgn_tank_smoke_gl</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2555" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack5_4</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2556" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack11_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>player1_check</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2557" disabled="0"><Name>a_moveUnits</Name>
+<Param>attack12_4</Param>
+<Param>prm=?</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2558" disabled="0"><Name>a_waitTime</Name>
+<Param>20</Param>
+</Action>
+<Action guid="2559" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack5_4</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2350"><Name>p1_6_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2351" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player1</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2352" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack13_1</Param>
+<Param>attack6_1</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2353" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack14_1</Param>
+<Param>attack6_1</Param>
+<Param>tank</Param>
+<Param>Lgn_spider</Param>
+<Param>spdr_ffar&amp;rotary_cannon</Param>
+<Param>player1_spwn</Param>
+<Param>player</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2354" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack6_1</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2356" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_1</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2357" disabled="0"><Name>a_waitTime</Name>
+<Param>35</Param>
+</Action>
+<Action guid="2358" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_1</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2438"><Name>p2_6_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2439" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player2</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2440" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack13_2</Param>
+<Param>attack6_2</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2441" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack14_2</Param>
+<Param>attack6_2</Param>
+<Param>tank</Param>
+<Param>Lgn_spider</Param>
+<Param>spdr_ffar&amp;rotary_cannon</Param>
+<Param>player2_spwn</Param>
+<Param>player2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2442" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack6_2</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2443" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_2</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2444" disabled="0"><Name>a_waitTime</Name>
+<Param>35</Param>
+</Action>
+<Action guid="2445" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_2</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2560"><Name>p3_6_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2561" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player3</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2562" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack13_3</Param>
+<Param>attack6_3</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2563" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack14_3</Param>
+<Param>attack6_3</Param>
+<Param>tank</Param>
+<Param>Lgn_spider</Param>
+<Param>spdr_ffar&amp;rotary_cannon</Param>
+<Param>player3_spwn</Param>
+<Param>player3</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2564" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack6_3</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2565" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_3</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2566" disabled="0"><Name>a_waitTime</Name>
+<Param>35</Param>
+</Action>
+<Action guid="2567" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_3</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2568"><Name>p4_6_l</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2569" disabled="0"><Name>c_variableOperations</Name>
+<Param>g_s_player4</Param>
+<Param>equal</Param>
+<Param>legion</Param>
+</Condition>
+<Action guid="2570" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack13_4</Param>
+<Param>attack6_4</Param>
+<Param>squad</Param>
+<Param>Lgn_wolfpack</Param>
+<Param>wolfpack_plasma</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2571" disabled="0"><Name>a_spawnUnitGroupToZone</Name>
+<Param>attack14_4</Param>
+<Param>attack6_4</Param>
+<Param>tank</Param>
+<Param>Lgn_spider</Param>
+<Param>spdr_ffar&amp;rotary_cannon</Param>
+<Param>player4_spwn</Param>
+<Param>player4</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+<Param>2</Param>
+<Param>prm=?</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2572" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>attack6_4</Param>
+<Param>aggressive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2573" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_4</Param>
+<Param>zone</Param>
+<Param>#conc</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+<Action guid="2574" disabled="0"><Name>a_waitTime</Name>
+<Param>35</Param>
+</Action>
+<Action guid="2575" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>attack6_4</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>no</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2597"><Name>patrol1_1_work</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2591" disabled="0"><Name>c_groupUnderAttack</Name>
+<Param>patrol1_1</Param>
+<Param>normal</Param>
+</Condition>
+<Action guid="2592" disabled="0"><Name>a_stop</Name>
+<Param>car1_1</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2593" disabled="0"><Name>a_dropOffUnits</Name>
+<Param>landing_party</Param>
+<Param>car1_1</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2594" disabled="0"><Name>a_waitTime</Name>
+<Param>2</Param>
+</Action>
+<Action guid="2596" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>patrol1_1</Param>
+<Param>defensive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2595" disabled="0"><Name>a_smartMoveToBuilding</Name>
+<Param>unit</Param>
+<Param>sniper1_1</Param>
+<Param>30</Param>
+<Param>neutral</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2598"><Name>patrol1_2_work</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2599" disabled="0"><Name>c_groupUnderAttack</Name>
+<Param>patrol1_2</Param>
+<Param>normal</Param>
+</Condition>
+<Action guid="2600" disabled="0"><Name>a_stop</Name>
+<Param>car1_2</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2601" disabled="0"><Name>a_dropOffUnits</Name>
+<Param>landing_party</Param>
+<Param>car1_2</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2602" disabled="0"><Name>a_waitTime</Name>
+<Param>2</Param>
+</Action>
+<Action guid="2603" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>patrol1_2</Param>
+<Param>defensive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2604" disabled="0"><Name>a_smartMoveToBuilding</Name>
+<Param>unit</Param>
+<Param>sniper1_2</Param>
+<Param>30</Param>
+<Param>neutral</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2605"><Name>patrol1_3_work</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2606" disabled="0"><Name>c_groupUnderAttack</Name>
+<Param>patrol1_3</Param>
+<Param>normal</Param>
+</Condition>
+<Action guid="2607" disabled="0"><Name>a_stop</Name>
+<Param>car1_3</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2608" disabled="0"><Name>a_dropOffUnits</Name>
+<Param>landing_party</Param>
+<Param>car1_3</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2609" disabled="0"><Name>a_waitTime</Name>
+<Param>2</Param>
+</Action>
+<Action guid="2610" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>patrol1_3</Param>
+<Param>defensive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2611" disabled="0"><Name>a_smartMoveToBuilding</Name>
+<Param>unit</Param>
+<Param>sniper1_3</Param>
+<Param>30</Param>
+<Param>neutral</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2612"><Name>patrol1_4_work</Name>
+<ExecNumber>1</ExecNumber>
+<Condition guid="2613" disabled="0"><Name>c_groupUnderAttack</Name>
+<Param>patrol1_4</Param>
+<Param>normal</Param>
+</Condition>
+<Action guid="2614" disabled="0"><Name>a_stop</Name>
+<Param>car1_4</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2615" disabled="0"><Name>a_dropOffUnits</Name>
+<Param>landing_party</Param>
+<Param>car1_4</Param>
+<Param>prm=?</Param>
+</Action>
+<Action guid="2616" disabled="0"><Name>a_waitTime</Name>
+<Param>2</Param>
+</Action>
+<Action guid="2617" disabled="0"><Name>a_changeUnitBehaviorAndAiType</Name>
+<Param>prm=?</Param>
+<Param>patrol1_4</Param>
+<Param>defensive</Param>
+<Param>mobile</Param>
+</Action>
+<Action guid="2618" disabled="0"><Name>a_smartMoveToBuilding</Name>
+<Param>unit</Param>
+<Param>sniper1_4</Param>
+<Param>30</Param>
+<Param>neutral</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="2897"><Name>timeline_1</Name>
+<ExecNumber>1</ExecNumber>
+<Action guid="2975" disabled="0"><Name>a_label</Name>
+<Param>restart</Param>
+</Action>
+<Action guid="2953" disabled="0"><Name>a_setVariable</Name>
+<Param>timeline_1</Param>
+<Param>random</Param>
+<Param>1</Param>
+</Action>
+<Action guid="2955" disabled="0"><Name>a_gotoIf</Name>
+<Param>timeline_1==0</Param>
+<Param>0</Param>
+</Action>
+<Action guid="2954" disabled="0"><Name>a_gotoIf</Name>
+<Param>timeline_1==1</Param>
+<Param>1</Param>
+</Action>
+<Action guid="2956" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="2957" disabled="0"><Name>a_label</Name>
+<Param>0</Param>
+</Action>
+<Action guid="2961" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2576</Param>
+</Action>
+<Action guid="2962" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2290</Param>
+</Action>
+<Action guid="2960" disabled="0"><Name>a_waitTime</Name>
+<Param>65</Param>
+</Action>
+<Action guid="2964" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2673</Param>
+</Action>
+<Action guid="2965" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2295</Param>
+</Action>
+<Action guid="2963" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="2967" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2769</Param>
+</Action>
+<Action guid="2968" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2320</Param>
+</Action>
+<Action guid="2966" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="2970" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2865</Param>
+</Action>
+<Action guid="2971" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2350</Param>
+</Action>
+<Action guid="2969" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="2973" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2829</Param>
+</Action>
+<Action guid="2974" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2337</Param>
+</Action>
+<Action guid="2972" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="2977" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2673</Param>
+</Action>
+<Action guid="2978" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2295</Param>
+</Action>
+<Action guid="2976" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="2983" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2713</Param>
+</Action>
+<Action guid="2984" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2307</Param>
+</Action>
+<Action guid="2979" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="2959" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2576</Param>
+</Action>
+<Action guid="2958" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2290</Param>
+</Action>
+<Action guid="2982" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="2986" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2769</Param>
+</Action>
+<Action guid="2987" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2320</Param>
+</Action>
+<Action guid="2985" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="2989" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2673</Param>
+</Action>
+<Action guid="2990" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2295</Param>
+</Action>
+<Action guid="2988" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="2992" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2829</Param>
+</Action>
+<Action guid="2993" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2337</Param>
+</Action>
+<Action guid="2991" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="2995" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2713</Param>
+</Action>
+<Action guid="2996" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2307</Param>
+</Action>
+<Action guid="2994" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="2998" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2865</Param>
+</Action>
+<Action guid="2999" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2350</Param>
+</Action>
+<Action guid="2997" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3001" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2576</Param>
+</Action>
+<Action guid="3002" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2290</Param>
+</Action>
+<Action guid="3000" disabled="0"><Name>a_waitTime</Name>
+<Param>75</Param>
+</Action>
+<Action guid="3004" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2769</Param>
+</Action>
+<Action guid="3005" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2320</Param>
+</Action>
+<Action guid="3003" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="3010" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2713</Param>
+</Action>
+<Action guid="3011" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2307</Param>
+</Action>
+<Action guid="3008" disabled="0"><Name>a_gotoLabel</Name>
+<Param>restart</Param>
+</Action>
+<Action guid="3009" disabled="0"><Name>a_label</Name>
+<Param>1</Param>
+</Action>
+<Action guid="3013" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2673</Param>
+</Action>
+<Action guid="3014" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2295</Param>
+</Action>
+<Action guid="3012" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3016" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2576</Param>
+</Action>
+<Action guid="3017" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2290</Param>
+</Action>
+<Action guid="3015" disabled="0"><Name>a_waitTime</Name>
+<Param>90</Param>
+</Action>
+<Action guid="3019" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2829</Param>
+</Action>
+<Action guid="3020" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2337</Param>
+</Action>
+<Action guid="3018" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="3022" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2713</Param>
+</Action>
+<Action guid="3023" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2307</Param>
+</Action>
+<Action guid="3021" disabled="0"><Name>a_waitTime</Name>
+<Param>75</Param>
+</Action>
+<Action guid="3025" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2769</Param>
+</Action>
+<Action guid="3026" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2320</Param>
+</Action>
+<Action guid="3024" disabled="0"><Name>a_waitTime</Name>
+<Param>65</Param>
+</Action>
+<Action guid="3028" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2865</Param>
+</Action>
+<Action guid="3029" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2350</Param>
+</Action>
+<Action guid="3027" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="3031" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2576</Param>
+</Action>
+<Action guid="3032" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2290</Param>
+</Action>
+<Action guid="3030" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="3034" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2713</Param>
+</Action>
+<Action guid="3035" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2307</Param>
+</Action>
+<Action guid="3033" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3037" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2673</Param>
+</Action>
+<Action guid="3038" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2295</Param>
+</Action>
+<Action guid="3036" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3040" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2769</Param>
+</Action>
+<Action guid="3041" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2320</Param>
+</Action>
+<Action guid="3039" disabled="0"><Name>a_waitTime</Name>
+<Param>65</Param>
+</Action>
+<Action guid="3043" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2865</Param>
+</Action>
+<Action guid="3044" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2350</Param>
+</Action>
+<Action guid="3042" disabled="0"><Name>a_waitTime</Name>
+<Param>65</Param>
+</Action>
+<Action guid="3046" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2576</Param>
+</Action>
+<Action guid="3047" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2290</Param>
+</Action>
+<Action guid="3045" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3049" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2829</Param>
+</Action>
+<Action guid="3050" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2337</Param>
+</Action>
+<Action guid="3048" disabled="0"><Name>a_waitTime</Name>
+<Param>75</Param>
+</Action>
+<Action guid="3053" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2713</Param>
+</Action>
+<Action guid="3052" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2307</Param>
+</Action>
+<Action guid="3051" disabled="0"><Name>a_waitTime</Name>
+<Param>85</Param>
+</Action>
+<Action guid="3007" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2769</Param>
+</Action>
+<Action guid="2981" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2320</Param>
+</Action>
+<Action guid="3054" disabled="0"><Name>a_gotoLabel</Name>
+<Param>restart</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="3055"><Name>timeline_2</Name>
+<ExecNumber>1</ExecNumber>
+<Action guid="3056" disabled="0"><Name>a_label</Name>
+<Param>restart</Param>
+</Action>
+<Action guid="3057" disabled="0"><Name>a_setVariable</Name>
+<Param>timeline_2</Param>
+<Param>random</Param>
+<Param>1</Param>
+</Action>
+<Action guid="3058" disabled="0"><Name>a_gotoIf</Name>
+<Param>timeline_2==0</Param>
+<Param>0</Param>
+</Action>
+<Action guid="3059" disabled="0"><Name>a_gotoIf</Name>
+<Param>timeline_2==1</Param>
+<Param>1</Param>
+</Action>
+<Action guid="3060" disabled="0"><Name>a_endTrigger</Name>
+</Action>
+<Action guid="3061" disabled="0"><Name>a_label</Name>
+<Param>0</Param>
+</Action>
+<Action guid="3062" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2620</Param>
+</Action>
+<Action guid="3063" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2359</Param>
+</Action>
+<Action guid="3064" disabled="0"><Name>a_waitTime</Name>
+<Param>65</Param>
+</Action>
+<Action guid="3065" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2683</Param>
+</Action>
+<Action guid="3066" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2369</Param>
+</Action>
+<Action guid="3067" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3068" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2783</Param>
+</Action>
+<Action guid="3069" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2416</Param>
+</Action>
+<Action guid="3070" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3071" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2873</Param>
+</Action>
+<Action guid="3072" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2438</Param>
+</Action>
+<Action guid="3073" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3074" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2838</Param>
+</Action>
+<Action guid="3075" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2429</Param>
+</Action>
+<Action guid="3076" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3077" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2683</Param>
+</Action>
+<Action guid="3078" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2369</Param>
+</Action>
+<Action guid="3079" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="3080" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2727</Param>
+</Action>
+<Action guid="3081" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2379</Param>
+</Action>
+<Action guid="3082" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3083" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2620</Param>
+</Action>
+<Action guid="3084" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2359</Param>
+</Action>
+<Action guid="3085" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="3086" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2783</Param>
+</Action>
+<Action guid="3087" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2416</Param>
+</Action>
+<Action guid="3088" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3089" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2683</Param>
+</Action>
+<Action guid="3090" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2369</Param>
+</Action>
+<Action guid="3091" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3092" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2838</Param>
+</Action>
+<Action guid="3093" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2429</Param>
+</Action>
+<Action guid="3094" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3095" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2727</Param>
+</Action>
+<Action guid="3096" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2379</Param>
+</Action>
+<Action guid="3097" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="3098" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2873</Param>
+</Action>
+<Action guid="3099" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2438</Param>
+</Action>
+<Action guid="3100" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3101" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2620</Param>
+</Action>
+<Action guid="3102" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2359</Param>
+</Action>
+<Action guid="3103" disabled="0"><Name>a_waitTime</Name>
+<Param>75</Param>
+</Action>
+<Action guid="3104" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2783</Param>
+</Action>
+<Action guid="3105" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2416</Param>
+</Action>
+<Action guid="3106" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="3107" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2727</Param>
+</Action>
+<Action guid="3108" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2379</Param>
+</Action>
+<Action guid="3109" disabled="0"><Name>a_gotoLabel</Name>
+<Param>restart</Param>
+</Action>
+<Action guid="3110" disabled="0"><Name>a_label</Name>
+<Param>1</Param>
+</Action>
+<Action guid="3111" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2683</Param>
+</Action>
+<Action guid="3112" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2369</Param>
+</Action>
+<Action guid="3113" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3114" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2620</Param>
+</Action>
+<Action guid="3115" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2359</Param>
+</Action>
+<Action guid="3116" disabled="0"><Name>a_waitTime</Name>
+<Param>90</Param>
+</Action>
+<Action guid="3117" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2838</Param>
+</Action>
+<Action guid="3118" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2429</Param>
+</Action>
+<Action guid="3119" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="3120" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2727</Param>
+</Action>
+<Action guid="3121" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2379</Param>
+</Action>
+<Action guid="3122" disabled="0"><Name>a_waitTime</Name>
+<Param>75</Param>
+</Action>
+<Action guid="3123" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2783</Param>
+</Action>
+<Action guid="3124" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2416</Param>
+</Action>
+<Action guid="3125" disabled="0"><Name>a_waitTime</Name>
+<Param>65</Param>
+</Action>
+<Action guid="3126" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2873</Param>
+</Action>
+<Action guid="3127" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2438</Param>
+</Action>
+<Action guid="3128" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="3129" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2620</Param>
+</Action>
+<Action guid="3130" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2359</Param>
+</Action>
+<Action guid="3131" disabled="0"><Name>a_waitTime</Name>
+<Param>70</Param>
+</Action>
+<Action guid="3132" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2727</Param>
+</Action>
+<Action guid="3133" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2379</Param>
+</Action>
+<Action guid="3134" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3135" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2683</Param>
+</Action>
+<Action guid="3136" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2369</Param>
+</Action>
+<Action guid="3137" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3138" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2783</Param>
+</Action>
+<Action guid="3139" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2416</Param>
+</Action>
+<Action guid="3140" disabled="0"><Name>a_waitTime</Name>
+<Param>65</Param>
+</Action>
+<Action guid="3141" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2873</Param>
+</Action>
+<Action guid="3142" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2438</Param>
+</Action>
+<Action guid="3143" disabled="0"><Name>a_waitTime</Name>
+<Param>65</Param>
+</Action>
+<Action guid="3144" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2620</Param>
+</Action>
+<Action guid="3145" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2359</Param>
+</Action>
+<Action guid="3146" disabled="0"><Name>a_waitTime</Name>
+<Param>60</Param>
+</Action>
+<Action guid="3147" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2838</Param>
+</Action>
+<Action guid="3148" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2429</Param>
+</Action>
+<Action guid="3149" disabled="0"><Name>a_waitTime</Name>
+<Param>75</Param>
+</Action>
+<Action guid="3150" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2727</Param>
+</Action>
+<Action guid="3151" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2379</Param>
+</Action>
+<Action guid="3152" disabled="0"><Name>a_waitTime</Name>
+<Param>85</Param>
+</Action>
+<Action guid="3153" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2783</Param>
+</Action>
+<Action guid="3154" disabled="0"><Name>a_switchTriggerState</Name>
+<Param>activate</Param>
+<Param>2416</Param>
+</Action>
+<Action guid="3155" disabled="0"><Name>a_gotoLabel</Name>
+<Param>restart</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="3411"><Name>p1_conc_work</Name>
+<ExecNumber>0</ExecNumber>
+<Action guid="3408" disabled="0"><Name>a_waitTime</Name>
+<Param>177</Param>
+</Action>
+<Action guid="3405" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player</Param>
+<Param>north_concentrator1</Param>
+<Param>conc_storm_1</Param>
+</Action>
+<Action guid="3406" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player</Param>
+<Param>north_concentrator2</Param>
+<Param>conc_storm_1</Param>
+</Action>
+<Action guid="3407" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player</Param>
+<Param>south_concentrator1</Param>
+<Param>conc_storm_1</Param>
+</Action>
+<Action guid="3404" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player</Param>
+<Param>south_concentrator2</Param>
+<Param>conc_storm_1</Param>
+</Action>
+<Action guid="3409" disabled="0"><Name>a_waitTime</Name>
+<Param>3</Param>
+</Action>
+<Action guid="3410" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>conc_storm_1</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>yes</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="3412"><Name>p2_conc_work</Name>
+<ExecNumber>0</ExecNumber>
+<Action guid="3413" disabled="0"><Name>a_waitTime</Name>
+<Param>177</Param>
+</Action>
+<Action guid="3414" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player2</Param>
+<Param>north_concentrator1</Param>
+<Param>conc_storm_2</Param>
+</Action>
+<Action guid="3415" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player2</Param>
+<Param>north_concentrator2</Param>
+<Param>conc_storm_2</Param>
+</Action>
+<Action guid="3416" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player2</Param>
+<Param>south_concentrator1</Param>
+<Param>conc_storm_2</Param>
+</Action>
+<Action guid="3417" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player2</Param>
+<Param>south_concentrator2</Param>
+<Param>conc_storm_2</Param>
+</Action>
+<Action guid="3418" disabled="0"><Name>a_waitTime</Name>
+<Param>3</Param>
+</Action>
+<Action guid="3419" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>conc_storm_2</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>yes</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="3420"><Name>p3_conc_work</Name>
+<ExecNumber>0</ExecNumber>
+<Action guid="3421" disabled="0"><Name>a_waitTime</Name>
+<Param>177</Param>
+</Action>
+<Action guid="3422" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player3</Param>
+<Param>north_concentrator1</Param>
+<Param>conc_storm_3</Param>
+</Action>
+<Action guid="3423" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player3</Param>
+<Param>north_concentrator2</Param>
+<Param>conc_storm_3</Param>
+</Action>
+<Action guid="3424" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player3</Param>
+<Param>south_concentrator1</Param>
+<Param>conc_storm_3</Param>
+</Action>
+<Action guid="3425" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player3</Param>
+<Param>south_concentrator2</Param>
+<Param>conc_storm_3</Param>
+</Action>
+<Action guid="3426" disabled="0"><Name>a_waitTime</Name>
+<Param>3</Param>
+</Action>
+<Action guid="3427" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>conc_storm_3</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>yes</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+<Trigger any="0" active="0" cutsceneActive="0" guid="3428"><Name>p4_conc_work</Name>
+<ExecNumber>0</ExecNumber>
+<Action guid="3429" disabled="0"><Name>a_waitTime</Name>
+<Param>177</Param>
+</Action>
+<Action guid="3430" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player4</Param>
+<Param>north_concentrator1</Param>
+<Param>conc_storm_4</Param>
+</Action>
+<Action guid="3431" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player4</Param>
+<Param>north_concentrator2</Param>
+<Param>conc_storm_4</Param>
+</Action>
+<Action guid="3432" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player4</Param>
+<Param>south_concentrator1</Param>
+<Param>conc_storm_4</Param>
+</Action>
+<Action guid="3433" disabled="0"><Name>a_setUnitGroupInZone</Name>
+<Param>player4</Param>
+<Param>south_concentrator2</Param>
+<Param>conc_storm_4</Param>
+</Action>
+<Action guid="3434" disabled="0"><Name>a_waitTime</Name>
+<Param>3</Param>
+</Action>
+<Action guid="3435" disabled="0"><Name>a_moveUnits</Name>
+<Param>prm=?</Param>
+<Param>conc_storm_4</Param>
+<Param>zone</Param>
+<Param>point_1</Param>
+<Param>yes</Param>
+<Param>yes</Param>
+</Action>
+</Trigger>
+</Root>

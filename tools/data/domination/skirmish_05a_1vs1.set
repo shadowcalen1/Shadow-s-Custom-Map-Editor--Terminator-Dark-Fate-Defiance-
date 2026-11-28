@@ -1,0 +1,167 @@
+{
+	"type" : "skirmish",
+	"settings":
+	{
+		"faction" : [
+			["legion", "faction_legion.dds"],
+			["founders", "faction_founders.dds"]
+		],
+		"gametype": "Capture and hold",
+		"zone_points":[60,120,180,240],
+		"times":
+		[
+			15
+		]
+	},
+	"garrison":
+	{
+		"player": 
+		[
+			{
+				"name": "Founders",
+				"picture": "faction_founders.dds",
+				"max_command_points" : 15000,
+				"units":
+				[
+					["tank", "Fnd_bradley", "", 4],
+					["tank", "Fnd_bradley", "brd_plasma_blocks", 4],
+					["tank", "Fnd_bradley", "brd_rotary_cannon_blocks", 4],
+					["tank", "Fnd_bradley", "brd_atgm_plasma_blocks", 4],						
+					["tank", "Fnd_abrams", "", 2],
+					["tank", "Fnd_abrams", "abrms_plasma", 2],
+					["tank", "Fnd_m113", "", 4],
+					["tank", "Fnd_m113", "m113_recoilless_gun", 4],
+					["tank", "Fnd_m113", "m113_plasma_recoilless_gun", 4],
+					["tank", "Fnd_m113", "m113_plasma_hmg", 4],
+					["tank", "Fnd_m113", "m113_atgm_launcher", 4],					
+					["car", "Fnd_stryker", "Stryker_ceramic_hmg", 5],
+					["car", "Fnd_stryker", "Stryker_plasma_hmg", 5],
+					["car", "Fnd_stryker", "Stryker_minigun", 5],
+					["car", "Fnd_hamvee", "Hamvee_hmg_steel_armor", 5],
+					["car", "Fnd_hamvee", "Hamvee_plasma_hmg_steel_armor", 5],
+					["car", "Fnd_hamvee", "Hamvee_gl_mk19_steel_armor", 5],					
+					["car", "Fnd_hamvee", "Hamvee_gl_mk19", 5],
+					["car", "Fnd_hamvee", "Hamvee_plasma_hmg", 2],
+					["car", "Fnd_hamvee", "Hamvee_atgm", 2],
+					["car", "Fnd_hamvee", "Hamvee_minigun_steel_armor", 2],
+					["car", "Fnd_HEMTT_ammunition", "", 2],
+					["squad", "Fnd_engineers", "engineer_emp_hacking", 5],
+					["squad", "Fnd_engineers", "engineer_hacking", 5],
+					["squad", "Fnd_engineers", "engineer_emp_hacking_plasma", 5],					
+					["squad", "Fnd_infantry", "", 12],
+					["squad", "Fnd_infantry", "inf_NGSW-R_LWMMG", 12],
+					["squad", "Fnd_rangers", "", 10],
+					["squad", "Fnd_rangers", "rangers_emp", 5],
+					["squad", "Fnd_snipers", "", 10],
+					["squad", "Fnd_missile_squad", "", 5]
+				]
+			},
+			{
+				"name": "Legion",
+				"picture": "faction_legion.dds",
+				"max_command_points" : 15000,
+				"units":
+				[
+					["tank", "Lgn_tank", "lgn_tank_smoke_gl", 4],
+					["tank", "Lgn_spider", "spdr_atgm&cannon", 8],
+					["tank", "Lgn_spider", "spdr_rotary_cannon", 5],
+					["tank", "Lgn_spider", "", 10],	
+					["tank", "Lgn_spider", "spdr_ffar&cannon", 4],	
+					["car", "Lgn_platform", "Platform_heavy_rotary_cannon", 5],
+					["car", "Lgn_platform", "Platform_heavy_twinplasma", 5],
+					["car", "Lgn_platform", "Platform_heavy_plasma", 5],
+					["car", "Lgn_platform", "Platform_mg", 8],
+					["car", "Lgn_platform", "Platform_mg&cannon", 7],
+					["car", "Lgn_platform", "Platform_mg&plasma_cannon", 7],
+					["car", "Lgn_platform", "Platform_mg&vulcan", 7],
+					["car", "Lgn_platform", "Platform_plasma_mg", 7],
+					["car", "Lgn_platform_ammunition", "", 2],
+					["squad", "Lgn_homunculus", "", 15],							
+					["squad", "Lgn_homunculus", "homunculus_SMAW", 8],
+					["squad", "Lgn_homunculus", "homunculus_NGSW-R_SMAW", 8],
+					["squad", "Lgn_homunculus", "homunculus_NGSW-R_Barret_HandGL", 8],
+					["squad", "Lgn_wolfpack", "wolfpack_plasma_jump_sitlie", 10],
+					["squad", "Lgn_wolfpack", "wolfpack_rifle_jump_sitlie", 10],
+					["squad", "Lgn_swarm", "swarm_explosive", 12],
+					["squad", "Lgn_swarm", "", 8],
+					["squad", "Lgn_rev", "rev_plasma", 4],
+					["squad", "Lgn_rev", "", 4]
+				]
+			}
+		],
+		"player2":
+		[
+			{
+				"name": "Legion",
+				"picture": "faction_legion.dds",
+				"max_command_points" : 15000,
+				"units":
+				[
+					["tank", "Lgn_tank", "lgn_tank_smoke_gl", 4],
+					["tank", "Lgn_spider", "spdr_atgm&cannon", 3],
+					["tank", "Lgn_spider", "spdr_rotary_cannon", 3],
+					["tank", "Lgn_spider", "", 5],	
+					["tank", "Lgn_spider", "spdr_ffar&cannon", 3],	
+					["car", "Lgn_platform", "Platform_heavy_rotary_cannon", 3],
+					["car", "Lgn_platform", "Platform_heavy_twinplasma", 1],
+					["car", "Lgn_platform", "Platform_heavy_plasma", 1],
+					["car", "Lgn_platform", "Platform_mg", 4],
+					["car", "Lgn_platform", "Platform_mg&cannon", 4],
+					["car", "Lgn_platform", "Platform_mg&plasma_cannon", 4],
+					["car", "Lgn_platform", "Platform_mg&vulcan", 4],
+					["car", "Lgn_platform", "Platform_plasma_mg", 4],
+					["car", "Lgn_platform_ammunition", "", 2],
+					["squad", "Lgn_homunculus", "", 6],							
+					["squad", "Lgn_homunculus", "homunculus_SMAW", 6],
+					["squad", "Lgn_homunculus", "homunculus_NGSW-R_SMAW", 5],
+					["squad", "Lgn_homunculus", "homunculus_NGSW-R_Barret_HandGL", 5],
+					["squad", "Lgn_wolfpack", "wolfpack_plasma_jump_sitlie", 8],
+					["squad", "Lgn_wolfpack", "wolfpack_rifle_jump_sitlie", 8],
+					["squad", "Lgn_swarm", "swarm_explosive", 10],
+					["squad", "Lgn_swarm", "", 5],
+					["squad", "Lgn_rev", "rev_plasma", 1],
+					["squad", "Lgn_rev", "", 1]
+				]
+			},
+			{
+				"name": "Founders",
+				"picture": "faction_founders.dds",
+				"max_command_points" : 15000,
+				"units":
+				[
+					["tank", "Fnd_bradley", "", 4],
+					["tank", "Fnd_bradley", "brd_plasma_blocks", 4],
+					["tank", "Fnd_bradley", "brd_rotary_cannon_blocks", 4],
+					["tank", "Fnd_bradley", "brd_atgm_plasma_blocks", 4],						
+					["tank", "Fnd_abrams", "", 2],
+					["tank", "Fnd_abrams", "abrms_plasma", 2],
+					["tank", "Fnd_m113", "", 4],
+					["tank", "Fnd_m113", "m113_recoilless_gun", 4],
+					["tank", "Fnd_m113", "m113_plasma_recoilless_gun", 4],
+					["tank", "Fnd_m113", "m113_plasma_hmg", 4],
+					["tank", "Fnd_m113", "m113_atgm_launcher", 4],					
+					["car", "Fnd_stryker", "Stryker_ceramic_hmg", 5],
+					["car", "Fnd_stryker", "Stryker_plasma_hmg", 5],
+					["car", "Fnd_stryker", "Stryker_minigun", 5],
+					["car", "Fnd_hamvee", "Hamvee_hmg_steel_armor", 5],
+					["car", "Fnd_hamvee", "Hamvee_plasma_hmg_steel_armor", 5],
+					["car", "Fnd_hamvee", "Hamvee_gl_mk19_steel_armor", 5],					
+					["car", "Fnd_hamvee", "Hamvee_gl_mk19", 5],
+					["car", "Fnd_hamvee", "Hamvee_plasma_hmg", 2],
+					["car", "Fnd_hamvee", "Hamvee_atgm", 2],
+					["car", "Fnd_hamvee", "Hamvee_minigun_steel_armor", 2],
+					["car", "Fnd_HEMTT_ammunition", "", 2],
+					["squad", "Fnd_engineers", "engineer_emp_hacking", 5],
+					["squad", "Fnd_engineers", "engineer_hacking", 5],
+					["squad", "Fnd_engineers", "engineer_emp_hacking_plasma", 5],					
+					["squad", "Fnd_infantry", "", 12],
+					["squad", "Fnd_infantry", "inf_NGSW-R_LWMMG", 12],
+					["squad", "Fnd_rangers", "", 10],
+					["squad", "Fnd_rangers", "rangers_emp", 5],
+					["squad", "Fnd_snipers", "", 10],
+					["squad", "Fnd_missile_squad", "", 5]
+				]
+			}
+		]
+	}
+}

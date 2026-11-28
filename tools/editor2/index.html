@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Map editor</title>
+<link rel="stylesheet" href="/v2/editor.css">
+</head><body>
+<header id="top">
+ <nav id="menubar" aria-label="Menus">
+  <button class="mb" data-menu="file">File</button><button class="mb" data-menu="edit">Edit</button><button class="mb" data-menu="game">Game</button><button class="mb" data-menu="help">Help</button>
+ </nav>
+ <span class="vsep"></span>
+ <div id="modes" role="tablist" aria-label="Modes"></div>
+ <span class="grow"></span>
+ <div id="chips"></div>
+ <div id="proj"><b id="projName">…</b> <span id="saveState" class="mut"></span></div>
+</header>
+<div id="row2"><div id="tools"></div><div id="row2right"></div><div id="row2extra"></div><span class="grow"></span></div>
+<div id="main">
+ <div id="wrap">
+  <canvas id="cv"></canvas>
+  <div id="where" class="ovl"></div>
+  <div id="coords" class="ovl"></div>
+  <div id="banner"><span id="bannerTxt"></span><button id="bTheirs" class="btn">Load the other version</button><button id="bMine" class="btn">Keep mine</button></div>
+  <div id="noteBox"><input id="noteIn" placeholder="Note text, Enter to pin"></div>
+  <div id="flash"></div>
+ </div>
+ <aside id="side"></aside>
+</div>
+<div id="menu" class="menu" hidden></div>
+<div id="pop" hidden></div>
+<div id="dlgBack" hidden><section id="dlg" role="dialog" aria-modal="true"></section></div>
+<script src="/data.js"></script>
+<script src="/v2/core.js"></script>
+<script src="/v2/view.js"></script>
+<script src="/v2/ui.js"></script>
+</body></html>

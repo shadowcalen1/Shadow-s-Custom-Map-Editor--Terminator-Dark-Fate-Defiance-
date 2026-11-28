@@ -1,0 +1,1133 @@
+{
+ "doc": "Zone types and game mode slots (📄5.2f item 3b, version B). Read by the editor (ui.js) and the export (project_ops.py).",
+ "zone_types": {
+  "plain": {
+   "name": "Plain zone",
+   "group": "General",
+   "does": "a marked area for your own scripts",
+   "shape": "rect",
+   "size": [
+    40,
+    40
+   ],
+   "kind": "passive",
+   "color": "#c9ced5"
+  },
+  "plain_circle": {
+   "name": "Plain circle",
+   "group": "General",
+   "does": "a round marked area",
+   "shape": "circle",
+   "size": [
+    20
+   ],
+   "kind": "passive",
+   "color": "#c9ced5"
+  },
+  "player_start": {
+   "name": "Player start",
+   "group": "Domination",
+   "does": "where a player begins · faces the middle unless turned",
+   "shape": "rect",
+   "size": [
+    24,
+    24
+   ],
+   "kind": "spawn",
+   "color": "#5ab0ff",
+   "auto_yaw": true
+  },
+  "capture_point": {
+   "name": "Capture point",
+   "group": "Domination",
+   "does": "a zone the sides fight over",
+   "shape": "rect",
+   "size": [
+    100,
+    100
+   ],
+   "kind": "control",
+   "color": "#ffffff"
+  },
+  "sector_start": {
+   "name": "Sector start",
+   "group": "Uprising",
+   "does": "where a side begins a sector battle",
+   "shape": "rect",
+   "size": [
+    20,
+    10
+   ],
+   "kind": "spawn",
+   "color": "#ffd166",
+   "parts": {
+    "spots": 8
+   }
+  },
+  "ally_start": {
+   "name": "Ally start",
+   "group": "Uprising",
+   "does": "helpers arrive here",
+   "shape": "rect",
+   "size": [
+    20,
+    10
+   ],
+   "kind": "spawn",
+   "color": "#b48cff"
+  },
+  "tech_start": {
+   "name": "Tech start",
+   "group": "Uprising",
+   "does": "an enemy tech vehicle arrives here",
+   "shape": "circle",
+   "size": [
+    10
+   ],
+   "kind": "spawn",
+   "color": "#b48cff"
+  },
+  "tech_point": {
+   "name": "Tech stop",
+   "group": "Uprising",
+   "does": "the enemy tech vehicle drives between these",
+   "shape": "circle",
+   "size": [
+    12
+   ],
+   "kind": "passive",
+   "color": "#b48cff"
+  },
+  "pullout": {
+   "name": "Pull-out point",
+   "group": "Uprising",
+   "does": "your units leave the battle here",
+   "shape": "rect",
+   "size": [
+    60,
+    40
+   ],
+   "kind": "passive",
+   "color": "#7db7ff",
+   "parts": {
+    "decal": "evac"
+   }
+  },
+  "escape": {
+   "name": "Escape point",
+   "group": "Uprising",
+   "does": "the losers drive off the map here",
+   "shape": "rect",
+   "size": [
+    50,
+    40
+   ],
+   "kind": "passive",
+   "color": "#f0b45a"
+  },
+  "supply_base": {
+   "name": "Supply base spot",
+   "group": "Uprising",
+   "does": "enemy supply trucks stand here",
+   "shape": "circle",
+   "size": [
+    16
+   ],
+   "kind": "passive",
+   "color": "#7fd08a"
+  },
+  "gather": {
+   "name": "Gathering zone",
+   "group": "Uprising",
+   "does": "attackers gather here before moving in",
+   "shape": "circle",
+   "size": [
+    20
+   ],
+   "kind": "passive",
+   "color": "#9aa3ab"
+  },
+  "patrol_stop": {
+   "name": "Patrol stop",
+   "group": "Uprising",
+   "does": "patrol groups drive a loop of these",
+   "shape": "circle",
+   "size": [
+    12
+   ],
+   "kind": "passive",
+   "color": "#9aa3ab"
+  },
+  "civ_stop": {
+   "name": "Civilian stop",
+   "group": "Uprising",
+   "does": "civilians walk and drive between these after you win",
+   "shape": "circle",
+   "size": [
+    12
+   ],
+   "kind": "passive",
+   "color": "#e6a0c8"
+  },
+  "civ_entry": {
+   "name": "Civilian entry",
+   "group": "Uprising",
+   "does": "civilian trucks arrive here",
+   "shape": "rect",
+   "size": [
+    20,
+    10
+   ],
+   "kind": "spawn",
+   "color": "#e6a0c8"
+  },
+  "marauder_entry": {
+   "name": "Marauder entry",
+   "group": "Uprising",
+   "does": "a marauder band arrives here",
+   "shape": "rect",
+   "size": [
+    20,
+    10
+   ],
+   "kind": "spawn",
+   "color": "#ff7a5a"
+  },
+  "marauder_stop": {
+   "name": "Marauder stop",
+   "group": "Uprising",
+   "does": "the band drives through these",
+   "shape": "circle",
+   "size": [
+    16
+   ],
+   "kind": "passive",
+   "color": "#ff7a5a"
+  },
+  "distress_check": {
+   "name": "Distress area",
+   "group": "Uprising",
+   "does": "around the distress building: decides rescue or ambush",
+   "shape": "rect",
+   "size": [
+    40,
+    40
+   ],
+   "kind": "passive",
+   "color": "#c39bff"
+  },
+  "route_stop": {
+   "name": "Route stop",
+   "group": "Convoy",
+   "does": "the convoy drives through these in order",
+   "shape": "circle",
+   "size": [
+    15
+   ],
+   "kind": "escort",
+   "color": "#ffd166"
+  },
+  "checkpoint": {
+   "name": "Checkpoint",
+   "group": "Convoy",
+   "does": "fought over: the side holding it decides if the convoy goes on",
+   "shape": "circle",
+   "size": [
+    26
+   ],
+   "kind": "control",
+   "color": "#9ad0ff"
+  },
+  "ambush": {
+   "name": "Ambush spot",
+   "group": "Convoy",
+   "does": "attackers wait here",
+   "shape": "circle",
+   "size": [
+    20
+   ],
+   "kind": "passive",
+   "color": "#ff7a5a"
+  },
+  "exit": {
+   "name": "Exit",
+   "group": "Convoy",
+   "does": "the convoy leaves the map here",
+   "shape": "rect",
+   "size": [
+    56,
+    24
+   ],
+   "kind": "passive",
+   "color": "#7fd08a"
+  },
+  "convoy_spot": {
+   "name": "Convoy vehicle spot",
+   "group": "Convoy",
+   "does": "one convoy vehicle starts here",
+   "shape": "circle",
+   "size": [
+    8
+   ],
+   "kind": "passive",
+   "color": "#ffd166"
+  },
+  "abandoned": {
+   "name": "Abandoned vehicle spot",
+   "group": "Uprising",
+   "does": "an abandoned vehicle stands here (its vehicle: with the later units stamp)",
+   "shape": "circle",
+   "size": [
+    8
+   ],
+   "kind": "passive",
+   "color": "#a0a8b0"
+  },
+  "start_area": {
+   "name": "Start area",
+   "group": "Uprising",
+   "does": "a side's own ground around its start, edged with restricted-area markers (Uprising Domination)",
+   "shape": "rect",
+   "size": [
+    240,
+    160
+   ],
+   "kind": "passive",
+   "color": "#5ab0ff"
+  }
+ },
+ "modes": {
+  "domination_1v1": {
+   "name": "Domination 1v1",
+   "family": "skirmish",
+   "export": true,
+   "slots": [
+    {
+     "key": "p1",
+     "label": "Side 1 · player 1",
+     "type": "player_start",
+     "does": ""
+    },
+    {
+     "key": "p2",
+     "label": "Side 2 · player 1",
+     "type": "player_start",
+     "does": ""
+    },
+    {
+     "key": "p4",
+     "label": "Side 1 · player 2",
+     "type": "player_start",
+     "does": ""
+    },
+    {
+     "key": "p3",
+     "label": "Side 2 · player 2",
+     "type": "player_start",
+     "does": ""
+    },
+    {
+     "key": "points",
+     "label": "Capture points",
+     "type": "capture_point",
+     "does": "the stock scripts take 1, 5 or 9",
+     "list": {
+      "allowed": [
+       1,
+       5,
+       9
+      ]
+     }
+    }
+   ],
+   "autos": "Gathering, helicopter and artillery zones are placed by the export."
+  },
+  "domination_2v2": {
+   "name": "Domination 2v2",
+   "family": "skirmish",
+   "export": true,
+   "slots": [
+    {
+     "key": "p1",
+     "label": "Side 1 · player 1",
+     "type": "player_start",
+     "does": ""
+    },
+    {
+     "key": "p2",
+     "label": "Side 2 · player 1",
+     "type": "player_start",
+     "does": ""
+    },
+    {
+     "key": "p4",
+     "label": "Side 1 · player 2",
+     "type": "player_start",
+     "does": ""
+    },
+    {
+     "key": "p3",
+     "label": "Side 2 · player 2",
+     "type": "player_start",
+     "does": ""
+    },
+    {
+     "key": "points",
+     "label": "Capture points",
+     "type": "capture_point",
+     "does": "the stock 2v2 scripts take 5 or 9",
+     "list": {
+      "allowed": [
+       5,
+       9
+      ]
+     }
+    }
+   ],
+   "autos": "Gathering, helicopter and artillery zones are placed by the export."
+  },
+  "up_capture": {
+   "name": "Uprising Capture",
+   "family": "uprising",
+   "export": true,
+   "slots": [
+    {
+     "key": "start",
+     "label": "Starts",
+     "type": "sector_start",
+     "does": "one pair is used each battle: the attacker's and the defender's",
+     "count": 4
+    },
+    {
+     "key": "point",
+     "label": "Capture point",
+     "type": "capture_point",
+     "does": "the zone to take"
+    },
+    {
+     "key": "ally",
+     "label": "Ally starts",
+     "type": "ally_start",
+     "does": "where helpers of each side arrive",
+     "count": 2
+    },
+    {
+     "key": "pullout",
+     "label": "Pull-out points",
+     "type": "pullout",
+     "does": "your units leave the battle here",
+     "count": 4
+    },
+    {
+     "key": "escape",
+     "label": "Escape points",
+     "type": "escape",
+     "does": "the losers drive off the map here",
+     "count": 4
+    },
+    {
+     "key": "gather",
+     "label": "Gathering zones",
+     "type": "gather",
+     "does": "attackers gather here before moving in",
+     "count": 6,
+     "auto": true
+    }
+   ],
+   "optional": [
+    {
+     "key": "distress",
+     "label": "Distress call",
+     "does": "a squad in a building: rescue them or it is an ambush",
+     "on": true,
+     "slots": [
+      {
+       "key": "enc_building",
+       "label": "Distress building",
+       "type": null,
+       "does": "a building the squad hides in",
+       "pick": "building"
+      },
+      {
+       "key": "enc_check",
+       "label": "Distress area",
+       "type": "distress_check",
+       "does": "around the building"
+      }
+     ]
+    },
+    {
+     "key": "supply",
+     "label": "Enemy supply base",
+     "does": "supply trucks to destroy, one set of 4 per start",
+     "on": true,
+     "slots": [
+      {
+       "key": "supply",
+       "label": "Supply base spots",
+       "type": "supply_base",
+       "does": "4 for each start",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "tech",
+     "label": "Enemy tech",
+     "does": "an enemy vehicle drives between 3 stops",
+     "on": true,
+     "slots": [
+      {
+       "key": "tech_start",
+       "label": "Tech starts",
+       "type": "tech_start",
+       "does": "one per start",
+       "count": 4
+      },
+      {
+       "key": "tech",
+       "label": "Tech stops",
+       "type": "tech_point",
+       "does": "3 for each start",
+       "count": 12
+      }
+     ]
+    },
+    {
+     "key": "marauders",
+     "label": "Marauders",
+     "does": "a band that arrives mid-battle, about 1 battle in 10",
+     "on": false,
+     "slots": [
+      {
+       "key": "mar_entry",
+       "label": "Marauder entries",
+       "type": "marauder_entry",
+       "does": "",
+       "count": 2
+      },
+      {
+       "key": "mar_stop",
+       "label": "Marauder stops",
+       "type": "marauder_stop",
+       "does": "4 per entry",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "patrols",
+     "label": "Patrols",
+     "does": "a loop some defenders drive",
+     "on": true,
+     "slots": [
+      {
+       "key": "patrol",
+       "label": "Patrol stops",
+       "type": "patrol_stop",
+       "does": "",
+       "count": 6,
+       "auto": true
+      }
+     ]
+    },
+    {
+     "key": "civilians",
+     "label": "Civilians",
+     "does": "move in after you win",
+     "on": true,
+     "slots": [
+      {
+       "key": "civ_entry",
+       "label": "Civilian entry",
+       "type": "civ_entry",
+       "does": ""
+      },
+      {
+       "key": "civ",
+       "label": "Civilian stops",
+       "type": "civ_stop",
+       "does": "a loop",
+       "count": 5
+      },
+      {
+       "key": "civ_supply",
+       "label": "Civilian ammo spot",
+       "type": "civ_stop",
+       "does": ""
+      },
+      {
+       "key": "civ_fuel",
+       "label": "Civilian fuel spot",
+       "type": "civ_stop",
+       "does": ""
+      }
+     ]
+    }
+   ]
+  },
+  "up_domination": {
+   "name": "Uprising Domination",
+   "family": "uprising",
+   "export": true,
+   "slots": [
+    {
+     "key": "start",
+     "label": "Starts",
+     "type": "sector_start",
+     "does": "one pair is used each battle: the attacker's and the defender's",
+     "count": 4
+    },
+    {
+     "key": "start_area",
+     "label": "Start areas",
+     "type": "start_area",
+     "does": "each start's own ground, edged with markers; made behind the start when left empty",
+     "count": 4,
+     "auto": true
+    },
+    {
+     "key": "points",
+     "label": "Capture points",
+     "type": "capture_point",
+     "does": "2 to 6, lettered A, B, C… in this order",
+     "list": {
+      "min": 2,
+      "max": 6
+     }
+    },
+    {
+     "key": "ally",
+     "label": "Ally starts",
+     "type": "ally_start",
+     "does": "where helpers of each side arrive",
+     "count": 2
+    },
+    {
+     "key": "pullout",
+     "label": "Pull-out points",
+     "type": "pullout",
+     "does": "your units leave the battle here",
+     "count": 4
+    },
+    {
+     "key": "escape",
+     "label": "Escape points",
+     "type": "escape",
+     "does": "the losers drive off the map here",
+     "count": 4
+    },
+    {
+     "key": "gather",
+     "label": "Gathering zones",
+     "type": "gather",
+     "does": "attackers gather here before moving in",
+     "count": 6,
+     "auto": true
+    }
+   ],
+   "optional": [
+    {
+     "key": "distress",
+     "label": "Distress call",
+     "does": "a squad in a building: rescue them or it is an ambush",
+     "on": true,
+     "slots": [
+      {
+       "key": "enc_building",
+       "label": "Distress building",
+       "type": null,
+       "does": "a building the squad hides in",
+       "pick": "building"
+      },
+      {
+       "key": "enc_check",
+       "label": "Distress area",
+       "type": "distress_check",
+       "does": "around the building"
+      }
+     ]
+    },
+    {
+     "key": "supply",
+     "label": "Enemy supply base",
+     "does": "supply trucks to destroy, one set of 4 per start",
+     "on": true,
+     "slots": [
+      {
+       "key": "supply",
+       "label": "Supply base spots",
+       "type": "supply_base",
+       "does": "4 for each start",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "tech",
+     "label": "Enemy tech",
+     "does": "an enemy vehicle drives between 3 stops",
+     "on": true,
+     "slots": [
+      {
+       "key": "tech_start",
+       "label": "Tech starts",
+       "type": "tech_start",
+       "does": "one per start",
+       "count": 4
+      },
+      {
+       "key": "tech",
+       "label": "Tech stops",
+       "type": "tech_point",
+       "does": "3 for each start",
+       "count": 12
+      }
+     ]
+    },
+    {
+     "key": "marauders",
+     "label": "Marauders",
+     "does": "a band that arrives mid-battle, about 1 battle in 10",
+     "on": false,
+     "slots": [
+      {
+       "key": "mar_entry",
+       "label": "Marauder entries",
+       "type": "marauder_entry",
+       "does": "",
+       "count": 2
+      },
+      {
+       "key": "mar_stop",
+       "label": "Marauder stops",
+       "type": "marauder_stop",
+       "does": "4 per entry",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "patrols",
+     "label": "Patrols",
+     "does": "a loop some defenders drive",
+     "on": true,
+     "slots": [
+      {
+       "key": "patrol",
+       "label": "Patrol stops",
+       "type": "patrol_stop",
+       "does": "",
+       "count": 6,
+       "auto": true
+      }
+     ]
+    },
+    {
+     "key": "civilians",
+     "label": "Civilians",
+     "does": "move in after you win",
+     "on": true,
+     "slots": [
+      {
+       "key": "civ_entry",
+       "label": "Civilian entry",
+       "type": "civ_entry",
+       "does": ""
+      },
+      {
+       "key": "civ",
+       "label": "Civilian stops",
+       "type": "civ_stop",
+       "does": "a loop",
+       "count": 5
+      },
+      {
+       "key": "civ_supply",
+       "label": "Civilian ammo spot",
+       "type": "civ_stop",
+       "does": ""
+      },
+      {
+       "key": "civ_fuel",
+       "label": "Civilian fuel spot",
+       "type": "civ_stop",
+       "does": ""
+      }
+     ]
+    }
+   ]
+  },
+  "up_elimination": {
+   "name": "Uprising Total elimination",
+   "family": "uprising",
+   "export": true,
+   "slots": [
+    {
+     "key": "start",
+     "label": "Starts",
+     "type": "sector_start",
+     "does": "one pair is used each battle: the attacker's and the defender's",
+     "count": 4
+    },
+    {
+     "key": "ally",
+     "label": "Ally starts",
+     "type": "ally_start",
+     "does": "where helpers of each side arrive",
+     "count": 2
+    },
+    {
+     "key": "pullout",
+     "label": "Pull-out points",
+     "type": "pullout",
+     "does": "your units leave the battle here",
+     "count": 4
+    },
+    {
+     "key": "escape",
+     "label": "Escape points",
+     "type": "escape",
+     "does": "the losers drive off the map here",
+     "count": 4
+    },
+    {
+     "key": "gather",
+     "label": "Gathering zones",
+     "type": "gather",
+     "does": "attackers gather here before moving in",
+     "count": 6,
+     "auto": true
+    }
+   ],
+   "optional": [
+    {
+     "key": "distress",
+     "label": "Distress call",
+     "does": "a squad in a building: rescue them or it is an ambush",
+     "on": true,
+     "slots": [
+      {
+       "key": "enc_building",
+       "label": "Distress building",
+       "type": null,
+       "does": "a building the squad hides in",
+       "pick": "building"
+      },
+      {
+       "key": "enc_check",
+       "label": "Distress area",
+       "type": "distress_check",
+       "does": "around the building"
+      }
+     ]
+    },
+    {
+     "key": "supply",
+     "label": "Enemy supply base",
+     "does": "supply trucks to destroy, one set of 4 per start",
+     "on": true,
+     "slots": [
+      {
+       "key": "supply",
+       "label": "Supply base spots",
+       "type": "supply_base",
+       "does": "4 for each start",
+       "count": 16
+      }
+     ]
+    },
+    {
+     "key": "tech",
+     "label": "Enemy tech",
+     "does": "an enemy vehicle drives between 3 stops",
+     "on": true,
+     "slots": [
+      {
+       "key": "tech_start",
+       "label": "Tech starts",
+       "type": "tech_start",
+       "does": "one per start",
+       "count": 4
+      },
+      {
+       "key": "tech",
+       "label": "Tech stops",
+       "type": "tech_point",
+       "does": "3 for each start",
+       "count": 12
+      }
+     ]
+    },
+    {
+     "key": "marauders",
+     "label": "Marauders",
+     "does": "a band that arrives mid-battle, about 1 battle in 10",
+     "on": false,
+     "slots": [
+      {
+       "key": "mar_entry",
+       "label": "Marauder entries",
+       "type": "marauder_entry",
+       "does": "",
+       "count": 2
+      },
+      {
+       "key": "mar_stop",
+       "label": "Marauder stops",
+       "type": "marauder_stop",
+       "does": "4 per entry",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "patrols",
+     "label": "Patrols",
+     "does": "a loop some defenders drive",
+     "on": true,
+     "slots": [
+      {
+       "key": "patrol",
+       "label": "Patrol stops",
+       "type": "patrol_stop",
+       "does": "",
+       "count": 6,
+       "auto": true
+      }
+     ]
+    },
+    {
+     "key": "civilians",
+     "label": "Civilians",
+     "does": "move in after you win",
+     "on": true,
+     "slots": [
+      {
+       "key": "civ_entry",
+       "label": "Civilian entry",
+       "type": "civ_entry",
+       "does": ""
+      },
+      {
+       "key": "civ",
+       "label": "Civilian stops",
+       "type": "civ_stop",
+       "does": "a loop",
+       "count": 5
+      },
+      {
+       "key": "civ_supply",
+       "label": "Civilian ammo spot",
+       "type": "civ_stop",
+       "does": ""
+      },
+      {
+       "key": "civ_fuel",
+       "label": "Civilian fuel spot",
+       "type": "civ_stop",
+       "does": ""
+      }
+     ]
+    }
+   ]
+  },
+  "up_convoy": {
+   "name": "Uprising Convoy escort",
+   "family": "uprising",
+   "export": true,
+   "slots": [
+    {
+     "key": "start",
+     "label": "Starts",
+     "type": "sector_start",
+     "does": "one pair is used each battle: the attacker's and the defender's",
+     "count": 2
+    },
+    {
+     "key": "ally",
+     "label": "Ally starts",
+     "type": "ally_start",
+     "does": "where helpers of each side arrive",
+     "count": 2
+    },
+    {
+     "key": "pullout",
+     "label": "Pull-out points",
+     "type": "pullout",
+     "does": "your units leave the battle here",
+     "count": 2
+    },
+    {
+     "key": "escape",
+     "label": "Escape points",
+     "type": "escape",
+     "does": "the losers drive off the map here",
+     "count": 2
+    },
+    {
+     "key": "gather",
+     "label": "Gathering zones",
+     "type": "gather",
+     "does": "attackers gather here before moving in",
+     "count": 6,
+     "auto": true
+    },
+    {
+     "key": "convoy",
+     "label": "Convoy vehicle spots",
+     "type": "convoy_spot",
+     "does": "where the convoy lines up",
+     "count": 4
+    },
+    {
+     "key": "route",
+     "label": "Route stops",
+     "type": "route_stop",
+     "does": "in order; one more than the checkpoints: the convoy goes stop 1, checkpoint 1, stop 2 … to the last stop and the exit",
+     "list": {
+      "min": 2
+     }
+    },
+    {
+     "key": "checkpoints",
+     "label": "Checkpoints",
+     "type": "checkpoint",
+     "does": "in order; the export writes the script for this many (each before the stop of the same number)",
+     "list": {
+      "min": 1
+     }
+    },
+    {
+     "key": "exit",
+     "label": "Exit",
+     "type": "exit",
+     "does": "where the convoy leaves"
+    },
+    {
+     "key": "ambush",
+     "label": "Ambush spots",
+     "type": "ambush",
+     "does": "",
+     "count": 8,
+     "auto": true
+    }
+   ],
+   "optional": [
+    {
+     "key": "distress",
+     "label": "Distress call",
+     "does": "a squad in a building: rescue them or it is an ambush",
+     "on": true,
+     "slots": [
+      {
+       "key": "enc_building",
+       "label": "Distress building",
+       "type": null,
+       "does": "a building the squad hides in",
+       "pick": "building"
+      },
+      {
+       "key": "enc_check",
+       "label": "Distress area",
+       "type": "distress_check",
+       "does": "around the building"
+      }
+     ]
+    },
+    {
+     "key": "supply",
+     "label": "Enemy supply base",
+     "does": "supply trucks to destroy, one set of 4 per start",
+     "on": true,
+     "slots": [
+      {
+       "key": "supply",
+       "label": "Supply base spots",
+       "type": "supply_base",
+       "does": "4 for each start",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "tech",
+     "label": "Enemy tech",
+     "does": "an enemy vehicle drives between 3 stops",
+     "on": true,
+     "slots": [
+      {
+       "key": "tech_start",
+       "label": "Tech starts",
+       "type": "tech_start",
+       "does": "one per start",
+       "count": 2
+      },
+      {
+       "key": "tech",
+       "label": "Tech stops",
+       "type": "tech_point",
+       "does": "3 for each start",
+       "count": 6
+      }
+     ]
+    },
+    {
+     "key": "marauders",
+     "label": "Marauders",
+     "does": "a band that arrives mid-battle, about 1 battle in 10",
+     "on": false,
+     "slots": [
+      {
+       "key": "mar_entry",
+       "label": "Marauder entries",
+       "type": "marauder_entry",
+       "does": "",
+       "count": 2
+      },
+      {
+       "key": "mar_stop",
+       "label": "Marauder stops",
+       "type": "marauder_stop",
+       "does": "4 per entry",
+       "count": 8
+      }
+     ]
+    },
+    {
+     "key": "civilians",
+     "label": "Civilians",
+     "does": "move in after you win",
+     "on": true,
+     "slots": [
+      {
+       "key": "civ_entry",
+       "label": "Civilian entry",
+       "type": "civ_entry",
+       "does": ""
+      },
+      {
+       "key": "civ",
+       "label": "Civilian stops",
+       "type": "civ_stop",
+       "does": "a loop",
+       "count": 5
+      },
+      {
+       "key": "civ_supply",
+       "label": "Civilian ammo spot",
+       "type": "civ_stop",
+       "does": ""
+      },
+      {
+       "key": "civ_fuel",
+       "label": "Civilian fuel spot",
+       "type": "civ_stop",
+       "does": ""
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

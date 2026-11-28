@@ -1,0 +1,2562 @@
+{
+ "shop": {
+  "name": "shop",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "autoshop": {
+  "name": "auto shop",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "wall_corner_inner_1": {
+  "name": "wall corner",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cottege1": {
+  "name": "cottage",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cottege2": {
+  "name": "cottage",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_lvl6_stadium": {
+  "name": "stadium",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_lvl6_checkpoint_3": {
+  "name": "checkpoint",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_lvl6_checkpoint_3v2": {
+  "name": "checkpoint",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "defence_line_1": {
+  "name": "defence line",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_west_church": {
+  "name": "church",
+  "role": "church",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_west_hotel": {
+  "name": "hotel",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_ind_church_1_dm": {
+  "name": "church",
+  "role": "church",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_ind_church_1": {
+  "name": "church",
+  "role": "church",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_ind_police_station": {
+  "name": "police station",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_ind_police_station_2": {
+  "name": "police station",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "container_burn": {
+  "name": "burnt container",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "volvo_f717_burnt": {
+  "name": "truck (burnt)",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "wall_corner_inner": {
+  "name": "wall corner",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bunker_1": {
+  "name": "bunker",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_mx_rail_depot_1": {
+  "name": "rail depot",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_west_brothel": {
+  "name": "brothel",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_west_bar": {
+  "name": "bar",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_west_saloon": {
+  "name": "saloon",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_west_motel": {
+  "name": "motel",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_mx_univer_hotel": {
+  "name": "hotel",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_mx_univer_hotel_broken": {
+  "name": "hotel",
+  "role": "shop/commercial",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_mx_univer_hotel_g_broken": {
+  "name": "hotel",
+  "role": "shop/commercial",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "medical_center_1": {
+  "name": "medical center",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_2": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_9": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_11": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_13": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_16": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_17": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_20": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_21": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "gate_6lvl_1": {
+  "name": "gate",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_int_trailer_1": {
+  "name": "trailer",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_int_trailer_2": {
+  "name": "trailer",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_int_trailer_3": {
+  "name": "trailer",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_ship_cont_1a": {
+  "name": "shipping container",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_ship_cont_1b": {
+  "name": "shipping container",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "Bridge_madrobot_3": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_madrobot_v3": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "Bridge_8lvl_detail_2_damage": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_26_2": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_2_v3_damage": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_lvl6_checkpoint_rust_schlagbaum": {
+  "name": "checkpoint barrier",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_30": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_mp_01": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "stairs_mp_01": {
+  "name": "stairs",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_industrial_hungar_1": {
+  "name": "hangar",
+  "role": "hangar",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_industrial_hungar_2": {
+  "name": "hangar",
+  "role": "hangar",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_industrial_hungar_7": {
+  "name": "hangar",
+  "role": "hangar",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_industrial_hungar_8": {
+  "name": "hangar",
+  "role": "hangar",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_electrical_subst_1": {
+  "name": "electrical substation",
+  "role": "factory/plant",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_electrical_subst_3": {
+  "name": "electrical substation",
+  "role": "factory/plant",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_electrical_subst_4": {
+  "name": "electrical substation",
+  "role": "factory/plant",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_electrical_subst_5": {
+  "name": "electrical substation",
+  "role": "factory/plant",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_electrical_subst_6": {
+  "name": "electrical substation",
+  "role": "factory/plant",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_cisterna_2": {
+  "name": "oil tank (cistern)",
+  "role": "tank/silo",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_cisterna_3v3": {
+  "name": "oil tank (cistern)",
+  "role": "tank/silo",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_fence_oil_2v5": {
+  "name": "fence",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_tower_1": {
+  "name": "tower",
+  "role": "factory/plant",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_oil_tower_2": {
+  "name": "tower",
+  "role": "factory/plant",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bld_buford_tower_1": {
+  "name": "tower",
+  "role": "factory/plant",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_austin_01": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_austin_02": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "fnd_bridge_platform": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bunker_line_1": {
+  "name": "bunker line",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "trench_1": {
+  "name": "trench",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_29": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_w_holes_10x3m": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_23": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_25": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_31": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bush_yellow4": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bush_yellow": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bush_yellow3": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bush_yellow2": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bush_4": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "fenceslow": {
+  "name": "fence",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bush_3": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "street_light_7b": {
+  "name": "street light b",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bush_5": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bush_6": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bush_1": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bush_3_ds_sm_v2": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_tree_1": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bush_3_ds_sm": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "barrierlargebig": {
+  "name": "road barrier",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_tree_3_2": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_tree_4": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_tree_3": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_tree_2": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_tree_5": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "curbs_parking": {
+  "name": "curb",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "barriersconcretebig_base": {
+  "name": "road barrier",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bush_1_1": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bush_4v2": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_bush_1": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bush_3_ds": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "klen1": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bush_4_ds_sm_v2": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_tree_1": {
+  "name": "burnt tree",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "klen6": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "power_pole_1": {
+  "name": "power pole",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bush_4_ds_sm": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "klen3": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_1": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_wooden_box_2": {
+  "name": "wooden box",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "long_bush_1": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "klen2": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_5": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_3": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_wooden_box_1": {
+  "name": "wooden box",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_6": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree2": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_bush_2": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "klen4": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_4": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree1": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cactus_2_medium": {
+  "name": "cactus",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "carbarrier": {
+  "name": "road barrier",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree4": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_tree_4": {
+  "name": "burnt tree",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cactus_1_big": {
+  "name": "cactus",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "curbs_2_b": {
+  "name": "curb",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "klen8": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cactus_2_big": {
+  "name": "cactus",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_7_a": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_bush_3": {
+  "name": "burnt bush",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "power_pole_3": {
+  "name": "power pole",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_tree_5": {
+  "name": "burnt tree",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_bush_4": {
+  "name": "burnt bush",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cactus_4_big": {
+  "name": "cactus",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "klen5": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "veg_cypress_tree": {
+  "name": "cypress",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree5": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_bush": {
+  "name": "burnt bush",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_7_b": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_17": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cactus_1_medium": {
+  "name": "cactus",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "curbs_small": {
+  "name": "curb",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "curbs_2_a": {
+  "name": "curb",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_tree_3": {
+  "name": "burnt tree",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cactus_4_medium": {
+  "name": "cactus",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "rock_small_12": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "klen7": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_tree_7": {
+  "name": "burnt tree",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "barrierbig": {
+  "name": "road barrier",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "graves_1": {
+  "name": "graves",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bush_2_ds_medium": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "power_pole_4": {
+  "name": "power pole",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_13": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "power_pole_2": {
+  "name": "power pole",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree3": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "veg_small_tree": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_tree_2": {
+  "name": "burnt tree",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_bush_2v2": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_pine_2": {
+  "name": "burnt pine",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_tree_2_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_3lvl_6_burnt": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_wooden_box_4": {
+  "name": "wooden box",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_wooden_box_3": {
+  "name": "wooden box",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_pine_3": {
+  "name": "burnt pine",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree_1": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_ground_11": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_pine_5": {
+  "name": "burnt pine",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree9": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "rubble_trash_1": {
+  "name": "rubble trash",
+  "role": "prop",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "barrierlong": {
+  "name": "road barrier",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "klen10": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bush_4_ds": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "curbs_long": {
+  "name": "curb",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_wooden_box_5": {
+  "name": "wooden box",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_tree_6": {
+  "name": "burnt tree",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_bush_3": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "klen11": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_20": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "veg_cypress_tree_2": {
+  "name": "cypress",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_ground_15": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_tree_3_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_wooden_box_6": {
+  "name": "wooden box",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_tree_8": {
+  "name": "burnt tree",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_3lvl_1_burnt": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_bush_2": {
+  "name": "burnt bush",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bench_8": {
+  "name": "bench",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "rubble_trash_2": {
+  "name": "rubble trash",
+  "role": "prop",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_wooden_box_7": {
+  "name": "wooden box",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_pine_6": {
+  "name": "burnt pine",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_tree_1_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "curbs_middle": {
+  "name": "curb",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "klen9": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree8v2_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_2_blue": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_1_blue": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "trafficcylinde": {
+  "name": "trafficcylinde",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_pine_4": {
+  "name": "burnt pine",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree1_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bush_2_sm": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_bush_4": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "rubble_trash_3": {
+  "name": "rubble trash",
+  "role": "prop",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "veg_mediumpalm": {
+  "name": "palm",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_1_yellow": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_5_blue": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_tree_3_2_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "traffic_light_2": {
+  "name": "traffic light",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_ground_8": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bench_5": {
+  "name": "bench",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree6": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_14": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "small_bush_2": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "sandbag01_single01a": {
+  "name": "sandbags",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "power_pole_5": {
+  "name": "power pole",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree_scorched_1": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_5_yellow": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "veg_small_bush": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "trafficcone2": {
+  "name": "trafficcone",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "fnd_wall_02": {
+  "name": "wall",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bench_6a": {
+  "name": "bench a",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_19": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree3v2": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_1_2lvlbig": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_2_yellow": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bush_1_sm": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree7v2_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree7": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "trafficbarrel": {
+  "name": "trafficbarrel",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bench_4": {
+  "name": "bench",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_1_red": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "veg_shortpalm": {
+  "name": "palm",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_ground_2": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bus_wreck_1": {
+  "name": "bus wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree9_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_2_red": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "veg_large_palm": {
+  "name": "palm",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree7v2": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_ground_10": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_3_blue": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "small_bush_1": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "veg_short_brown_tree": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "humvee_wreck_1": {
+  "name": "humvee wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_20_asphalt": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bench_3": {
+  "name": "bench",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree8v2": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bench_2": {
+  "name": "bench",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "broken_wood3": {
+  "name": "broken wood",
+  "role": "vegetation",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_3_yellow": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_bush_5": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "broken_wood2": {
+  "name": "broken wood",
+  "role": "vegetation",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_33": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "graves_3": {
+  "name": "graves",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bench_1": {
+  "name": "bench",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_5_red": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree8": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_box_cover_4": {
+  "name": "box cover",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_box_cover_3": {
+  "name": "box cover",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree3v2_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "broken_wood": {
+  "name": "broken wood",
+  "role": "vegetation",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_26_1": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree6v2": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_4_1stlvl": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_3_red": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_4_yellow": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_4_blue": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_box_cover_5": {
+  "name": "box cover",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "car_wreck_2_4_red": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "gardian18": {
+  "name": "fence",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "pinetree1": {
+  "name": "pine",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_32": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "container_burn4": {
+  "name": "burnt container",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "rock_small_8": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_box_cover_2": {
+  "name": "box cover",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_12": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "burnt_palm_3_14lvl": {
+  "name": "burnt palm",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bridge_fence2": {
+  "name": "fence",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "big_bush_3v2": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "barricadeplastic_red": {
+  "name": "road barrier",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_3lvl_4_burnt": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_ground_3": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "roadbarricade4": {
+  "name": "road barrier",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_3lvl_3_burnt": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_15": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "towed_truck_2_burn": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cactus_5_big": {
+  "name": "cactus",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_8": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "veg_large_bush": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree5_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_1_1lvlbig": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cactus_2_small": {
+  "name": "cactus",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_bush_1_ds_medium": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "chairnormal_1": {
+  "name": "chairnormal",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "pier_wall_10m_mp_01": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "graves_3x3": {
+  "name": "graves x",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "container_burn2": {
+  "name": "burnt container",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "towed_truck_1_burn": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_box_cover_1": {
+  "name": "box cover",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_box_cover_6": {
+  "name": "box cover",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "veg_medium_bush": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "gardian19": {
+  "name": "fence",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "barrel_stack_06": {
+  "name": "barrel stack",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_wooden_pallet_3": {
+  "name": "wooden pallet",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_ground_7": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_9": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_26": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "bench_6b": {
+  "name": "bench b",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "flexiblepostsspokanebig": {
+  "name": "road barrier",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "klen1_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "graves_6x10": {
+  "name": "graves x",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree6v2_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "towed_truck_3_burn": {
+  "name": "vehicle wreck",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "gardian17": {
+  "name": "fence",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tree_1_red": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_wooden_barricade_07": {
+  "name": "road barrier",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "stop_sign": {
+  "name": "stop sign",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "chair_ink_1": {
+  "name": "chair ink",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "tm_wooden_barricade_01": {
+  "name": "road barrier",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ },
+ "cliff_7": {
+  "name": "rock/cliff",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "notes": "auto from name"
+ }
+}

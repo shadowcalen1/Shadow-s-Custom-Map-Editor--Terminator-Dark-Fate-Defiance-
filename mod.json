@@ -1,0 +1,4 @@
+{
+    "name": "TDF Map Editor (a tool, not a game mod)",
+    "description": "A map editor for Terminator: Dark Fate - Defiance. Enabling this in the game does nothing.\n\nTo start it: get the small installer from the GitHub page linked on the editor's Workshop page and run install.bat. It puts \"TDF Map Editor\" in your Start menu and on your desktop, and finds the editor wherever Steam keeps it.\n\nClose the editor before Steam updates it. Your maps are kept in Documents\\TDF Map Editor, so updates and unsubscribing never touch them."
+}

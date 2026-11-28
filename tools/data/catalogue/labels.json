@@ -1,0 +1,3812 @@
+{
+ "tm_bld_mx_new_2b": {
+  "name": "Square Green",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_2c2": {
+  "name": "Square Green",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_2a2": {
+  "name": "Square Green",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_2c": {
+  "name": "Square Green",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "rl_cay": {
+  "name": "Hay bail",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_oil_tube_1_9p2": {
+  "name": "Pipe end broken",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "Pipes",
+  "notes": ""
+ },
+ "tm_bld_nasa_cooler_1": {
+  "name": "AC",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_nasa_cooler_3": {
+  "name": "Duct",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_oil_tube_1_1": {
+  "name": "Pipes straight",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "Pipes",
+  "notes": ""
+ },
+ "tm_bld_nasa_22_3": {
+  "name": "Duct",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_oil_tube_1_3v2": {
+  "name": "Pipe go into ground",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "Pipes",
+  "notes": ""
+ },
+ "tm_bld_nasa_22_4": {
+  "name": "Duct",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_oil_tube_1_5": {
+  "name": "Pipe L",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "Pipes",
+  "notes": ""
+ },
+ "tm_bld_nasa_cooler_2": {
+  "name": "Duct",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_oil_stuff_4": {
+  "name": "Duct",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_t_1": {
+  "name": "Prison tower",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_t_1_whole": {
+  "name": "Prison tower",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_t_dm_1": {
+  "name": "Prison tower",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_t_dm_2": {
+  "name": "Prison tower",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_oil_stuff_6": {
+  "name": "Duct",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_t_2": {
+  "name": "Prison tower",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_t_2_whole": {
+  "name": "Prison tower",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_wt_1": {
+  "name": "Water tower",
+  "role": "prop",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_nasa_35_2": {
+  "name": "Satalite dish",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_oil_plant_41v3": {
+  "name": "Two oil tanks with catwalks",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_wt_1_whole": {
+  "name": "Water tower",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_oil_plant_41v4": {
+  "name": "Two oil tanks with catwalks",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_ch_w22": {
+  "name": "Collapsed stairwell",
+  "role": "",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_oil_stuff_2": {
+  "name": "Shipping container office",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_oil_stuff_1": {
+  "name": "Shipping container office",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_nasa_22_2": {
+  "name": "Small workshop",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_92": {
+  "name": "Small garrison",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_prison_k_92_whole": {
+  "name": "Small garrison",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_ind_14v31": {
+  "name": "quonset",
+  "role": "hangar",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_14v32": {
+  "name": "quonset",
+  "role": "hangar",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_new_2b2": {
+  "name": "Square Green",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_prison_e3_whole": {
+  "name": "",
+  "role": "",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_e3": {
+  "name": "Small garrison",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_prison_k_53_whole": {
+  "name": "Prison End cap",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "Prison",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_prison_k_53_new": {
+  "name": "Prison End cap",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "Prison",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_prison_2_f22": {
+  "name": "Damaged walls L",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "Prison Walls",
+  "notes": ""
+ },
+ "u_building_4": {
+  "name": "",
+  "role": "",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "u_building_2": {
+  "name": "",
+  "role": "",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "u_building_3": {
+  "name": "Bunker (hill)",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "u_building_7": {
+  "name": "Bunker",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "u_building_8": {
+  "name": "Bunker (with roof access)",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_villa_2_add_1v2": {
+  "name": "Villa outbulding two story",
+  "role": "house",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_villa_2_add_1": {
+  "name": "Villa outbulding",
+  "role": "house",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "u_building_6": {
+  "name": "",
+  "role": "",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "u_building_wall_1": {
+  "name": "",
+  "role": "",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "u_building_wall_4": {
+  "name": "2 story bunker with stairs",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_2_f11": {
+  "name": "Damaged walls 45",
+  "role": "military",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison Walls",
+  "notes": ""
+ },
+ "u_building_wall_6": {
+  "name": "2 story bunker",
+  "role": "military",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_new_1a": {
+  "name": "Rectangle Shop Red",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_1b": {
+  "name": "Rectangle Shop Green",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_1c2": {
+  "name": "Rectangle Shop White",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v2": {
+  "name": "Square Shop brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v2_closed": {
+  "name": "Square Shop brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v2_closed_v2": {
+  "name": "Square Shop brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v1_closed": {
+  "name": "Rectangle Shop",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_suburb_5v1": {
+  "name": "Large house",
+  "role": "house",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_k91_7_lvl": {
+  "name": "Large workshop",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_91": {
+  "name": "Large workshop",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_91_whole": {
+  "name": "Large workshop",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_oil_plant_41": {
+  "name": "Four oil tanks",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_new_3a": {
+  "name": "Rectangle Shop Red",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_new_3a2": {
+  "name": "Rectangle Shop Red",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_3c2": {
+  "name": "Rectangle Shop Blue",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_4c": {
+  "name": "Rectangle Shop Blue",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_4c2": {
+  "name": "Rectangle Shop Blue",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_suburb_4v1": {
+  "name": "Large house",
+  "role": "house",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_suburb_4v1_g": {
+  "name": "Large house",
+  "role": "house",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_suburb_burnt_4v1": {
+  "name": "Large house",
+  "role": "house",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_suburb_6v1": {
+  "name": "Large house",
+  "role": "house",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_suburb_burnt_6v1_decor": {
+  "name": "Large house",
+  "role": "house",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_2v1v2_decor": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_suburb_burnt_6v1": {
+  "name": "Large house",
+  "role": "house",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "u_building_9": {
+  "name": "2 story bunker with stairs and wrap around deck",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_2_f23": {
+  "name": "Damaged walls L",
+  "role": "military",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison Walls",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_2_f12": {
+  "name": "Damaged walls L",
+  "role": "military",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison Walls",
+  "notes": ""
+ },
+ "tm_bld_west_9v4": {
+  "name": "Rectangle Shop Brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v4_closed": {
+  "name": "Rectangle Shop Brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v7": {
+  "name": "Rectangle Shop Brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v7_closed": {
+  "name": "Rectangle Shop Brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_8a2": {
+  "name": "Rectangle garage",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_2v4_decor": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_2v3_decor": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_2v1": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_2v1v2": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_2v2": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_2v2v2": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_2v4": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_5v1v2_decorative": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_1v2": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_1v2v2": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "hq_1": {
+  "name": "Garrison",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_1v1_decor": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_23": {
+  "name": "Prison part",
+  "role": "",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_ruin_2v3": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_2v3v2": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_5v1": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_5v1v2": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_1v1": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_1v3": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_west_9v5_closed": {
+  "name": "Rectangle Shop Brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v8_closed": {
+  "name": "Rectangle Shop Brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_ind_12v1": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_ind_12v2": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_new_5": {
+  "name": "Hotel Red",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_ind_17v1": {
+  "name": "Diner",
+  "role": "shop/commercial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_e1": {
+  "name": "Prison Toiwer",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_villa_2": {
+  "name": "Villa",
+  "role": "",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_6v1": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v15_closed": {
+  "name": "Large Square Shop Brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v15_closed_v2": {
+  "name": "Large Square Shop Brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v12_closed": {
+  "name": "Large Square Shop Brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_5a2": {
+  "name": "Rectangle Shop Red",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_5b2": {
+  "name": "Rectangle Shop Green",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_5c2": {
+  "name": "Rectangle Shop Blue",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_5c": {
+  "name": "Rectangle Shop Blue",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_ind_new_2_dm": {
+  "name": "Rectangle Shop Brown",
+  "role": "shop/commercial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_prison_k_93": {
+  "name": "Garrison",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_93_whole": {
+  "name": "Garrison",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_85": {
+  "name": "Prison part",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_85_new": {
+  "name": "Prison part",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_85_whole": {
+  "name": "Prison part",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_west_9v13": {
+  "name": "Large Square Shop Brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_prison_2_f3": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_new_10a2": {
+  "name": "Large Rectangle Shop Yellow",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_10a1": {
+  "name": "Large Rectangle Shop Red",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_new_2": {
+  "name": "Large Rectangle Shop Yellow",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_ind_18v1": {
+  "name": "Diner",
+  "role": "",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_k81_7_lvl": {
+  "name": "",
+  "role": "",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_west_new_3": {
+  "name": "Large Square Shop Red",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_prison_k_53": {
+  "name": "Prison End cap",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "Prison",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_prison_k_63": {
+  "name": "Prison End cap",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "Prison",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_6a1": {
+  "name": "Large Rectangle Shop Red Stairs",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_6a2": {
+  "name": "Large Rectangle Shop White Stairs",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_7a1": {
+  "name": "Large Rectangle Shop Red",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_new_7a2": {
+  "name": "Large Rectangle Shop Yellow",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v6": {
+  "name": "2 story store",
+  "role": "shop/commercial",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_west_9v6_closed": {
+  "name": "2 story store",
+  "role": "shop/commercial",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_81": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_81_whole": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_14v2": {
+  "name": "quonset",
+  "role": "hangar",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_14v1": {
+  "name": "quonset",
+  "role": "hangar",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_west_new_9": {
+  "name": "Large Rectangle Shop Red",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_prison_k_82_new": {
+  "name": "Prison part",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_82_whole": {
+  "name": "Prison part",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_82": {
+  "name": "Prison part",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_13": {
+  "name": "Large square brick building",
+  "role": "",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_2v2": {
+  "name": "Workshop",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_2v1": {
+  "name": "Workshop",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_new_7_dm": {
+  "name": "Large Rectangle Shop Brown",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_new_7": {
+  "name": "Large Rectangle Shop Red",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_ruin_8v1": {
+  "name": "Large Rectangular brick building",
+  "role": "shop/commercial",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_8v1v2": {
+  "name": "Large Rectangular brick building",
+  "role": "shop/commercial",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_84": {
+  "name": "",
+  "role": "",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_12": {
+  "name": "Large Rectangular brick building",
+  "role": "shop/commercial",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "founders_elevator_01": {
+  "name": "Bunker with under ground garage (tower)",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "founders_elevator_02": {
+  "name": "Bunker with under ground garage",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_7v1": {
+  "name": "Large Rectangular brick building",
+  "role": "shop/commercial",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_10v2": {
+  "name": "Large Rectangular brick building",
+  "role": "shop/commercial",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_6v1_decor": {
+  "name": "Large Rectangular brick building",
+  "role": "shop/commercial",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_west_new_8": {
+  "name": "School",
+  "role": "school/public",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_univer_add_1": {
+  "name": "Garage",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_2_f21": {
+  "name": "Damaged walls ",
+  "role": "military",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison Walls",
+  "notes": ""
+ },
+ "tm_bld_sub_ch_burnt": {
+  "name": "Debris",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_sub_ch_burnt_62": {
+  "name": "Debris",
+  "role": "prop",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_10v1": {
+  "name": "Train Yard",
+  "role": "factory/plant",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "platform_ruin_02": {
+  "name": "Fortified ruin",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_univer_p3": {
+  "name": "University",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "University",
+  "notes": ""
+ },
+ "tm_bld_mx_univer_p5": {
+  "name": "University",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "University",
+  "notes": ""
+ },
+ "tm_bld_mx_univer_p4": {
+  "name": "University",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "University",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_2_p1": {
+  "name": "1 story building",
+  "role": "",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_2_p2": {
+  "name": "1 story building",
+  "role": "",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "founders_elevator_heli": {
+  "name": "Two towers with helipad",
+  "role": "",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_univer_p2": {
+  "name": "University",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "University",
+  "notes": ""
+ },
+ "tm_bld_okl_univer_7": {
+  "name": "2 story building",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_okl_univer_damaged_7": {
+  "name": "2 story building",
+  "role": "shop/commercial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_11_whole": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_32": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_31": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_12": {
+  "name": "",
+  "role": "",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_12_whole": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_22": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_21": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_41": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_11": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_87_new": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_87_whole": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_87": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_86": {
+  "name": "",
+  "role": "",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_4v2v2_decor": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_4v1_decor": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_4v1": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_4v1v2": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_4v2": {
+  "name": "Tower (wall only",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_4v2v2": {
+  "name": "Tower (walls only)",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_52": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_52_whole": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_72": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_51": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_51_whole": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_61": {
+  "name": "Prison hall",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison",
+  "notes": ""
+ },
+ "tm_bld_ruin_3v1v3_decor": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_ch_f7": {
+  "name": "Tower (frame only)",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_3v1_decor": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_3v1v3": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_3v1": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_3v1v2": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_4v2": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_4v22": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_4v3": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_4v12": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_4v1": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_3v1": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_3v2": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_3v3": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_6v1": {
+  "name": "Large Rectangular brick building",
+  "role": "shop/commercial",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ruin_11": {
+  "name": "Large Square brick building",
+  "role": "shop/commercial",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_west_new_1": {
+  "name": "Large Rectangle Shop Green",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_ind_15v1": {
+  "name": "Workshop (L)",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_15v2": {
+  "name": "Workshop (L)",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_9v1": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_9v2": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_7v1_decor": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_ind_7v1": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_g_1": {
+  "name": "Gatehouse",
+  "role": "military",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_mx_prison_g_1_whole": {
+  "name": "Gatehouse",
+  "role": "military",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_ind_8v1": {
+  "name": "Warehouse",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_2_m4": {
+  "name": "Prison Arm",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison 2",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_2_m1": {
+  "name": "Prison Arm",
+  "role": "military",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison 2",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_2_m3": {
+  "name": "Prison Arm",
+  "role": "military",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison 2",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_2_m2": {
+  "name": "Prison Arm",
+  "role": "military",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "Prison 2",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_88": {
+  "name": "",
+  "role": "",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_88_whole": {
+  "name": "1 story building",
+  "role": "",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_prison_k_88_new": {
+  "name": "1 story building",
+  "role": "",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_okl_univer_damaged_4": {
+  "name": "",
+  "role": "",
+  "condition": "",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_okl_univer_damaged_1_decor": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_okl_univer_damaged_3_decor": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_okl_univer_damaged_2": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_okl_univer_damaged_3": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_okl_univer_damaged_5": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_okl_univer_damaged_g_5": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_mx_villa_1": {
+  "name": "Mannor",
+  "role": "",
+  "condition": "intact",
+  "distinctive": true,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_okl_univer_damaged_1": {
+  "name": "Tower",
+  "role": "office",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": ""
+ },
+ "tm_bld_west_9v10_closed": {
+  "name": "Large Rectangle Shop Red",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_west_9v11_closed": {
+  "name": "Large Rectangle Shop Red",
+  "role": "shop/commercial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "Mexican"
+ },
+ "tm_bld_int_trailer_2": {
+  "name": "Integrator trailer",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "tm_bld_int_trailer_3": {
+  "name": "Integrator  trailer",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "tm_bld_int_trailer_1": {
+  "name": "Integrator  trailer",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "tm_wooden_box_2": {
+  "name": "wooden box",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "tm_wooden_box_1": {
+  "name": "wooden box",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bench_5": {
+  "name": "bench",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bench_4": {
+  "name": "bench",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bench_3": {
+  "name": "bench",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bench_1": {
+  "name": "bench",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "tm_box_cover_4": {
+  "name": "box cover",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_26_1": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bench_2": {
+  "name": "bench",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "tm_wooden_barricade_07": {
+  "name": "road barrier",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "curbs_2_b": {
+  "name": "curb",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "curbs_parking": {
+  "name": "curb",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "curbs_small": {
+  "name": "curb",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "curbs_long": {
+  "name": "curb",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "curbs_middle": {
+  "name": "curb",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "gardian18": {
+  "name": "fence",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_fence2": {
+  "name": "fence",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "gardian17": {
+  "name": "fence",
+  "role": "prop",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "trafficcylinde": {
+  "name": "trafficcylinde",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "trafficcone2": {
+  "name": "trafficcone",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "trafficbarrel": {
+  "name": "trafficbarrel",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "carbarrier": {
+  "name": "road barrier",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_13": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_20": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_21": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_16": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_2": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_11": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_29": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_23": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_25": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bush_1": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bush_1_1": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "veg_cypress_tree": {
+  "name": "cypress",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "veg_small_tree": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "veg_cypress_tree_2": {
+  "name": "cypress",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "veg_mediumpalm": {
+  "name": "palm",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "small_bush_2": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "veg_small_bush": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "veg_shortpalm": {
+  "name": "palm",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "veg_large_palm": {
+  "name": "palm",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "veg_medium_bush": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "broken_wood": {
+  "name": "broken wood",
+  "role": "vegetation",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "broken_wood2": {
+  "name": "broken wood",
+  "role": "vegetation",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "broken_wood3": {
+  "name": "broken wood",
+  "role": "vegetation",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "veg_short_brown_tree": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "small_bush_1": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "veg_large_bush": {
+  "name": "bush",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "tree_scorched_1": {
+  "name": "tree",
+  "role": "vegetation",
+  "condition": "burnt",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "pinetree1": {
+  "name": "pine",
+  "role": "vegetation",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "cottege1": {
+  "name": "cottage",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "cottege2": {
+  "name": "cottage",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bunker_1": {
+  "name": "bunker",
+  "role": "military",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "medical_center_1": {
+  "name": "Military base",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "tm_bld_west_church": {
+  "name": "church",
+  "role": "church",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "tm_bld_west_hotel": {
+  "name": "hotel",
+  "role": "shop/commercial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "curbs_2_a": {
+  "name": "curb",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "tm_bld_ind_church_1_dm": {
+  "name": "church",
+  "role": "church",
+  "condition": "ruined",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_31": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "tm_bld_mx_rail_depot_1": {
+  "name": "rail depot",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "wall_corner_inner": {
+  "name": "wall corner",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "wall_corner_inner_1": {
+  "name": "wall corner",
+  "role": "prop",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "bridge_8lvl_detail_17": {
+  "name": "bridge",
+  "role": "bridge",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": true,
+  "kit": "",
+  "notes": "auto from name"
+ },
+ "tm_dlc_bld_mv_1p2": {
+  "name": "Brick house / annex",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_1": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_7": {
+  "name": "Brick house / annex",
+  "role": "house",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_14_1": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_14_2": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_16_3": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_16_4": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_2p1": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_3": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_4": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_5": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_6_1": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_8": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_9": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_10": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_11": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_14_3": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_14_4": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_16_1p1": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_16_1p2": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_dlc_bld_mv_16_2": {
+  "name": "Brick institutional block",
+  "role": "school/public",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_15_1": {
+  "name": "Industrial tank / vessel",
+  "role": "tank/silo",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_15_3": {
+  "name": "Industrial tank / vessel",
+  "role": "tank/silo",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_4_dm": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_1p1_dm": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_1p2_dm": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_2p1_dm": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_2p2_dm": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_3_dm": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_5_dm": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "damaged",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_11": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_12": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_13": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_14p1": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_14p2": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_14p3": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_14p4": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_15_2": {
+  "name": "Industrial tank / vessel",
+  "role": "tank/silo",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_16_1": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_16_2": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_16_3": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_16_4": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_17": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_20p1": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_20p2": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_22_1": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_23_1": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_25": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_26": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_27": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_29": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_30_1": {
+  "name": "Long concrete lab building",
+  "role": "office",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_30_2": {
+  "name": "Long concrete lab building",
+  "role": "office",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_30_3": {
+  "name": "Long concrete lab building",
+  "role": "office",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_30_4": {
+  "name": "Long concrete lab building",
+  "role": "office",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_31_1": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_31_2": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_31_3": {
+  "name": "Concrete frame tower",
+  "role": "other",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": true,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_32_1": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_32_2": {
+  "name": "Building with roof tanks",
+  "role": "factory/plant",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_32_3": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_35_1": {
+  "name": "Industrial tank / vessel",
+  "role": "tank/silo",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_37_1": {
+  "name": "Concrete office block",
+  "role": "office",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_37_2": {
+  "name": "Concrete office block",
+  "role": "office",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_37_3": {
+  "name": "Metal-roof industrial hall",
+  "role": "warehouse/industrial",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ },
+ "tm_bld_nasa_38_1": {
+  "name": "Concrete office block",
+  "role": "office",
+  "condition": "intact",
+  "distinctive": false,
+  "do_not_use": false,
+  "modular": false,
+  "kit": "",
+  "notes": "draft by Claude from thumbnail; please check"
+ }
+}

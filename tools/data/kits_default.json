@@ -1,0 +1,3671 @@
+{
+ "note": "Default building kits for New map \u203a A real place (27 Nov): Chattanooga's kits and OSM zone rules (from Los Alamos'), no place-specific exclusions. assets_csv is set per project.",
+ "kits": {
+  "houses": {
+   "cottege2": [
+    13.41,
+    11.9
+   ],
+   "tm_bld_suburb_5v1": [
+    18.95,
+    10.38
+   ],
+   "tm_bld_suburb_4v1": [
+    20.49,
+    13.99
+   ],
+   "tm_bld_suburb_4v1_g": [
+    20.49,
+    13.99
+   ],
+   "tm_bld_suburb_burnt_4v1": [
+    20.49,
+    13.99
+   ],
+   "tm_bld_suburb_6v1": [
+    21.28,
+    16.46
+   ],
+   "tm_bld_suburb_burnt_6v1_decor": [
+    21.28,
+    16.46
+   ],
+   "tm_bld_suburb_burnt_6v1": [
+    21.28,
+    16.46
+   ],
+   "tm_dlc_bld_mv_1p2": [
+    15.48,
+    8.6
+   ]
+  },
+  "town": {
+   "shop": [
+    16.7,
+    8.72
+   ],
+   "autoshop": [
+    21.49,
+    13.47
+   ],
+   "tm_bld_ind_church_1_dm": [
+    28.54,
+    14.94
+   ],
+   "tm_bld_ind_church_1": [
+    28.21,
+    14.81
+   ],
+   "tm_bld_ind_police_station": [
+    26.84,
+    19.05
+   ],
+   "tm_bld_ind_police_station_2": [
+    26.84,
+    19.05
+   ],
+   "tm_bld_nasa_22_2": [
+    12.2,
+    8.72
+   ],
+   "tm_bld_ind_k91_7_lvl": [
+    18.18,
+    17.47
+   ],
+   "tm_bld_ruin_2v4_decor": [
+    21.74,
+    17.66
+   ],
+   "tm_bld_ruin_2v4": [
+    21.74,
+    17.66
+   ],
+   "tm_bld_ruin_1v1_decor": [
+    23.96,
+    23.28
+   ],
+   "tm_bld_ind_17v1": [
+    26.26,
+    16.48
+   ],
+   "tm_bld_ind_2v2": [
+    30.1,
+    17.32
+   ],
+   "tm_bld_ind_2v1": [
+    29.01,
+    16.01
+   ],
+   "tm_bld_ruin_8v1": [
+    30.35,
+    16.25
+   ],
+   "tm_bld_ruin_8v1v2": [
+    30.35,
+    16.25
+   ],
+   "tm_bld_ruin_12": [
+    31.62,
+    28.46
+   ],
+   "tm_bld_ruin_7v1": [
+    31.86,
+    17.0
+   ],
+   "tm_bld_ruin_10v2": [
+    33.35,
+    15.62
+   ],
+   "tm_bld_ruin_6v1_decor": [
+    34.19,
+    21.42
+   ],
+   "tm_bld_okl_univer_7": [
+    43.44,
+    36.04
+   ],
+   "tm_bld_okl_univer_damaged_7": [
+    43.64,
+    36.11
+   ],
+   "tm_bld_ruin_4v2v2_decor": [
+    38.04,
+    18.4
+   ],
+   "tm_bld_ruin_4v2v2": [
+    38.04,
+    18.4
+   ],
+   "tm_bld_ruin_3v1v3_decor": [
+    44.32,
+    19.41
+   ],
+   "tm_bld_ruin_3v1_decor": [
+    44.45,
+    17.87
+   ],
+   "tm_bld_ruin_3v1v3": [
+    44.32,
+    19.41
+   ],
+   "tm_bld_ruin_3v1": [
+    44.45,
+    17.87
+   ],
+   "tm_bld_ruin_3v1v2": [
+    43.62,
+    17.91
+   ],
+   "tm_bld_ind_4v2": [
+    40.2,
+    28.86
+   ],
+   "tm_bld_ind_4v22": [
+    40.2,
+    28.45
+   ],
+   "tm_bld_ind_4v3": [
+    41.87,
+    30.65
+   ],
+   "tm_bld_ind_4v12": [
+    40.2,
+    28.56
+   ],
+   "tm_bld_ind_4v1": [
+    40.2,
+    28.86
+   ],
+   "tm_bld_ind_3v1": [
+    35.52,
+    15.34
+   ],
+   "tm_bld_ind_3v2": [
+    35.52,
+    15.34
+   ],
+   "tm_bld_ind_3v3": [
+    36.39,
+    18.34
+   ],
+   "tm_bld_ruin_6v1": [
+    34.19,
+    21.42
+   ],
+   "tm_bld_ruin_11": [
+    35.49,
+    35.0
+   ],
+   "tm_bld_ind_9v1": [
+    42.67,
+    16.82
+   ],
+   "tm_bld_ind_9v2": [
+    42.67,
+    18.95
+   ],
+   "tm_dlc_bld_mv_1": [
+    28.05,
+    17.82
+   ],
+   "tm_dlc_bld_mv_14_2": [
+    36.17,
+    31.94
+   ],
+   "tm_dlc_bld_mv_16_3": [
+    34.18,
+    18.21
+   ],
+   "tm_dlc_bld_mv_16_4": [
+    35.65,
+    18.49
+   ],
+   "tm_dlc_bld_mv_2p1": [
+    38.28,
+    18.27
+   ],
+   "tm_dlc_bld_mv_4": [
+    38.56,
+    19.25
+   ],
+   "tm_dlc_bld_mv_5": [
+    33.23,
+    31.15
+   ],
+   "tm_dlc_bld_mv_9": [
+    42.97,
+    30.98
+   ],
+   "tm_dlc_bld_mv_10": [
+    28.05,
+    24.68
+   ],
+   "tm_dlc_bld_mv_14_3": [
+    36.03,
+    17.31
+   ],
+   "tm_dlc_bld_mv_14_4": [
+    39.88,
+    16.66
+   ],
+   "tm_dlc_bld_mv_16_2": [
+    36.17,
+    31.94
+   ],
+   "tm_bld_nasa_4_dm": [
+    40.12,
+    19.72
+   ],
+   "tm_bld_nasa_3_dm": [
+    38.65,
+    20.39
+   ],
+   "tm_bld_nasa_5_dm": [
+    38.59,
+    18.52
+   ],
+   "tm_bld_nasa_12": [
+    37.81,
+    12.76
+   ],
+   "tm_bld_nasa_13": [
+    25.24,
+    11.65
+   ],
+   "tm_bld_nasa_14p1": [
+    32.77,
+    21.76
+   ],
+   "tm_bld_nasa_14p2": [
+    26.57,
+    23.08
+   ],
+   "tm_bld_nasa_14p3": [
+    43.44,
+    12.86
+   ],
+   "tm_bld_nasa_14p4": [
+    24.37,
+    15.55
+   ],
+   "tm_bld_nasa_16_2": [
+    19.84,
+    17.56
+   ],
+   "tm_bld_nasa_16_3": [
+    21.96,
+    14.58
+   ],
+   "tm_bld_nasa_16_4": [
+    20.71,
+    10.6
+   ],
+   "tm_bld_nasa_22_1": [
+    23.28,
+    11.09
+   ],
+   "tm_bld_nasa_25": [
+    36.05,
+    26.9
+   ],
+   "tm_bld_nasa_26": [
+    29.52,
+    28.31
+   ],
+   "tm_bld_nasa_27": [
+    35.44,
+    27.13
+   ],
+   "tm_bld_nasa_29": [
+    43.89,
+    20.56
+   ],
+   "tm_bld_nasa_32_1": [
+    18.15,
+    9.43
+   ],
+   "tm_bld_nasa_37_2": [
+    43.48,
+    41.57
+   ]
+  },
+  "lab": {
+   "tm_bld_ind_police_station": [
+    26.84,
+    19.05
+   ],
+   "tm_bld_ind_police_station_2": [
+    26.84,
+    19.05
+   ],
+   "tm_bld_oil_industrial_hungar_1": [
+    40.23,
+    32.08
+   ],
+   "tm_bld_oil_industrial_hungar_2": [
+    35.82,
+    18.86
+   ],
+   "tm_bld_oil_industrial_hungar_7": [
+    25.78,
+    19.13
+   ],
+   "tm_bld_ind_k91_7_lvl": [
+    18.18,
+    17.47
+   ],
+   "tm_bld_ruin_2v1v2_decor": [
+    24.66,
+    20.68
+   ],
+   "tm_bld_ruin_2v4_decor": [
+    21.74,
+    17.66
+   ],
+   "tm_bld_ruin_2v3_decor": [
+    22.72,
+    17.8
+   ],
+   "tm_bld_ruin_2v4": [
+    21.74,
+    17.66
+   ],
+   "tm_bld_ruin_5v1v2_decorative": [
+    22.57,
+    17.0
+   ],
+   "tm_bld_ruin_1v2v2": [
+    22.59,
+    17.64
+   ],
+   "tm_bld_ruin_1v1_decor": [
+    23.96,
+    23.28
+   ],
+   "tm_bld_ruin_2v3v2": [
+    22.31,
+    17.78
+   ],
+   "tm_bld_ruin_5v1v2": [
+    22.57,
+    17.0
+   ],
+   "tm_bld_ruin_1v1": [
+    23.96,
+    23.28
+   ],
+   "tm_bld_ruin_1v3": [
+    23.46,
+    23.4
+   ],
+   "tm_bld_ind_14v2": [
+    28.12,
+    9.15
+   ],
+   "tm_bld_ind_14v1": [
+    28.12,
+    8.91
+   ],
+   "tm_bld_ind_2v2": [
+    30.1,
+    17.32
+   ],
+   "tm_bld_ind_2v1": [
+    29.01,
+    16.01
+   ],
+   "tm_bld_ruin_4v2v2_decor": [
+    38.04,
+    18.4
+   ],
+   "tm_bld_ruin_4v2v2": [
+    38.04,
+    18.4
+   ],
+   "tm_bld_ruin_3v1v3_decor": [
+    44.32,
+    19.41
+   ],
+   "tm_bld_ruin_3v1_decor": [
+    44.45,
+    17.87
+   ],
+   "tm_bld_ruin_3v1v3": [
+    44.32,
+    19.41
+   ],
+   "tm_bld_ruin_3v1": [
+    44.45,
+    17.87
+   ],
+   "tm_bld_ruin_3v1v2": [
+    43.62,
+    17.91
+   ],
+   "tm_bld_ind_4v2": [
+    40.2,
+    28.86
+   ],
+   "tm_bld_ind_4v22": [
+    40.2,
+    28.45
+   ],
+   "tm_bld_ind_4v3": [
+    41.87,
+    30.65
+   ],
+   "tm_bld_ind_4v12": [
+    40.2,
+    28.56
+   ],
+   "tm_bld_ind_4v1": [
+    40.2,
+    28.86
+   ],
+   "tm_bld_ind_3v1": [
+    35.52,
+    15.34
+   ],
+   "tm_bld_ind_3v2": [
+    35.52,
+    15.34
+   ],
+   "tm_bld_ind_3v3": [
+    36.39,
+    18.34
+   ],
+   "tm_bld_ind_15v1": [
+    50.29,
+    29.31
+   ],
+   "tm_bld_ind_15v2": [
+    50.29,
+    29.31
+   ],
+   "tm_bld_ind_9v1": [
+    42.67,
+    16.82
+   ],
+   "tm_bld_ind_9v2": [
+    42.67,
+    18.95
+   ],
+   "tm_bld_ind_7v1_decor": [
+    48.45,
+    17.78
+   ],
+   "tm_bld_ind_7v1": [
+    48.45,
+    17.78
+   ],
+   "tm_bld_ind_8v1": [
+    51.22,
+    12.89
+   ],
+   "tm_bld_okl_univer_damaged_1_decor": [
+    57.43,
+    28.4
+   ],
+   "tm_bld_okl_univer_damaged_3_decor": [
+    57.36,
+    28.1
+   ],
+   "tm_bld_okl_univer_damaged_2": [
+    57.28,
+    28.21
+   ],
+   "tm_bld_okl_univer_damaged_3": [
+    57.36,
+    28.1
+   ],
+   "tm_bld_okl_univer_damaged_5": [
+    57.29,
+    28.25
+   ],
+   "tm_bld_okl_univer_damaged_g_5": [
+    57.29,
+    28.25
+   ],
+   "tm_bld_okl_univer_damaged_1": [
+    57.43,
+    28.4
+   ],
+   "tm_dlc_bld_mv_1": [
+    28.05,
+    17.82
+   ],
+   "tm_dlc_bld_mv_14_1": [
+    50.1,
+    41.03
+   ],
+   "tm_dlc_bld_mv_14_2": [
+    36.17,
+    31.94
+   ],
+   "tm_dlc_bld_mv_16_3": [
+    34.18,
+    18.21
+   ],
+   "tm_dlc_bld_mv_16_4": [
+    35.65,
+    18.49
+   ],
+   "tm_dlc_bld_mv_2p1": [
+    38.28,
+    18.27
+   ],
+   "tm_dlc_bld_mv_3": [
+    63.68,
+    38.43
+   ],
+   "tm_dlc_bld_mv_4": [
+    38.56,
+    19.25
+   ],
+   "tm_dlc_bld_mv_5": [
+    33.23,
+    31.15
+   ],
+   "tm_dlc_bld_mv_6_1": [
+    59.47,
+    56.64
+   ],
+   "tm_dlc_bld_mv_8": [
+    56.44,
+    34.33
+   ],
+   "tm_dlc_bld_mv_9": [
+    42.97,
+    30.98
+   ],
+   "tm_dlc_bld_mv_10": [
+    28.05,
+    24.68
+   ],
+   "tm_dlc_bld_mv_11": [
+    59.47,
+    56.64
+   ],
+   "tm_dlc_bld_mv_14_3": [
+    36.03,
+    17.31
+   ],
+   "tm_dlc_bld_mv_14_4": [
+    39.88,
+    16.66
+   ],
+   "tm_dlc_bld_mv_16_1p1": [
+    47.21,
+    19.18
+   ],
+   "tm_dlc_bld_mv_16_1p2": [
+    52.99,
+    19.45
+   ],
+   "tm_dlc_bld_mv_16_2": [
+    36.17,
+    31.94
+   ],
+   "tm_bld_nasa_4_dm": [
+    40.12,
+    19.72
+   ],
+   "tm_bld_nasa_1p1_dm": [
+    50.09,
+    40.17
+   ],
+   "tm_bld_nasa_1p2_dm": [
+    56.78,
+    20.31
+   ],
+   "tm_bld_nasa_2p1_dm": [
+    71.42,
+    21.84
+   ],
+   "tm_bld_nasa_2p2_dm": [
+    49.8,
+    37.45
+   ],
+   "tm_bld_nasa_3_dm": [
+    38.65,
+    20.39
+   ],
+   "tm_bld_nasa_5_dm": [
+    38.59,
+    18.52
+   ],
+   "tm_bld_nasa_11": [
+    71.62,
+    28.22
+   ],
+   "tm_bld_nasa_12": [
+    37.81,
+    12.76
+   ],
+   "tm_bld_nasa_13": [
+    25.24,
+    11.65
+   ],
+   "tm_bld_nasa_14p1": [
+    32.77,
+    21.76
+   ],
+   "tm_bld_nasa_14p2": [
+    26.57,
+    23.08
+   ],
+   "tm_bld_nasa_14p3": [
+    43.44,
+    12.86
+   ],
+   "tm_bld_nasa_14p4": [
+    24.37,
+    15.55
+   ],
+   "tm_bld_nasa_16_1": [
+    51.24,
+    16.63
+   ],
+   "tm_bld_nasa_16_2": [
+    19.84,
+    17.56
+   ],
+   "tm_bld_nasa_16_3": [
+    21.96,
+    14.58
+   ],
+   "tm_bld_nasa_16_4": [
+    20.71,
+    10.6
+   ],
+   "tm_bld_nasa_17": [
+    75.18,
+    21.28
+   ],
+   "tm_bld_nasa_20p1": [
+    89.21,
+    75.55
+   ],
+   "tm_bld_nasa_20p2": [
+    74.63,
+    40.83
+   ],
+   "tm_bld_nasa_22_1": [
+    23.28,
+    11.09
+   ],
+   "tm_bld_nasa_23_1": [
+    76.32,
+    42.23
+   ],
+   "tm_bld_nasa_25": [
+    36.05,
+    26.9
+   ],
+   "tm_bld_nasa_26": [
+    29.52,
+    28.31
+   ],
+   "tm_bld_nasa_27": [
+    35.44,
+    27.13
+   ],
+   "tm_bld_nasa_29": [
+    43.89,
+    20.56
+   ],
+   "tm_bld_nasa_30_1": [
+    83.79,
+    38.91
+   ],
+   "tm_bld_nasa_30_2": [
+    84.41,
+    52.39
+   ],
+   "tm_bld_nasa_30_3": [
+    93.49,
+    39.22
+   ],
+   "tm_bld_nasa_30_4": [
+    77.97,
+    39.22
+   ],
+   "tm_bld_nasa_31_1": [
+    66.92,
+    28.54
+   ],
+   "tm_bld_nasa_31_2": [
+    75.27,
+    35.29
+   ],
+   "tm_bld_nasa_32_1": [
+    18.15,
+    9.43
+   ],
+   "tm_bld_nasa_32_2": [
+    45.82,
+    15.54
+   ],
+   "tm_bld_nasa_32_3": [
+    76.97,
+    30.8
+   ],
+   "tm_bld_nasa_37_1": [
+    62.68,
+    34.13
+   ],
+   "tm_bld_nasa_37_2": [
+    43.48,
+    41.57
+   ],
+   "tm_bld_nasa_37_3": [
+    112.83,
+    68.97
+   ],
+   "tm_bld_nasa_38_1": [
+    100.55,
+    19.85
+   ],
+   "comp_0": [
+    99.6,
+    82.9
+   ],
+   "comp_1": [
+    97.8,
+    78.7
+   ],
+   "comp_9": [
+    44.7,
+    22.6
+   ],
+   "comp_11": [
+    85.0,
+    53.7
+   ],
+   "comp_12": [
+    59.0,
+    53.2
+   ],
+   "comp_13": [
+    94.7,
+    50.1
+   ],
+   "comp_14": [
+    83.8,
+    38.9
+   ],
+   "comp_17": [
+    100.8,
+    44.4
+   ],
+   "comp_18": [
+    73.6,
+    31.0
+   ],
+   "comp_22": [
+    114.0,
+    76.1
+   ],
+   "comp_37": [
+    59.5,
+    19.1
+   ],
+   "comp_38": [
+    78.0,
+    73.6
+   ],
+   "comp_39": [
+    78.0,
+    73.6
+   ]
+  },
+  "tanks": {
+   "tm_bld_oil_cisterna_2": [
+    16.85,
+    16.78
+   ],
+   "tm_bld_oil_cisterna_3v3": [
+    9.42,
+    9.02
+   ],
+   "tm_bld_nasa_15_1": [
+    18.4,
+    5.72
+   ],
+   "tm_bld_nasa_15_3": [
+    13.32,
+    12.02
+   ],
+   "tm_bld_nasa_15_2": [
+    14.18,
+    12.88
+   ],
+   "tm_bld_nasa_35_1": [
+    16.79,
+    12.94
+   ]
+  },
+  "tall": {
+   "tm_bld_buford_tower_1": [
+    6.42,
+    5.94
+   ],
+   "tm_bld_ruin_2v1": [
+    25.08,
+    19.4
+   ],
+   "tm_bld_ruin_2v1v2": [
+    24.66,
+    20.68
+   ],
+   "tm_bld_ruin_2v2": [
+    22.99,
+    17.86
+   ],
+   "tm_bld_ruin_2v2v2": [
+    22.8,
+    18.24
+   ],
+   "tm_bld_ruin_2v4": [
+    21.74,
+    17.66
+   ],
+   "tm_bld_ruin_2v3": [
+    22.72,
+    17.8
+   ],
+   "tm_bld_ruin_2v3v2": [
+    22.31,
+    17.78
+   ],
+   "tm_bld_ruin_5v1": [
+    23.05,
+    17.63
+   ],
+   "tm_bld_ruin_5v1v2": [
+    22.57,
+    17.0
+   ],
+   "tm_bld_ruin_1v1": [
+    23.96,
+    23.28
+   ],
+   "tm_bld_ruin_1v3": [
+    23.46,
+    23.4
+   ],
+   "tm_bld_ruin_4v1": [
+    37.33,
+    17.58
+   ],
+   "tm_bld_ruin_4v1v2": [
+    37.84,
+    18.35
+   ],
+   "tm_bld_okl_univer_damaged_2": [
+    57.28,
+    28.21
+   ],
+   "tm_bld_okl_univer_damaged_3": [
+    57.36,
+    28.1
+   ],
+   "tm_bld_okl_univer_damaged_5": [
+    57.29,
+    28.25
+   ],
+   "tm_bld_okl_univer_damaged_g_5": [
+    57.29,
+    28.25
+   ],
+   "tm_bld_okl_univer_damaged_1": [
+    57.43,
+    28.4
+   ],
+   "tm_dlc_bld_mv_4": [
+    38.56,
+    19.25
+   ],
+   "tm_bld_nasa_37_1": [
+    62.68,
+    34.13
+   ],
+   "tm_bld_nasa_37_2": [
+    43.48,
+    41.57
+   ],
+   "tm_bld_nasa_38_1": [
+    100.55,
+    19.85
+   ]
+  }
+ },
+ "sizes": {
+  "cottege2": [
+   13.41,
+   11.9
+  ],
+  "tm_bld_suburb_5v1": [
+   18.95,
+   10.38
+  ],
+  "tm_bld_suburb_4v1": [
+   20.49,
+   13.99
+  ],
+  "tm_bld_suburb_4v1_g": [
+   20.49,
+   13.99
+  ],
+  "tm_bld_suburb_burnt_4v1": [
+   20.49,
+   13.99
+  ],
+  "tm_bld_suburb_6v1": [
+   21.28,
+   16.46
+  ],
+  "tm_bld_suburb_burnt_6v1_decor": [
+   21.28,
+   16.46
+  ],
+  "tm_bld_suburb_burnt_6v1": [
+   21.28,
+   16.46
+  ],
+  "tm_dlc_bld_mv_1p2": [
+   15.48,
+   8.6
+  ],
+  "shop": [
+   16.7,
+   8.72
+  ],
+  "autoshop": [
+   21.49,
+   13.47
+  ],
+  "tm_bld_ind_church_1_dm": [
+   28.54,
+   14.94
+  ],
+  "tm_bld_ind_church_1": [
+   28.21,
+   14.81
+  ],
+  "tm_bld_ind_police_station": [
+   26.84,
+   19.05
+  ],
+  "tm_bld_ind_police_station_2": [
+   26.84,
+   19.05
+  ],
+  "tm_bld_nasa_22_2": [
+   12.2,
+   8.72
+  ],
+  "tm_bld_ind_k91_7_lvl": [
+   18.18,
+   17.47
+  ],
+  "tm_bld_ruin_2v4_decor": [
+   21.74,
+   17.66
+  ],
+  "tm_bld_ruin_2v4": [
+   21.74,
+   17.66
+  ],
+  "tm_bld_ruin_1v1_decor": [
+   23.96,
+   23.28
+  ],
+  "tm_bld_ind_17v1": [
+   26.26,
+   16.48
+  ],
+  "tm_bld_ind_2v2": [
+   30.1,
+   17.32
+  ],
+  "tm_bld_ind_2v1": [
+   29.01,
+   16.01
+  ],
+  "tm_bld_ruin_8v1": [
+   30.35,
+   16.25
+  ],
+  "tm_bld_ruin_8v1v2": [
+   30.35,
+   16.25
+  ],
+  "tm_bld_ruin_12": [
+   31.62,
+   28.46
+  ],
+  "tm_bld_ruin_7v1": [
+   31.86,
+   17.0
+  ],
+  "tm_bld_ruin_10v2": [
+   33.35,
+   15.62
+  ],
+  "tm_bld_ruin_6v1_decor": [
+   34.19,
+   21.42
+  ],
+  "tm_bld_okl_univer_7": [
+   43.44,
+   36.04
+  ],
+  "tm_bld_okl_univer_damaged_7": [
+   43.64,
+   36.11
+  ],
+  "tm_bld_ruin_4v2v2_decor": [
+   38.04,
+   18.4
+  ],
+  "tm_bld_ruin_4v2v2": [
+   38.04,
+   18.4
+  ],
+  "tm_bld_ruin_3v1v3_decor": [
+   44.32,
+   19.41
+  ],
+  "tm_bld_ruin_3v1_decor": [
+   44.45,
+   17.87
+  ],
+  "tm_bld_ruin_3v1v3": [
+   44.32,
+   19.41
+  ],
+  "tm_bld_ruin_3v1": [
+   44.45,
+   17.87
+  ],
+  "tm_bld_ruin_3v1v2": [
+   43.62,
+   17.91
+  ],
+  "tm_bld_ind_4v2": [
+   40.2,
+   28.86
+  ],
+  "tm_bld_ind_4v22": [
+   40.2,
+   28.45
+  ],
+  "tm_bld_ind_4v3": [
+   41.87,
+   30.65
+  ],
+  "tm_bld_ind_4v12": [
+   40.2,
+   28.56
+  ],
+  "tm_bld_ind_4v1": [
+   40.2,
+   28.86
+  ],
+  "tm_bld_ind_3v1": [
+   35.52,
+   15.34
+  ],
+  "tm_bld_ind_3v2": [
+   35.52,
+   15.34
+  ],
+  "tm_bld_ind_3v3": [
+   36.39,
+   18.34
+  ],
+  "tm_bld_ruin_6v1": [
+   34.19,
+   21.42
+  ],
+  "tm_bld_ruin_11": [
+   35.49,
+   35.0
+  ],
+  "tm_bld_ind_9v1": [
+   42.67,
+   16.82
+  ],
+  "tm_bld_ind_9v2": [
+   42.67,
+   18.95
+  ],
+  "tm_dlc_bld_mv_1": [
+   28.05,
+   17.82
+  ],
+  "tm_dlc_bld_mv_14_2": [
+   36.17,
+   31.94
+  ],
+  "tm_dlc_bld_mv_16_3": [
+   34.18,
+   18.21
+  ],
+  "tm_dlc_bld_mv_16_4": [
+   35.65,
+   18.49
+  ],
+  "tm_dlc_bld_mv_2p1": [
+   38.28,
+   18.27
+  ],
+  "tm_dlc_bld_mv_4": [
+   38.56,
+   19.25
+  ],
+  "tm_dlc_bld_mv_5": [
+   33.23,
+   31.15
+  ],
+  "tm_dlc_bld_mv_9": [
+   42.97,
+   30.98
+  ],
+  "tm_dlc_bld_mv_10": [
+   28.05,
+   24.68
+  ],
+  "tm_dlc_bld_mv_14_3": [
+   36.03,
+   17.31
+  ],
+  "tm_dlc_bld_mv_14_4": [
+   39.88,
+   16.66
+  ],
+  "tm_dlc_bld_mv_16_2": [
+   36.17,
+   31.94
+  ],
+  "tm_bld_nasa_4_dm": [
+   40.12,
+   19.72
+  ],
+  "tm_bld_nasa_3_dm": [
+   38.65,
+   20.39
+  ],
+  "tm_bld_nasa_5_dm": [
+   38.59,
+   18.52
+  ],
+  "tm_bld_nasa_12": [
+   37.81,
+   12.76
+  ],
+  "tm_bld_nasa_13": [
+   25.24,
+   11.65
+  ],
+  "tm_bld_nasa_14p1": [
+   32.77,
+   21.76
+  ],
+  "tm_bld_nasa_14p2": [
+   26.57,
+   23.08
+  ],
+  "tm_bld_nasa_14p3": [
+   43.44,
+   12.86
+  ],
+  "tm_bld_nasa_14p4": [
+   24.37,
+   15.55
+  ],
+  "tm_bld_nasa_16_2": [
+   19.84,
+   17.56
+  ],
+  "tm_bld_nasa_16_3": [
+   21.96,
+   14.58
+  ],
+  "tm_bld_nasa_16_4": [
+   20.71,
+   10.6
+  ],
+  "tm_bld_nasa_22_1": [
+   23.28,
+   11.09
+  ],
+  "tm_bld_nasa_25": [
+   36.05,
+   26.9
+  ],
+  "tm_bld_nasa_26": [
+   29.52,
+   28.31
+  ],
+  "tm_bld_nasa_27": [
+   35.44,
+   27.13
+  ],
+  "tm_bld_nasa_29": [
+   43.89,
+   20.56
+  ],
+  "tm_bld_nasa_32_1": [
+   18.15,
+   9.43
+  ],
+  "tm_bld_nasa_37_2": [
+   43.48,
+   41.57
+  ],
+  "tm_bld_oil_industrial_hungar_1": [
+   40.23,
+   32.08
+  ],
+  "tm_bld_oil_industrial_hungar_2": [
+   35.82,
+   18.86
+  ],
+  "tm_bld_oil_industrial_hungar_7": [
+   25.78,
+   19.13
+  ],
+  "tm_bld_ruin_2v1v2_decor": [
+   24.66,
+   20.68
+  ],
+  "tm_bld_ruin_2v3_decor": [
+   22.72,
+   17.8
+  ],
+  "tm_bld_ruin_5v1v2_decorative": [
+   22.57,
+   17.0
+  ],
+  "tm_bld_ruin_1v2v2": [
+   22.59,
+   17.64
+  ],
+  "tm_bld_ruin_2v3v2": [
+   22.31,
+   17.78
+  ],
+  "tm_bld_ruin_5v1v2": [
+   22.57,
+   17.0
+  ],
+  "tm_bld_ruin_1v1": [
+   23.96,
+   23.28
+  ],
+  "tm_bld_ruin_1v3": [
+   23.46,
+   23.4
+  ],
+  "tm_bld_ind_14v2": [
+   28.12,
+   9.15
+  ],
+  "tm_bld_ind_14v1": [
+   28.12,
+   8.91
+  ],
+  "tm_bld_ind_15v1": [
+   50.29,
+   29.31
+  ],
+  "tm_bld_ind_15v2": [
+   50.29,
+   29.31
+  ],
+  "tm_bld_ind_7v1_decor": [
+   48.45,
+   17.78
+  ],
+  "tm_bld_ind_7v1": [
+   48.45,
+   17.78
+  ],
+  "tm_bld_ind_8v1": [
+   51.22,
+   12.89
+  ],
+  "tm_bld_okl_univer_damaged_1_decor": [
+   57.43,
+   28.4
+  ],
+  "tm_bld_okl_univer_damaged_3_decor": [
+   57.36,
+   28.1
+  ],
+  "tm_bld_okl_univer_damaged_2": [
+   57.28,
+   28.21
+  ],
+  "tm_bld_okl_univer_damaged_3": [
+   57.36,
+   28.1
+  ],
+  "tm_bld_okl_univer_damaged_5": [
+   57.29,
+   28.25
+  ],
+  "tm_bld_okl_univer_damaged_g_5": [
+   57.29,
+   28.25
+  ],
+  "tm_bld_okl_univer_damaged_1": [
+   57.43,
+   28.4
+  ],
+  "tm_dlc_bld_mv_14_1": [
+   50.1,
+   41.03
+  ],
+  "tm_dlc_bld_mv_3": [
+   63.68,
+   38.43
+  ],
+  "tm_dlc_bld_mv_6_1": [
+   59.47,
+   56.64
+  ],
+  "tm_dlc_bld_mv_8": [
+   56.44,
+   34.33
+  ],
+  "tm_dlc_bld_mv_11": [
+   59.47,
+   56.64
+  ],
+  "tm_dlc_bld_mv_16_1p1": [
+   47.21,
+   19.18
+  ],
+  "tm_dlc_bld_mv_16_1p2": [
+   52.99,
+   19.45
+  ],
+  "tm_bld_nasa_1p1_dm": [
+   50.09,
+   40.17
+  ],
+  "tm_bld_nasa_1p2_dm": [
+   56.78,
+   20.31
+  ],
+  "tm_bld_nasa_2p1_dm": [
+   71.42,
+   21.84
+  ],
+  "tm_bld_nasa_2p2_dm": [
+   49.8,
+   37.45
+  ],
+  "tm_bld_nasa_11": [
+   71.62,
+   28.22
+  ],
+  "tm_bld_nasa_16_1": [
+   51.24,
+   16.63
+  ],
+  "tm_bld_nasa_17": [
+   75.18,
+   21.28
+  ],
+  "tm_bld_nasa_20p1": [
+   89.21,
+   75.55
+  ],
+  "tm_bld_nasa_20p2": [
+   74.63,
+   40.83
+  ],
+  "tm_bld_nasa_23_1": [
+   76.32,
+   42.23
+  ],
+  "tm_bld_nasa_30_1": [
+   83.79,
+   38.91
+  ],
+  "tm_bld_nasa_30_2": [
+   84.41,
+   52.39
+  ],
+  "tm_bld_nasa_30_3": [
+   93.49,
+   39.22
+  ],
+  "tm_bld_nasa_30_4": [
+   77.97,
+   39.22
+  ],
+  "tm_bld_nasa_31_1": [
+   66.92,
+   28.54
+  ],
+  "tm_bld_nasa_31_2": [
+   75.27,
+   35.29
+  ],
+  "tm_bld_nasa_32_2": [
+   45.82,
+   15.54
+  ],
+  "tm_bld_nasa_32_3": [
+   76.97,
+   30.8
+  ],
+  "tm_bld_nasa_37_1": [
+   62.68,
+   34.13
+  ],
+  "tm_bld_nasa_37_3": [
+   112.83,
+   68.97
+  ],
+  "tm_bld_nasa_38_1": [
+   100.55,
+   19.85
+  ],
+  "comp_0": [
+   99.6,
+   82.9
+  ],
+  "comp_1": [
+   97.8,
+   78.7
+  ],
+  "comp_9": [
+   44.7,
+   22.6
+  ],
+  "comp_11": [
+   85.0,
+   53.7
+  ],
+  "comp_12": [
+   59.0,
+   53.2
+  ],
+  "comp_13": [
+   94.7,
+   50.1
+  ],
+  "comp_14": [
+   83.8,
+   38.9
+  ],
+  "comp_17": [
+   100.8,
+   44.4
+  ],
+  "comp_18": [
+   73.6,
+   31.0
+  ],
+  "comp_22": [
+   114.0,
+   76.1
+  ],
+  "comp_37": [
+   59.5,
+   19.1
+  ],
+  "comp_38": [
+   78.0,
+   73.6
+  ],
+  "comp_39": [
+   78.0,
+   73.6
+  ],
+  "tm_bld_oil_cisterna_2": [
+   16.85,
+   16.78
+  ],
+  "tm_bld_oil_cisterna_3v3": [
+   9.42,
+   9.02
+  ],
+  "tm_bld_nasa_15_1": [
+   18.4,
+   5.72
+  ],
+  "tm_bld_nasa_15_3": [
+   13.32,
+   12.02
+  ],
+  "tm_bld_nasa_15_2": [
+   14.18,
+   12.88
+  ],
+  "tm_bld_nasa_35_1": [
+   16.79,
+   12.94
+  ],
+  "tm_bld_buford_tower_1": [
+   6.42,
+   5.94
+  ],
+  "tm_bld_ruin_2v1": [
+   25.08,
+   19.4
+  ],
+  "tm_bld_ruin_2v1v2": [
+   24.66,
+   20.68
+  ],
+  "tm_bld_ruin_2v2": [
+   22.99,
+   17.86
+  ],
+  "tm_bld_ruin_2v2v2": [
+   22.8,
+   18.24
+  ],
+  "tm_bld_ruin_2v3": [
+   22.72,
+   17.8
+  ],
+  "tm_bld_ruin_5v1": [
+   23.05,
+   17.63
+  ],
+  "tm_bld_ruin_4v1": [
+   37.33,
+   17.58
+  ],
+  "tm_bld_ruin_4v1v2": [
+   37.84,
+   18.35
+  ]
+ },
+ "zones": [
+  {
+   "name": "tank",
+   "kit": "tanks",
+   "match": {
+    "man_made": [
+     "storage_tank"
+    ]
+   },
+   "min_area_m2": 20,
+   "max_misfit": 2.0,
+   "max_clash": 0.5,
+   "same_type_spacing_m": 0
+  },
+  {
+   "name": "house",
+   "kit": "houses",
+   "tags": [
+    "house",
+    "detached",
+    "residential",
+    "semidetached_house",
+    "yes"
+   ],
+   "max_area_m2": 400,
+   "min_area_m2": 60,
+   "max_misfit": 1.2,
+   "max_clash": 0.15,
+   "same_type_spacing_m": 18
+  },
+  {
+   "name": "town_big",
+   "kit": "lab",
+   "min_area_m2": 1200,
+   "max_clash": 0.15
+  },
+  {
+   "name": "town",
+   "kit": "town",
+   "min_area_m2": 120,
+   "max_clash": 0.15
+  },
+  {
+   "name": "town_small",
+   "kit": "town",
+   "min_area_m2": 50,
+   "max_misfit": 1.4,
+   "max_clash": 0.15
+  }
+ ],
+ "exclude_osm": [],
+ "force": {},
+ "extra": [],
+ "assets_csv": "tools/data/catalogue/assets_buildings.csv",
+ "variety": {
+  "rare_below_placements": 50,
+  "rare_spacing_m": 250,
+  "rare_max": 2,
+  "common_spacing_m": 35,
+  "margin_m": 1.5,
+  "jitter": 0.35,
+  "note": "rare = fewer than rare_below_placements placements in the stock maps (distinctive buildings); houses exempt",
+  "name_spacing_m": 80,
+  "distinctive_names": [
+   "diner",
+   "school",
+   "hotel",
+   "motel",
+   "church",
+   "garrison",
+   "university",
+   "villa",
+   "train yard",
+   "brothel",
+   "bar",
+   "police",
+   "auto shop"
+  ],
+  "family_max": {
+   "tm_dlc_bld_mv_": 3
+  },
+  "condition_radius_m": 120
+ },
+ "kit_rules": {
+  "houses": {
+   "roles": [
+    "house"
+   ],
+   "notes_not": [
+    "mexican"
+   ],
+   "name_not": [
+    "villa",
+    "integrator",
+    "trailer"
+   ],
+   "max_long_m": 24,
+   "type_not": [
+    "tm_bld_mx_",
+    "_west_",
+    "mexico"
+   ],
+   "max_floors": 3
+  },
+  "town": {
+   "roles": [
+    "shop/commercial",
+    "office",
+    "school/public",
+    "church",
+    "warehouse/industrial"
+   ],
+   "notes_not": [
+    "mexican"
+   ],
+   "max_long_m": 45,
+   "type_not": [
+    "tm_bld_mx_",
+    "_west_",
+    "mexico"
+   ],
+   "name_not": [
+    "stadium"
+   ],
+   "max_floors": 4,
+   "max_height_m": 22
+  },
+  "lab": {
+   "roles": [
+    "warehouse/industrial",
+    "office",
+    "factory/plant",
+    "hangar",
+    "school/public"
+   ],
+   "notes_not": [
+    "mexican"
+   ],
+   "type_not": [
+    "tm_bld_mx_",
+    "_west_",
+    "mexico"
+   ],
+   "min_long_m": 18,
+   "name_not": [
+    "stadium"
+   ],
+   "max_floors": 6,
+   "max_height_m": 32,
+   "composites": {
+    "min_long_m": 40,
+    "maps": [
+     "skirmish_dlc_6",
+     "dlc2_2",
+     "dlc2_1",
+     "dlc2_zero",
+     "8th_mission"
+    ],
+    "type_not": [
+     "tm_bld_mx_",
+     "_west_",
+     "mexico",
+     "burn"
+    ]
+   }
+  },
+  "tanks": {
+   "roles": [
+    "tank/silo",
+    "prop"
+   ],
+   "name_any": [
+    "tank",
+    "cistern"
+   ],
+   "name_not": [
+    "four",
+    "two"
+   ]
+  },
+  "tall": {
+   "roles": [
+    "office",
+    "warehouse/industrial",
+    "factory/plant",
+    "school/public",
+    "apartment"
+   ],
+   "notes_not": [
+    "mexican"
+   ],
+   "type_not": [
+    "tm_bld_mx_",
+    "_west_",
+    "mexico"
+   ],
+   "min_floors": 4,
+   "max_height_m": 45
+  }
+ },
+ "labels": {
+  "cottege2": {
+   "cond": 0,
+   "family": "",
+   "name": "cottage",
+   "role": "house",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_bld_suburb_5v1": {
+   "cond": 1,
+   "family": "",
+   "name": "Large house",
+   "role": "house",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": 11.3
+  },
+  "tm_bld_suburb_4v1": {
+   "cond": 1,
+   "family": "",
+   "name": "Large house",
+   "role": "house",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": 11.1
+  },
+  "tm_bld_suburb_4v1_g": {
+   "cond": 1,
+   "family": "",
+   "name": "Large house",
+   "role": "house",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": 11.1
+  },
+  "tm_bld_suburb_burnt_4v1": {
+   "cond": 2,
+   "family": "",
+   "name": "Large house",
+   "role": "house",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": 11.1
+  },
+  "tm_bld_suburb_6v1": {
+   "cond": 1,
+   "family": "",
+   "name": "Large house",
+   "role": "house",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": 11.3
+  },
+  "tm_bld_suburb_burnt_6v1_decor": {
+   "cond": 2,
+   "family": "",
+   "name": "Large house",
+   "role": "house",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 11.3
+  },
+  "tm_bld_suburb_burnt_6v1": {
+   "cond": 2,
+   "family": "",
+   "name": "Large house",
+   "role": "house",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": 11.3
+  },
+  "tm_dlc_bld_mv_1p2": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick house / annex",
+   "role": "house",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "shop": {
+   "cond": 0,
+   "family": "",
+   "name": "shop",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": 5.0
+  },
+  "autoshop": {
+   "cond": 0,
+   "family": "",
+   "name": "auto shop",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": 6.6
+  },
+  "tm_bld_ind_church_1_dm": {
+   "cond": 2,
+   "family": "",
+   "name": "church",
+   "role": "church",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 17.5
+  },
+  "tm_bld_ind_church_1": {
+   "cond": 0,
+   "family": "",
+   "name": "church",
+   "role": "church",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 18.6
+  },
+  "tm_bld_ind_police_station": {
+   "cond": 0,
+   "family": "",
+   "name": "police station",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": 11.8
+  },
+  "tm_bld_ind_police_station_2": {
+   "cond": 0,
+   "family": "",
+   "name": "police station",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": 11.8
+  },
+  "tm_bld_nasa_22_2": {
+   "cond": 0,
+   "family": "",
+   "name": "Small workshop",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_ind_k91_7_lvl": {
+   "cond": 1,
+   "family": "",
+   "name": "Large workshop",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 10.2
+  },
+  "tm_bld_ruin_2v4_decor": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 15.6
+  },
+  "tm_bld_ruin_2v4": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 4,
+   "height_m": 15.6
+  },
+  "tm_bld_ruin_1v1_decor": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 18.6
+  },
+  "tm_bld_ind_17v1": {
+   "cond": 1,
+   "family": "",
+   "name": "Diner",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 7.6
+  },
+  "tm_bld_ind_2v2": {
+   "cond": 1,
+   "family": "",
+   "name": "Workshop",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 7.7
+  },
+  "tm_bld_ind_2v1": {
+   "cond": 0,
+   "family": "",
+   "name": "Workshop",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 6.5
+  },
+  "tm_bld_ruin_8v1": {
+   "cond": 2,
+   "family": "",
+   "name": "Large Rectangular brick building",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": 17.1
+  },
+  "tm_bld_ruin_8v1v2": {
+   "cond": 2,
+   "family": "",
+   "name": "Large Rectangular brick building",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": 17.1
+  },
+  "tm_bld_ruin_12": {
+   "cond": 2,
+   "family": "",
+   "name": "Large Rectangular brick building",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 4,
+   "height_m": 15.9
+  },
+  "tm_bld_ruin_7v1": {
+   "cond": 2,
+   "family": "",
+   "name": "Large Rectangular brick building",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 4,
+   "height_m": 18.7
+  },
+  "tm_bld_ruin_10v2": {
+   "cond": 2,
+   "family": "",
+   "name": "Large Rectangular brick building",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 17.9
+  },
+  "tm_bld_ruin_6v1_decor": {
+   "cond": 2,
+   "family": "",
+   "name": "Large Rectangular brick building",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 18.4
+  },
+  "tm_bld_okl_univer_7": {
+   "cond": 0,
+   "family": "",
+   "name": "2 story building",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": 14.3
+  },
+  "tm_bld_okl_univer_damaged_7": {
+   "cond": 1,
+   "family": "",
+   "name": "2 story building",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": 14.3
+  },
+  "tm_bld_ruin_4v2v2_decor": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 18.4
+  },
+  "tm_bld_ruin_4v2v2": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower (walls only)",
+   "role": "office",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 18.4
+  },
+  "tm_bld_ruin_3v1v3_decor": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 10.3
+  },
+  "tm_bld_ruin_3v1_decor": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 11.9
+  },
+  "tm_bld_ruin_3v1v3": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": 10.3
+  },
+  "tm_bld_ruin_3v1": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": 11.9
+  },
+  "tm_bld_ruin_3v1v2": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": 10.4
+  },
+  "tm_bld_ind_4v2": {
+   "cond": 0,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 9.1
+  },
+  "tm_bld_ind_4v22": {
+   "cond": 0,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 9.1
+  },
+  "tm_bld_ind_4v3": {
+   "cond": 1,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 9.1
+  },
+  "tm_bld_ind_4v12": {
+   "cond": 0,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 9.1
+  },
+  "tm_bld_ind_4v1": {
+   "cond": 0,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 9.1
+  },
+  "tm_bld_ind_3v1": {
+   "cond": 0,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 8.4
+  },
+  "tm_bld_ind_3v2": {
+   "cond": 0,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 7.4
+  },
+  "tm_bld_ind_3v3": {
+   "cond": 1,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 7.4
+  },
+  "tm_bld_ruin_6v1": {
+   "cond": 2,
+   "family": "",
+   "name": "Large Rectangular brick building",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": 18.4
+  },
+  "tm_bld_ruin_11": {
+   "cond": 2,
+   "family": "",
+   "name": "Large Square brick building",
+   "role": "shop/commercial",
+   "distinctive": false,
+   "floors": 4,
+   "height_m": 15.5
+  },
+  "tm_bld_ind_9v1": {
+   "cond": 0,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 7.4
+  },
+  "tm_bld_ind_9v2": {
+   "cond": 1,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 8.3
+  },
+  "tm_dlc_bld_mv_1": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_14_2": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_16_3": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_16_4": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_2p1": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_4": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 4,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_5": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_9": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_10": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_14_3": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_14_4": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_16_2": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": null
+  },
+  "tm_bld_nasa_4_dm": {
+   "cond": 1,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_3_dm": {
+   "cond": 1,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_5_dm": {
+   "cond": 1,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_12": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_13": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_14p1": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_bld_nasa_14p2": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_14p3": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_bld_nasa_14p4": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_16_2": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_16_3": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": null
+  },
+  "tm_bld_nasa_16_4": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_22_1": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_25": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_26": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_27": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_29": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_bld_nasa_32_1": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_37_2": {
+   "cond": 0,
+   "family": "",
+   "name": "Concrete office block",
+   "role": "office",
+   "distinctive": false,
+   "floors": 4,
+   "height_m": null
+  },
+  "tm_bld_oil_industrial_hungar_1": {
+   "cond": 0,
+   "family": "",
+   "name": "hangar",
+   "role": "hangar",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 9.4
+  },
+  "tm_bld_oil_industrial_hungar_2": {
+   "cond": 0,
+   "family": "",
+   "name": "hangar",
+   "role": "hangar",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 8.4
+  },
+  "tm_bld_oil_industrial_hungar_7": {
+   "cond": 0,
+   "family": "",
+   "name": "hangar",
+   "role": "hangar",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 8.9
+  },
+  "tm_bld_ruin_2v1v2_decor": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 26.8
+  },
+  "tm_bld_ruin_2v3_decor": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 24.4
+  },
+  "tm_bld_ruin_5v1v2_decorative": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 23.5
+  },
+  "tm_bld_ruin_1v2v2": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": 26.1
+  },
+  "tm_bld_ruin_2v3v2": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 5,
+   "height_m": 20.0
+  },
+  "tm_bld_ruin_5v1v2": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 4,
+   "height_m": 23.5
+  },
+  "tm_bld_ruin_1v1": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 5,
+   "height_m": 18.6
+  },
+  "tm_bld_ruin_1v3": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 5,
+   "height_m": 18.9
+  },
+  "tm_bld_ind_14v2": {
+   "cond": 1,
+   "family": "",
+   "name": "quonset",
+   "role": "hangar",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 5.3
+  },
+  "tm_bld_ind_14v1": {
+   "cond": 0,
+   "family": "",
+   "name": "quonset",
+   "role": "hangar",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 5.3
+  },
+  "tm_bld_ind_15v1": {
+   "cond": 0,
+   "family": "",
+   "name": "Workshop (L)",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": 10.1
+  },
+  "tm_bld_ind_15v2": {
+   "cond": 1,
+   "family": "",
+   "name": "Workshop (L)",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": 10.1
+  },
+  "tm_bld_ind_7v1_decor": {
+   "cond": 0,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 7.2
+  },
+  "tm_bld_ind_7v1": {
+   "cond": 0,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 7.2
+  },
+  "tm_bld_ind_8v1": {
+   "cond": 0,
+   "family": "",
+   "name": "Warehouse",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": 6.6
+  },
+  "tm_bld_okl_univer_damaged_1_decor": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 22.7
+  },
+  "tm_bld_okl_univer_damaged_3_decor": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 22.7
+  },
+  "tm_bld_okl_univer_damaged_2": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 6,
+   "height_m": 22.7
+  },
+  "tm_bld_okl_univer_damaged_3": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 6,
+   "height_m": 22.7
+  },
+  "tm_bld_okl_univer_damaged_5": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 5,
+   "height_m": 19.7
+  },
+  "tm_bld_okl_univer_damaged_g_5": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 5,
+   "height_m": 19.7
+  },
+  "tm_bld_okl_univer_damaged_1": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 6,
+   "height_m": 22.7
+  },
+  "tm_dlc_bld_mv_14_1": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_3": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 3,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_6_1": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_8": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_11": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_16_1p1": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_dlc_bld_mv_16_1p2": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Brick institutional block",
+   "role": "school/public",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_1p1_dm": {
+   "cond": 1,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_1p2_dm": {
+   "cond": 1,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_2p1_dm": {
+   "cond": 1,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_2p2_dm": {
+   "cond": 1,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_11": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_16_1": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_17": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_20p1": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_20p2": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_23_1": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_30_1": {
+   "cond": 0,
+   "family": "",
+   "name": "Long concrete lab building",
+   "role": "office",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_30_2": {
+   "cond": 0,
+   "family": "",
+   "name": "Long concrete lab building",
+   "role": "office",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_30_3": {
+   "cond": 0,
+   "family": "",
+   "name": "Long concrete lab building",
+   "role": "office",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_bld_nasa_30_4": {
+   "cond": 0,
+   "family": "",
+   "name": "Long concrete lab building",
+   "role": "office",
+   "distinctive": false,
+   "floors": 2,
+   "height_m": null
+  },
+  "tm_bld_nasa_31_1": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_31_2": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_32_2": {
+   "cond": 0,
+   "family": "",
+   "name": "Building with roof tanks",
+   "role": "factory/plant",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_32_3": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_37_1": {
+   "cond": 0,
+   "family": "",
+   "name": "Concrete office block",
+   "role": "office",
+   "distinctive": false,
+   "floors": 5,
+   "height_m": null
+  },
+  "tm_bld_nasa_37_3": {
+   "cond": 0,
+   "family": "",
+   "name": "Metal-roof industrial hall",
+   "role": "warehouse/industrial",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_nasa_38_1": {
+   "cond": 0,
+   "family": "",
+   "name": "Concrete office block",
+   "role": "office",
+   "distinctive": false,
+   "floors": 6,
+   "height_m": null
+  },
+  "comp_0": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Complex: Brick institutional block",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 3,
+   "height_m": 0
+  },
+  "comp_1": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Complex: Brick institutional block",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 3,
+   "height_m": 0
+  },
+  "comp_9": {
+   "cond": 0,
+   "family": "",
+   "name": "Complex: Warehouse",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 1,
+   "height_m": 18.3
+  },
+  "comp_11": {
+   "cond": 1,
+   "family": "",
+   "name": "Complex: Metal-roof industrial hall",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 1,
+   "height_m": 0
+  },
+  "comp_12": {
+   "cond": 1,
+   "family": "",
+   "name": "Complex: Metal-roof industrial hall",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 1,
+   "height_m": 0
+  },
+  "comp_13": {
+   "cond": 1,
+   "family": "",
+   "name": "Complex: Metal-roof industrial hall",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 1,
+   "height_m": 0
+  },
+  "comp_14": {
+   "cond": 0,
+   "family": "",
+   "name": "Complex: Long concrete lab building",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 1,
+   "height_m": 18.3
+  },
+  "comp_17": {
+   "cond": 0,
+   "family": "",
+   "name": "Complex: Metal-roof industrial hall",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 2,
+   "height_m": 0
+  },
+  "comp_18": {
+   "cond": 0,
+   "family": "",
+   "name": "Complex: Metal-roof industrial hall",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 1,
+   "height_m": 0
+  },
+  "comp_22": {
+   "cond": 0,
+   "family": "",
+   "name": "Complex: Duct",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 1,
+   "height_m": 5.8
+  },
+  "comp_37": {
+   "cond": 2,
+   "family": "",
+   "name": "Complex: Tower",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 0,
+   "height_m": 23.5
+  },
+  "comp_38": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Complex: Brick institutional block",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 3,
+   "height_m": 0
+  },
+  "comp_39": {
+   "cond": 0,
+   "family": "tm_dlc_bld_mv_",
+   "name": "Complex: Brick institutional block",
+   "role": "complex",
+   "distinctive": true,
+   "floors": 3,
+   "height_m": 0
+  },
+  "tm_bld_oil_cisterna_2": {
+   "cond": 0,
+   "family": "",
+   "name": "oil tank (cistern)",
+   "role": "tank/silo",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 15.6
+  },
+  "tm_bld_oil_cisterna_3v3": {
+   "cond": 0,
+   "family": "",
+   "name": "oil tank (cistern)",
+   "role": "tank/silo",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": 14.3
+  },
+  "tm_bld_nasa_15_1": {
+   "cond": 0,
+   "family": "",
+   "name": "Industrial tank / vessel",
+   "role": "tank/silo",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": null
+  },
+  "tm_bld_nasa_15_3": {
+   "cond": 0,
+   "family": "",
+   "name": "Industrial tank / vessel",
+   "role": "tank/silo",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": null
+  },
+  "tm_bld_nasa_15_2": {
+   "cond": 0,
+   "family": "",
+   "name": "Industrial tank / vessel",
+   "role": "tank/silo",
+   "distinctive": false,
+   "floors": 0,
+   "height_m": null
+  },
+  "tm_bld_nasa_35_1": {
+   "cond": 0,
+   "family": "",
+   "name": "Industrial tank / vessel",
+   "role": "tank/silo",
+   "distinctive": false,
+   "floors": 1,
+   "height_m": null
+  },
+  "tm_bld_buford_tower_1": {
+   "cond": 0,
+   "family": "",
+   "name": "tower",
+   "role": "factory/plant",
+   "distinctive": false,
+   "floors": 6,
+   "height_m": null
+  },
+  "tm_bld_ruin_2v1": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 10,
+   "height_m": 33.5
+  },
+  "tm_bld_ruin_2v1v2": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 7,
+   "height_m": 26.8
+  },
+  "tm_bld_ruin_2v2": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 10,
+   "height_m": 34.2
+  },
+  "tm_bld_ruin_2v2v2": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 7,
+   "height_m": 29.9
+  },
+  "tm_bld_ruin_2v3": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 7,
+   "height_m": 24.4
+  },
+  "tm_bld_ruin_5v1": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 5,
+   "height_m": 36.6
+  },
+  "tm_bld_ruin_4v1": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 11,
+   "height_m": 36.6
+  },
+  "tm_bld_ruin_4v1v2": {
+   "cond": 2,
+   "family": "",
+   "name": "Tower",
+   "role": "office",
+   "distinctive": false,
+   "floors": 7,
+   "height_m": 30.0
+  }
+ },
+ "levels": {},
+ "tower_block": {
+  "min_floors": 3,
+  "cell_m": [
+   26,
+   19
+  ],
+  "gap_m": 4,
+  "note": "big outlines wanting 3+ storeys are packed with ruined concrete-frame blocks ('Tower' labels)",
+  "max_cluster": [
+   3,
+   2
+  ]
+ },
+ "composites": {
+  "comp_0": {
+   "members": [
+    {
+     "type": "tm_dlc_bld_mv_14_1",
+     "u": -12.16,
+     "v": 4.63,
+     "yaw_deg": 360.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_14_2",
+     "u": -12.11,
+     "v": 4.86,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_14_3",
+     "u": -12.09,
+     "v": 4.92,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_14_4",
+     "u": -12.17,
+     "v": 4.91,
+     "yaw_deg": 0.0
+    }
+   ],
+   "size_m": [
+    82.9,
+    99.6
+   ],
+   "map": "dlc2_1_assault.sws",
+   "count": 2
+  },
+  "comp_1": {
+   "members": [
+    {
+     "type": "tm_dlc_bld_mv_14_1",
+     "u": -10.05,
+     "v": 3.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_14_2",
+     "u": -10.01,
+     "v": 3.95,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_16_3",
+     "u": -9.95,
+     "v": 3.98,
+     "yaw_deg": 90.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_16_4",
+     "u": -10.03,
+     "v": 4.03,
+     "yaw_deg": 90.0
+    }
+   ],
+   "size_m": [
+    78.7,
+    97.8
+   ],
+   "map": "dlc2_1_assault.sws",
+   "count": 2
+  },
+  "comp_9": {
+   "members": [
+    {
+     "type": "tm_bld_ind_3v1",
+     "u": -3.7,
+     "v": -3.71,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_bld_oil_plant_41",
+     "u": -5.01,
+     "v": 7.17,
+     "yaw_deg": 90.0
+    },
+    {
+     "type": "tm_bld_oil_plant_41v4",
+     "u": -20.19,
+     "v": 7.51,
+     "yaw_deg": 89.0
+    },
+    {
+     "type": "tm_bld_oil_stuff_4",
+     "u": 19.86,
+     "v": 1.07,
+     "yaw_deg": 359.0
+    }
+   ],
+   "size_m": [
+    44.7,
+    22.6
+   ],
+   "map": "dlc2_2_total_elimination.sws",
+   "count": 1
+  },
+  "comp_11": {
+   "members": [
+    {
+     "type": "tm_bld_nasa_2p1_dm",
+     "u": -3.64,
+     "v": -7.65,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_bld_nasa_2p2_dm",
+     "u": -2.54,
+     "v": -7.57,
+     "yaw_deg": 0.0
+    }
+   ],
+   "size_m": [
+    85.0,
+    53.7
+   ],
+   "map": "dlc2_2_total_elimination.sws",
+   "count": 1
+  },
+  "comp_12": {
+   "members": [
+    {
+     "type": "tm_bld_nasa_3_dm",
+     "u": 10.37,
+     "v": -16.4,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_bld_nasa_4_dm",
+     "u": -19.95,
+     "v": 5.62,
+     "yaw_deg": 270.0
+    }
+   ],
+   "size_m": [
+    59.0,
+    53.2
+   ],
+   "map": "dlc2_2_total_elimination.sws",
+   "count": 1
+  },
+  "comp_13": {
+   "members": [
+    {
+     "type": "tm_bld_nasa_1p1_dm",
+     "u": 8.73,
+     "v": 1.29,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_bld_nasa_1p2_dm",
+     "u": 8.73,
+     "v": 1.29,
+     "yaw_deg": 0.0
+    }
+   ],
+   "size_m": [
+    94.7,
+    50.1
+   ],
+   "map": "dlc2_2_total_elimination.sws",
+   "count": 1
+  },
+  "comp_14": {
+   "members": [
+    {
+     "type": "tm_bld_nasa_30_1",
+     "u": -61.69,
+     "v": 2.78,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_bld_oil_plant_41v4",
+     "u": -2.31,
+     "v": -8.62,
+     "yaw_deg": 269.0
+    }
+   ],
+   "size_m": [
+    83.8,
+    38.9
+   ],
+   "map": "dlc2_2_total_elimination.sws",
+   "count": 1
+  },
+  "comp_17": {
+   "members": [
+    {
+     "type": "tm_bld_nasa_13",
+     "u": 15.31,
+     "v": -37.74,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_bld_nasa_14p1",
+     "u": -13.9,
+     "v": -4.85,
+     "yaw_deg": 359.0
+    },
+    {
+     "type": "tm_bld_nasa_14p2",
+     "u": -14.71,
+     "v": -4.84,
+     "yaw_deg": 359.0
+    },
+    {
+     "type": "tm_bld_nasa_14p3",
+     "u": -13.71,
+     "v": -4.86,
+     "yaw_deg": 359.0
+    },
+    {
+     "type": "tm_bld_nasa_15_1",
+     "u": 2.15,
+     "v": -39.17,
+     "yaw_deg": 180.0
+    },
+    {
+     "type": "tm_bld_nasa_15_1",
+     "u": 8.69,
+     "v": -39.23,
+     "yaw_deg": 180.0
+    },
+    {
+     "type": "tm_bld_nasa_15_3",
+     "u": 9.32,
+     "v": -8.4,
+     "yaw_deg": 41.0
+    }
+   ],
+   "size_m": [
+    44.4,
+    100.8
+   ],
+   "map": "dlc2_2_total_elimination.sws",
+   "count": 1
+  },
+  "comp_18": {
+   "members": [
+    {
+     "type": "tm_bld_nasa_16_1",
+     "u": -7.44,
+     "v": -11.18,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_bld_nasa_16_3",
+     "u": 8.18,
+     "v": 25.84,
+     "yaw_deg": 90.0
+    }
+   ],
+   "size_m": [
+    31.0,
+    73.6
+   ],
+   "map": "dlc2_2_total_elimination.sws",
+   "count": 1
+  },
+  "comp_22": {
+   "members": [
+    {
+     "type": "tm_bld_nasa_22_3",
+     "u": -9.59,
+     "v": -9.3,
+     "yaw_deg": 180.0
+    },
+    {
+     "type": "tm_bld_nasa_22_4",
+     "u": -9.75,
+     "v": -4.21,
+     "yaw_deg": 182.0
+    },
+    {
+     "type": "tm_bld_nasa_37_3",
+     "u": -1.88,
+     "v": -25.25,
+     "yaw_deg": 91.0
+    },
+    {
+     "type": "tm_bld_oil_stuff_6",
+     "u": 35.66,
+     "v": -32.64,
+     "yaw_deg": 0.0
+    }
+   ],
+   "size_m": [
+    76.1,
+    114.0
+   ],
+   "map": "dlc2_2_total_elimination.sws",
+   "count": 1
+  },
+  "comp_37": {
+   "members": [
+    {
+     "type": "tm_bld_ruin_4v2v2_decor",
+     "u": 11.35,
+     "v": -0.71,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_bld_ruin_5v1v2_decorative",
+     "u": -17.69,
+     "v": -0.11,
+     "yaw_deg": 355.0
+    }
+   ],
+   "size_m": [
+    59.5,
+    19.1
+   ],
+   "map": "8th_mission.sws",
+   "count": 1
+  },
+  "comp_38": {
+   "members": [
+    {
+     "type": "tm_dlc_bld_mv_16_1p1",
+     "u": 21.82,
+     "v": 20.75,
+     "yaw_deg": 360.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_16_1p2",
+     "u": 21.81,
+     "v": 20.72,
+     "yaw_deg": 360.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_16_2",
+     "u": 21.89,
+     "v": 20.76,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_16_3",
+     "u": 21.9,
+     "v": 20.81,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_16_4",
+     "u": 21.83,
+     "v": 20.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "size_m": [
+    78.0,
+    73.6
+   ],
+   "map": "dlc2_zero_mission.sws",
+   "count": 1
+  },
+  "comp_39": {
+   "members": [
+    {
+     "type": "tm_dlc_bld_mv_16_1p1",
+     "u": 21.84,
+     "v": 20.67,
+     "yaw_deg": 360.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_16_1p2",
+     "u": 21.81,
+     "v": 20.72,
+     "yaw_deg": 360.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_16_2",
+     "u": 21.89,
+     "v": 20.76,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_16_3",
+     "u": 21.9,
+     "v": 20.81,
+     "yaw_deg": 0.0
+    },
+    {
+     "type": "tm_dlc_bld_mv_16_4",
+     "u": 21.82,
+     "v": 20.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "size_m": [
+    78.0,
+    73.6
+   ],
+   "map": "dlc2_1_assault.sws",
+   "count": 1
+  }
+ },
+ "assign": {},
+ "map_config": "work/chattanooga/ch_map.json"
+}
