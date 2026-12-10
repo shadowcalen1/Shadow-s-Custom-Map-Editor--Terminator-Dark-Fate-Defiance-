@@ -15,7 +15,8 @@ Two ways, from the [releases page](https://github.com/shadowcalen1/Shadow-s-Cust
 - **Full download** (no Steam needed): download `TDF_Map_Editor-<version>.zip`, unzip it anywhere and double-click
   `Start map editor.bat`.
 
-Nothing is installed either way. For a desktop shortcut, right-click the `.bat` file › Send to › Desktop (create shortcut).
+Nothing is installed either way. The first time it opens, the editor offers Start menu and desktop shortcuts; File ›
+Preferences adds or removes them any time.
 
 The editor opens in your web browser. Keep the black window open while you edit; closing it stops the editor. Starting it
 again while it runs only opens the page.

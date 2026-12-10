@@ -361,13 +361,25 @@ async function watchJob(preId, done) { for (;;) { let j; try { j = await getJ('/
     const pre = $(preId); if (pre) { pre.textContent = qxLog.slice(-6000); pre.scrollTop = pre.scrollHeight; }
     if (j.state !== 'running') { loadStatus(); done(j.state === 'done', qxLog); break; }
     await new Promise(r => setTimeout(r, 1000)); } }
+// ---------- shortcuts (user, 10 Dec 15:40): asked once, when no other window is open; File › Preferences changes them ----------
+async function askShortcuts() { let sc; try { sc = await req('/api/v2/shortcuts'); } catch (e) { return; } if (!sc || !sc.supported || sc.asked) return;
+  const wait = () => { if (!$('dlgBack').hidden) { setTimeout(wait, 2000); return; } dlgKind = 'shortcuts';
+    openDlg(`<h2>Add shortcuts?</h2><div class="mut">Start the map editor without finding this folder. You can change this any time in File › Preferences.</div>
+      <label class="chk"><input type="checkbox" id="scS" ${sc.start ? 'checked disabled' : 'checked'}> Start menu${sc.start ? ' <span class="dim">(already there)</span>' : ''}</label>
+      <label class="chk"><input type="checkbox" id="scD" ${sc.desktop ? 'checked disabled' : 'checked'}> Desktop${sc.desktop ? ' <span class="dim">(already there)</span>' : ''}</label>
+      <div id="scRes"></div><div class="foot"><span class="grow"></span><button class="btn" id="scNo">Not now</button><button class="btn go" id="scGo">Add</button></div>`,
+      d => { d.querySelector('#scNo').onclick = async () => { await req('/api/v2/shortcuts', {method: 'PUT', body: '{}'}); closeDlg(); flash('No shortcuts: File › Preferences adds them any time'); };
+        d.querySelector('#scGo').onclick = async () => { const r = await req('/api/v2/shortcuts', {method: 'PUT', body: JSON.stringify({start: d.querySelector('#scS').checked, desktop: d.querySelector('#scD').checked})});
+          if (r.error) { d.querySelector('#scRes').innerHTML = `<div class="err">${esc(r.error)}</div>`; return; } closeDlg(); flash(r.done && r.done.length ? 'Shortcuts added' : 'No shortcuts added'); }; }); };
+  wait(); }
 const mcpBox = (title, text) => `<div style="margin:6px 0"><div style="font-size:12px;display:flex;align-items:center;gap:6px"><span class="grow">${esc(title)}</span><button class="btn sm" data-cp>Copy</button></div><pre style="margin:2px 0;padding:6px;background:#15181b;border:1px solid var(--ln2);border-radius:4px;font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all">${esc(text)}</pre></div>`;
-async function openPrefs() { dlgKind = 'prefs'; const pf = await req('/api/v2/prefs');
+async function openPrefs() { dlgKind = 'prefs'; const pf = await req('/api/v2/prefs'); let sc = {}; try { sc = await req('/api/v2/shortcuts'); } catch (e) {}
   openDlg(`<h2>Preferences</h2>
     <label style="display:flex;flex-direction:column;gap:4px">Game folder <span class="dim" style="font-weight:400">(Terminator: Dark Fate - Defiance, where it is installed)</span><span style="display:flex;gap:6px"><input class="fld" id="pfG" value="${esc(pf.game_dir || '')}" placeholder="…\\steamapps\\common\\Terminator Dark Fate - Defiance"><button class="btn" id="pfB">Browse…</button></span></label>
     <div class="mut" id="pfW">${pf.game_dir ? `${pf.how === 'found automatically' ? 'Found automatically in your Steam libraries.' : 'Set by you.'} Exports go to a new mod in <b>${esc(pf.mods_dir || pf.game_dir + '\\mods')}</b> unless a project has its own mod folder.` : '<span class="warn">Not found in your Steam libraries: choose the folder.</span>'}</div>
     <label style="display:flex;flex-direction:column;gap:4px">Port <span class="dim" style="font-weight:400">(the editor's address is http://localhost:<i>port</i>; change it only if another program uses ${pf.default_port})</span><input class="fld" id="pfP" type="number" min="1024" max="65535" style="width:110px" value="${pf.port}"></label>
     ${pf.port !== location.port * 1 && location.port ? `<div class="warn">The editor is running on ${esc(location.port)}: it moves to ${pf.port} the next time it starts.</div>` : ''}
+    ${sc.supported ? `<div style="display:flex;gap:16px;align-items:center"><span>Shortcuts</span><label class="chk"><input type="checkbox" id="pfSS" ${sc.start ? 'checked' : ''}> Start menu</label><label class="chk"><input type="checkbox" id="pfSD" ${sc.desktop ? 'checked' : ''}> Desktop</label></div>` : ''}
     <details><summary style="cursor:pointer;font-weight:600">AI assistants (MCP)</summary>
       <div class="mut" style="font-size:12px;margin:4px 0">An AI assistant that supports MCP (Model Context Protocol) servers can work in the editor with you: open projects, read the map and its checks, set up zones, configurations and units, and export. It goes through the running editor (starting it if needed), so you see its changes live. Add this server to your assistant:</div>
       ${mcpBox('Any MCP client (a local, stdio server)', `name:     ${pf.mcp.name}\ncommand:  ${pf.mcp.command}\nargs:     ${pf.mcp.args.join(' ')}`)}
@@ -382,7 +394,10 @@ async function openPrefs() { dlgKind = 'prefs'; const pf = await req('/api/v2/pr
         if (j.path) d.querySelector('#pfG').value = j.path; else if (j.error) flash(j.error); };
       d.querySelectorAll('[data-cp]').forEach(b => b.onclick = async () => { const t = b.parentElement.querySelector('pre').textContent; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch (e) { flash('Select the text and copy it'); } setTimeout(() => b.textContent = 'Copy', 1500); });
       const save = async g => { const port = +d.querySelector('#pfP').value || pf.default_port; const r = await req('/api/v2/prefs', {method: 'PUT', body: JSON.stringify({game_dir: g, port})});
-        if (r.error) { d.querySelector('#pfRes').innerHTML = `<div class="err">${esc(r.error)}</div>`; return; } closeDlg();
+        if (r.error) { d.querySelector('#pfRes').innerHTML = `<div class="err">${esc(r.error)}</div>`; return; }
+        if (sc.supported) { const want = {start: d.querySelector('#pfSS').checked, desktop: d.querySelector('#pfSD').checked};
+          if (want.start !== sc.start || want.desktop !== sc.desktop) { const s2 = await req('/api/v2/shortcuts', {method: 'PUT', body: JSON.stringify(want)}); if (s2.error) { d.querySelector('#pfRes').innerHTML = `<div class="err">${esc(s2.error)}</div>`; return; } } }
+        closeDlg();
         flash((r.game_dir ? 'Game folder: ' + r.game_dir : 'Game folder not found') + (port !== pf.port ? ` · the editor moves to port ${port} the next time it starts` : '')); };
       d.querySelector('#pfGo').onclick = () => save(d.querySelector('#pfG').value.trim());
       if (d.querySelector('#pfA')) d.querySelector('#pfA').onclick = () => save(''); }); }
@@ -1038,7 +1053,7 @@ function placingText() { return varChips() + `Placing <b>${esc((T[S.stampType] |
 $('bTheirs').onclick = takeTheirs; $('bMine').onclick = keepMine;
 chrome(); panel(); status(); render();
 Promise.all([loadLayout(), loadSats(), loadMk()]).catch(e => { S.lastErr = String(e); status(); });
-loadProjects(); loadTools(); loadStatus(); loadGP(); setInterval(poll, 1000); setInterval(() => { if (!S.drag) loadStatus(); }, 15000);
+loadProjects(); loadTools(); loadStatus(); loadGP(); askShortcuts(); setInterval(poll, 1000); setInterval(() => { if (!S.drag) loadStatus(); }, 15000);
 
 // ---------- Manage units (Unit stamp until 3 Dec; version 2 step 2, 📄5.2f 3h): units from the game's own lists, each configuration its own ----------
 const UIMGSRC = f => '/api/v2/units/img?f=' + encodeURIComponent(f);

@@ -1719,6 +1719,49 @@ def minimap_custom_put(root, data):
         return dict(ok=True, custom=True, note=note)
     if os.path.exists(p): os.replace(p, p + ".old")                     # kept aside, not deleted
     return dict(ok=True, custom=False)
+# ---------- Start menu and desktop shortcuts (user, 10 Dec 15:40: nothing installs them; the editor offers them once, and
+# File › Preferences adds or removes them). Windows only: made and removed with Windows' own shortcut object (PowerShell, WScript.Shell).
+SC_NAME = "TDF Map Editor.lnk"
+def _sc_dirs():
+    if sys.platform != "win32": return {}
+    import ctypes
+    def known(csidl):
+        buf = ctypes.create_unicode_buffer(260)
+        return buf.value if ctypes.windll.shell32.SHGetFolderPathW(None, csidl, None, 0, buf) == 0 else None
+    return {k: v for k, v in (("start", known(2)), ("desktop", known(16))) if v}      # CSIDL_PROGRAMS, CSIDL_DESKTOPDIRECTORY (the real ones, also when redirected)
+def _sc_target():
+    """what a shortcut starts: this copy's own start file (a Workshop download keeps its folder when Steam updates it)"""
+    for f in (os.path.join(MB, "Start map editor.bat"), os.path.join(MB, "tools", "layout", "run_editor2.bat")):
+        if os.path.exists(f): return f
+    return None
+def shortcuts_get():
+    D = _sc_dirs(); P = {}
+    try: P = json.load(open(PREFS, encoding="utf-8"))
+    except Exception: pass
+    return dict(supported=bool(D) and bool(_sc_target()), target=_sc_target(), asked=bool(P.get("shortcuts_asked")),
+                **{k: os.path.exists(os.path.join(d, SC_NAME)) for k, d in D.items()})
+def shortcuts_put(body):
+    """body: {start: bool, desktop: bool} (missing keys: left as they are); always remembers that the question was answered"""
+    import subprocess
+    D = _sc_dirs(); T = _sc_target(); done = []
+    for k, d in D.items():
+        if k not in body: continue
+        f = os.path.join(d, SC_NAME)
+        if body[k]:
+            env = dict(os.environ, SC_FILE=f, SC_TARGET=T, SC_DIR=os.path.dirname(T), SC_ICON=os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "imageres.dll") + ",109")
+            r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+                                "$s = New-Object -ComObject WScript.Shell; $l = $s.CreateShortcut($env:SC_FILE); $l.TargetPath = $env:SC_TARGET; "
+                                "$l.WorkingDirectory = $env:SC_DIR; $l.Description = 'TDF Map Editor'; $l.IconLocation = $env:SC_ICON; $l.Save()"],
+                               env=env, capture_output=True, text=True, timeout=30, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            if r.returncode != 0 or not os.path.exists(f): raise ValueError(f"The {k} shortcut could not be made: {(r.stderr or r.stdout).strip()[:200]}")
+            done.append(f"{k}: added")
+        elif os.path.exists(f):
+            os.remove(f); done.append(f"{k}: removed")            # our own shortcut file, removed because the user unticked it
+    P = {}
+    try: P = json.load(open(PREFS, encoding="utf-8"))
+    except Exception: pass
+    P["shortcuts_asked"] = True; json.dump(P, open(PREFS, "w", encoding="utf-8"), indent=1)
+    return dict(shortcuts_get(), done=done)
 def prefs_put(body):
     g = (body.get("game_dir") or "").strip()
     if g and not is_game_dir(g): raise ValueError("That folder does not look like the game's install folder (it has no mods folder and no .exe).")

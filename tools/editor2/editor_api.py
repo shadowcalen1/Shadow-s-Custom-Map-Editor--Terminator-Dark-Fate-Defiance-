@@ -170,6 +170,10 @@ def handle(h, method, u, ctx):
             st = O.status(root, P); st["modes"] = O.modes(root, P); st["game_name"] = P.get("game_name"); st["terrain_build"] = P.get("terrain_build"); st["grade_mode"] = O.grade_mode(P)
             st["job"] = ctx["job"]["state"]
             st["first_run"] = os.path.exists(os.path.join(O.paths.HOME, "first_run")); return h.send(200, st)
+        if p == "/shortcuts" and method == "GET": return h.send(200, O.shortcuts_get())
+        if p == "/shortcuts" and method == "PUT":
+            try: return h.send(200, O.shortcuts_put(json.loads(h.body() or b"{}")))
+            except ValueError as e: return h.send(400, {"error": str(e)})
         if p == "/first_run_done" and method == "POST":
             f = os.path.join(O.paths.HOME, "first_run")
             if os.path.exists(f): os.remove(f)                      # the editor's own marker
