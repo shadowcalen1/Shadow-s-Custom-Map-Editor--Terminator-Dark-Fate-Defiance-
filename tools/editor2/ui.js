@@ -411,6 +411,8 @@ async function openFinal() { dlgKind = 'final'; const st = await loadStatus(), P
     <div class="mut">Makes the map ready to play: the game modes, and its name and description in the game. It goes into the same mod folder; the bake you imported stays. A record is kept in File › Export history.</div>
     ${baked ? `<div class="ok">Baked${st.bake === 'carried' ? ' (carried over from the project this was copied from)' : ''}.</div>` : `<div style="background:#2a2020;border:1px solid #5a3030;border-radius:4px;padding:8px;color:#f4b0a4">${bakeMsg} A final export needs a current bake: Quick export, bake it in the official editor (Update path map, then save), then File › Import map data › Path and physics. <button class="ln" id="fxQ" style="color:#7db7ff">Quick export now ›</button></div>`}
     ${fd.stock_table ? '' : '<div class="warn">The game\'s text table was not found: the names will show as [Resource not found].</div>'}
+    ${(fd.mod_warnings || []).map(w => `<div class="warn">With the mod <b>${esc(w.mod)}</b> enabled, ${w.n} object${w.n === 1 ? '' : 's'} this map uses will be missing: its object table leaves out ${w.missing.map(esc).join(', ')}${w.n > w.missing.length ? '…' : ''}.</div>`).join('')}
+    ${(fd.unit_mods || []).length > 1 ? `<div class="warn">Units come from ${fd.unit_mods.length} mods (${fd.unit_mods.map(esc).join(', ')}): players need all of them enabled.</div>` : (fd.unit_mods || []).length ? `<div class="mut">Units from the mod ${esc(fd.unit_mods[0])}: players need it enabled.</div>` : ''}
     <div style="font-weight:600">Configurations</div><div class="mut" style="font-size:12px">Each one ticked becomes its own map in the game, on this terrain (each a copy of the map files, mostly the .land).</div>
     ${st.modes.length ? st.modes.map(m => { const f = (fd.configs || []).find(q => q.id === m.key) || {}; return `<div style="border:1px solid var(--ln);border-radius:4px;padding:7px 9px;display:flex;flex-direction:column;gap:6px">
       <label class="chk" style="${m.ready ? '' : 'color:var(--mut)'}"><input type="checkbox" data-m="${m.key}" ${m.ready ? (prev.includes(m.key) || st.modes.filter(q => q.ready).length === 1 ? 'checked' : '') : 'disabled'}> <b>${esc(m.name)}</b> <span class="mut">· ${esc(m.mode_name || '')}${m.stem ? ' · ' + esc(m.stem) : ''}</span> ${m.ready ? '<span class="ok">ready</span>' : `<span class="${m.later ? 'dim' : 'warn'}">${esc(m.needs)}</span>`}</label>
@@ -420,23 +422,32 @@ async function openFinal() { dlgKind = 'final'; const st = await loadStatus(), P
       <div class="two"><div><div class="mut" style="font-size:12px">Player attacks: one of</div>${upCfgs.map(m => `<label class="chk"><input type="checkbox" data-ua="${m.key}" ${(upr.attack || [m.key]).includes(m.key) ? 'checked' : ''}> ${esc(m.name)}</label>`).join('')}</div>
       <div><div class="mut" style="font-size:12px">Player defends: one of</div>${upCfgs.map(m => `<label class="chk"><input type="checkbox" data-ud="${m.key}" ${(upr.defense || [m.key]).includes(m.key) ? 'checked' : ''}> ${esc(m.name)}</label>`).join('')}</div></div>
       <label class="chk"><input type="checkbox" id="fxKeep" ${upr.keep_stock ? 'checked' : ''}> Keep the sector's stock battles in the rotation too</label>` : ''}
-    <details${st.mod_spawns ? '' : ' open'}><summary class="mut" style="cursor:pointer">Mod folder</summary>${modField('fxM', st.mod_spawns || pf.mods_dir)}</details>
+    <div style="font-weight:600">What to make</div>
+    <label class="chk"><input type="radio" name="fxOut" value="game" ${P.final_output !== 'bare' ? 'checked' : ''}> <b>Game ready</b> <span class="mut">· a working mod: the map, its name and description in the game, its minimaps${upr ? ', the Uprising sector' : ''}</span></label>
+    <label class="chk" style="margin-left:22px" id="fxMmL"><input type="checkbox" id="fxMm" ${P.tdfmm ? 'checked' : ''}> TDF Mod Manager support <span class="mut">· its text table merges, so this map's name doesn't break other maps' names (the map's scripts are not merged)</span></label>
+    <label class="chk"><input type="radio" name="fxOut" value="bare" ${P.final_output === 'bare' ? 'checked' : ''}> <b>Bare</b> <span class="mut">· the map files only, for your own campaign or scripts: no mod, names or sector</span></label>
+    <div id="fxBareF" style="margin-left:22px;display:flex;gap:6px"><input class="fld" id="fxBare" style="flex:1" placeholder="folder for the map files" value="${esc(P.bare_dir || '')}"><button class="btn sm" id="fxBareP">Choose…</button></div>
+    <details${st.mod_spawns ? '' : ' open'}><summary class="mut" style="cursor:pointer">Mod folder <span class="dim">(also the working copy a Bare export is made from: the bake lives there)</span></summary>${modField('fxM', st.mod_spawns || pf.mods_dir)}</details>
     <div id="fxRes"></div><div class="foot"><button class="btn" data-close>Close</button><button class="btn go" id="fxGo">Final export</button></div>`,
     d => { const go = d.querySelector('#fxGo'); let modOk = !!(st.mod_spawns || pf.mods_dir);
       const ticked = () => [...d.querySelectorAll('[data-m]:checked')].map(c => c.dataset.m), ttl = k => { const i = d.querySelector(`[data-tt="${k}"]`); return i ? i.value.trim() : null; };
-      const upd = () => { const tk = ticked(); go.disabled = !baked || !modOk || !tk.length || tk.some(k => ttl(k) === ''); };
+      const outK = () => (d.querySelector('[name="fxOut"]:checked') || {}).value || 'game', bareV = () => d.querySelector('#fxBare').value.trim();
+      const upd = () => { const tk = ticked(), bare = outK() === 'bare'; d.querySelector('#fxMmL').style.opacity = bare ? 0.4 : 1; d.querySelector('#fxMm').disabled = bare; d.querySelector('#fxBareF').style.display = bare ? 'flex' : 'none';
+        go.textContent = bare ? 'Export map files' : 'Final export'; go.disabled = !baked || !modOk || !tk.length || (!bare && tk.some(k => ttl(k) === '')) || (bare && !bareV()); };
+      d.querySelectorAll('[name="fxOut"]').forEach(r => r.onchange = upd); d.querySelector('#fxBare').oninput = upd;
+      d.querySelector('#fxBareP').onclick = async () => { const r = await req('/api/v2/pickfolder?title=' + encodeURIComponent('Folder for the map files') + '&start=' + encodeURIComponent(bareV()), {method: 'POST'}); if (r.path) { d.querySelector('#fxBare').value = r.path; upd(); } else if (r.error) flash(r.error); };
       wireModField(d, 'fxM', ok => { modOk = ok; upd(); }); d.querySelectorAll('[data-m]').forEach(c => c.onchange = upd); d.querySelectorAll('[data-tt]').forEach(i => i.oninput = upd); upd();
       if (d.querySelector('#fxQ')) d.querySelector('#fxQ').onclick = () => { closeDlg(); quickExport(); };
       go.onclick = async () => { const modes = ticked(); go.disabled = true; go.textContent = 'Exporting…'; await saveLayout(true);
         const configs = modes.map(k => { const dd = d.querySelector(`[data-dd="${k}"]`); return {id: k, title: ttl(k), description: dd ? dd.value : null}; });
         const sec = d.querySelector('#fxSec'), uprising = sec && sec.value ? {sector: +sec.value, attack: [...d.querySelectorAll('[data-ua]:checked')].map(c => c.dataset.ua), defense: [...d.querySelectorAll('[data-ud]:checked')].map(c => c.dataset.ud), keep_stock: d.querySelector('#fxKeep').checked} : null;
-        const j = await req('/api/v2/export', {method: 'POST', body: JSON.stringify({kind: 'final', modes, configs, uprising, mod_spawns: d.querySelector('#fxM').value.trim(), title: (configs.find(q => q.title) || {}).title || fd.title, description: (configs[0] || {}).description || ''})});
+        const j = await req('/api/v2/export', {method: 'POST', body: JSON.stringify({kind: 'final', output: outK(), bare_dir: bareV(), tdfmm: d.querySelector('#fxMm').checked, modes, configs, uprising: outK() === 'bare' ? null : uprising, mod_spawns: d.querySelector('#fxM').value.trim(), title: (configs.find(q => q.title) || {}).title || fd.title, description: (configs[0] || {}).description || ''})});
         if (j.error) { d.querySelector('#fxRes').innerHTML = `<div class="err">${esc(j.error)}</div>`; go.disabled = false; go.textContent = 'Final export'; return; }
         d.querySelector('#fxRes').innerHTML = `<div class="mut" id="fxState">Exporting…</div><pre id="fxP"></pre>`;
         watchJob('fxP', (ok, log) => { const s_ = d.querySelector('#fxState'); if (!s_) return; go.textContent = 'Final export again'; go.disabled = false;
           if (!ok) { s_.className = 'err'; s_.textContent = /STOP:/.test(log) ? (log.match(/STOP:[^\n]*/) || [''])[0].replace('STOP: ', 'Stopped: ') : 'The export failed: the log above says where.'; return; }
           const nr = log.match(/NOT READY: ([^\n]*)/); s_.className = nr ? 'err' : 'ok';
-          s_.textContent = nr ? nr[1] : 'Ready to play: enable the mod in the game\'s MODS menu and pick the map (one entry per configuration) in a skirmish.'; }); }; }); }
+          s_.textContent = nr ? nr[1] : outK() === 'bare' ? 'Map files written to ' + bareV() + ' (spawns and minimaps).' : 'Ready to play: enable the mod in the game\'s MODS menu and pick the map (one entry per configuration) in a skirmish.'; }); }; }); }
 async function openImport() { dlgKind = 'import'; openDlg(`<h2>Import map data</h2><div class="mut">Comparing your last export with the map in the mod folder (roads take a few seconds)…</div><div class="foot"><button class="btn" data-close>Cancel</button></div>`); let pv; try { pv = await getJ('/api/v2/import'); } catch (e) { pv = {error: String(e)}; }
   if (dlgKind !== 'import') return;                  // cancelled while comparing
   if (pv.error) { openDlg(`<h2>Import map data</h2><div class="err">${esc(pv.error)}</div><div class="foot"><button class="btn" data-close>Close</button></div>`); return; }
@@ -577,6 +588,7 @@ function panel(light) {
   else if (t === 'sat') h = `<h2>Satellite images</h2><div id="satList"></div><div class="hint">Align: drag to move, a corner turns and scales, an edge stretches; arrow keys nudge. Square removes stretch and skew.</div>
       <div class="rowb"><button class="btn" id="bAddSat">Add image…</button></div><div class="hint">Or Ctrl+V a screenshot.</div>`;
   else if (t === 'configs' || t === 'zones') h = gpPanel(t);
+  else if (t === 'units') h = unitPanel();
   else if (t === 'area' || t === 'camera') h = rectPanel(t);
   else if (t === 'generate') h = `<h2>Generate buildings</h2><div class="hint">Fills the real building outlines (OpenStreetMap) with stock buildings from the map's kits, clear of the roads and each other. Run it after the roads are right. Buildings placed or moved by hand are kept; generated ones are replaced on every run.</div>
       <label class="f">Variation (seed)<input class="fld" id="tSeed" type="number" value="1"></label><button class="btn go" data-tool-run="buildings">Generate buildings</button>${jobLine('buildings')}
@@ -734,12 +746,16 @@ function cfgPanel() { const G = S.GP, MD = GMODES(), c = cfgById(S.cfgSel), st =
       <span class="${v ? '' : 'warn'}" style="font-size:12px;text-align:right">${v ? esc(zName(v)) : 'empty'}</span>${s.pick ? '' : `<button class="btn sm" data-plus="${esc(s.key)}" data-pi="${i == null ? '' : i}" title="Place a new ${esc((ZT()[s.type] || {}).name || 'zone')} for this slot">+</button>`}${v ? `<button class="btn sm" data-clr="${esc(s.key)}" data-ci="${i == null ? '' : i}" title="Empty this slot">×</button>` : ''}</div>`; };
   const canAuto = s => !s.pick && !NOAUTO.has(s.key), autoB = s => canAuto(s) ? `<button class="btn sm" data-auto="${esc(s.key)}" title="Place zones for the empty ${esc(s.label.toLowerCase())}, worked out from your starts, points and route; move them afterwards">Auto</button>` : '';
   const block = s => { const vs = slotVals(c, s), empty = vs.filter(v => !v).length;
-    if (s.auto && empty === vs.length) return `<div class="it"><div class="tx">${esc(s.label)}${s.count ? ' · ' + s.count : ''}<br><span class="dim" style="font-size:11px">${esc(s.does || '')}</span></div><span class="dim" style="font-size:12px">the export places them</span>${autoB(s)}</div>`;
-    if (s.list || s.count) { const n = vs.filter(Boolean).length;
-      return `<div class="rowb" style="justify-content:space-between"><span><b>${esc(s.label)}</b> <span class="mut" style="font-size:12px">${n}${s.count ? ' of ' + s.count : ''}${s.list && s.list.allowed ? ' · ' + s.list.allowed.join(', ') : ''}</span></span><span>${n < vs.length || (s.count && n < s.count) ? autoB(s) : ''}${s.list ? `<button class="btn sm" data-lm="${esc(s.key)}" title="One fewer">−</button><button class="btn sm" data-lp="${esc(s.key)}" title="One more">+</button>` : ''}</span></div>${s.does ? `<div class="dim" style="font-size:11px">${esc(s.does)}</div>` : ''}<div class="list">${vs.map((v, i) => row(s, i, v)).join('') || '<div class="it mut">none yet: + adds one</div>'}</div>`; }
+    if (s.auto && empty === vs.length && !(s.list && (c.slots || {})[s.key])) return `<div class="it"><div class="tx">${esc(s.label)}${s.count ? ' · ' + s.count : s.list && s.list.auto ? ' · ' + s.list.auto : ''}<br><span class="dim" style="font-size:11px">${esc(s.does || '')}</span></div><span class="dim" style="font-size:12px">the export places them</span>${autoB(s)}${s.list ? `<button class="btn sm" data-lp="${esc(s.key)}" title="Fill these yourself">Place my own</button>` : ''}</div>`;
+    if (s.list || s.count) { const n = vs.filter(Boolean).length, L = s.list || {}, st = L.step || 1, few = st > 1 ? st + ' fewer' : 'One fewer', more = st > 1 ? st + ' more' : 'One more';
+      const canM = s.list && vs.length - st >= (L.min || 0), canP = s.list && vs.length + st <= (L.max || 99);
+      return `<div class="rowb" style="justify-content:space-between"><span><b>${esc(s.label)}</b> <span class="mut" style="font-size:12px">${n}${s.count ? ' of ' + s.count : vs.length > n ? ' of ' + vs.length : ''}${s.list && s.list.allowed ? ' · ' + s.list.allowed.join(', ') : ''}</span>${L.stock && !L.stock.includes(vs.length) ? ` <span class="warn" style="font-size:11px" title="The stock map has ${L.stock.join(' or ')}. For any other number the export rewrites the script; this has not been tested in the game yet.">experimental</span>` : ''}</span><span>${n < vs.length || (s.count && n < s.count) ? autoB(s) : ''}${s.list ? `<button class="btn sm" data-lm="${esc(s.key)}" title="${few}${L.min ? ' (at least ' + L.min + ')' : ''}" ${canM ? '' : 'disabled'}>−</button><button class="btn sm" data-lp="${esc(s.key)}" title="${more}${L.max ? ' (at most ' + L.max + ')' : ''}" ${canP ? '' : 'disabled'}>+</button>` : ''}</span></div>${s.does ? `<div class="dim" style="font-size:11px">${esc(s.does)}</div>` : ''}<div class="list">${vs.map((v, i) => row(s, i, v)).join('') || '<div class="it mut">none yet: + adds one</div>'}</div>`; }
     return `<div class="list">${row(s, null, vs[0])}</div>${!vs[0] && canAuto(s) ? `<div class="rowb">${autoB(s)}</div>` : ''}`; };
-  const need = (M.slots || []); h += need.map(block).join('');
+  const need = (M.slots || []); let grp = null;              // slots of one side shown together, under its name (a pair of starts and its helpers)
+  h += need.map(s => { const head = s.group && s.group !== grp ? `<div class="slotgrp" style="margin:10px 0 2px;font-weight:600;border-bottom:1px solid #3a4148;padding-bottom:2px">${esc(s.group)}</div>` : !s.group && grp ? '<div style="height:8px"></div>' : ''; grp = s.group || null; return head + block(s); }).join('');
   if (M.autos) h += `<div class="hint">${esc(M.autos)}</div>`;
+  if (need.concat(...(M.optional || []).filter(g => optOn(c, g)).map(g => g.slots)).some(s => s.list && s.list.stock && (c.slots || {})[s.key] && !s.list.stock.includes(slotVals(c, s).length)))
+    h += `<div class="hint warn">Experimental: a count marked so differs from the stock map, and the export rewrites the game's script for it. This has not been tested in the game yet.</div>`;
   if ((M.optional || []).length) { h += `<h3>Optional</h3><div class="hint">Parts switched off are cut from the script on export.</div>`;
     for (const g of M.optional) { const on = optOn(c, g); h += `<label class="chk"><input type="checkbox" data-opt="${g.key}" ${on ? 'checked' : ''}> <b>${esc(g.label)}</b> <span class="dim">· ${esc(g.does)}</span></label>` + (on ? g.slots.map(block).join('') : ''); } }
   h += `<div class="rowb"><button class="btn" id="cfDup">Duplicate configuration</button><button class="btn" id="cfDel">Remove</button></div>`;
@@ -769,7 +785,8 @@ function zonePanel() { const TT = ZT(), z = zById(S.zSel); let h = `<h2>Zone sta
   return h; }
 // ---------- Auto: zones for the empty places of one slot, worked out from what is filled (user, 28 Nov 10:25) ----------
 const NOAUTO = new Set(['start', 'p1', 'p2', 'p3', 'p4', 'points', 'point', 'route', 'checkpoints', 'exit']);
-function autoFill(c, s) { const vals = slotVals(c, s), P_ = playRect(), C_ = camRect(), get = k => slotVals(c, (slotsOf(c).find(q => q.key === k) || {key: k})).map(zById);
+function autoFill(c, s) { const vals = slotVals(c, s); if (s.list && s.list.auto && vals.every(v => !v)) while (vals.length < s.list.auto) vals.push(null);
+  const P_ = playRect(), C_ = camRect(), get = k => slotVals(c, (slotsOf(c).find(q => q.key === k) || {key: k})).map(zById);
   const starts = get('start').concat(['p1', 'p2', 'p3', 'p4'].map(k => zById((c.slots || {})[k]))).filter(Boolean), pts = get('points').concat(get('point')).filter(Boolean);
   const mid = pts.length ? [pts.reduce((a, z) => a + z.xy[0], 0) / pts.length, pts.reduce((a, z) => a + z.xy[1], 0) / pts.length] : [(P_[0] + P_[2]) / 2, (P_[1] + P_[3]) / 2];
   const avgR = starts.length ? starts.reduce((a, z) => a + dist(z.xy, mid), 0) / starts.length : Math.min(P_[2] - P_[0], P_[3] - P_[1]) / 3;
@@ -787,6 +804,10 @@ function autoFill(c, s) { const vals = slotVals(c, s), P_ = playRect(), C_ = cam
       case 'tech': { const a = starts[Math.floor(i / 3)]; return a && {xy: ring(i % 3, 3, 70, a.xy)}; }
       case 'supply': { const a = starts[Math.floor(i / 4)]; return a && {xy: ring(i % 4, 4, 35, rel(a, [0, 40]))}; }
       case 'gather': return {xy: ring(i, vals.length, avgR * 0.4)};
+      case 'heli1': case 'heli2': case 'arty1': case 'arty2': {           // a side's own half: between its starts and the points (helicopters), near its starts (artillery)
+        const own = (k.endsWith('1') ? ['p1', 'p4'] : ['p2', 'p3']).map(q => zById((c.slots || {})[q])).filter(Boolean); if (!own.length) return null;
+        const cx = own.reduce((a, z) => a + z.xy[0], 0) / own.length, cy = own.reduce((a, z) => a + z.xy[1], 0) / own.length, f = k.startsWith('heli') ? 0.45 : 0.18;
+        return {xy: ring(i, vals.length, k.startsWith('heli') ? 70 : 45, [cx + (mid[0] - cx) * f, cy + (mid[1] - cy) * f])}; }
       case 'patrol': return {xy: ring(i, vals.length, avgR * 0.3)};
       case 'civ': return {xy: ring(i, vals.length, avgR * 0.22)};
       case 'civ_entry': return {xy: edge(mid)};
@@ -816,8 +837,8 @@ function wireGP() { const el = $('side'), c = cfgById(S.cfgSel);
       S.slotPick = {cfg: c.id, key: s.key, slot: s, i, type: s.type, building: s.pick === 'building', label: slotLabel(s, i)}; panel(); render(); });
     el.querySelectorAll('[data-plus]').forEach(b => b.onclick = () => { const s = sb(b.dataset.plus), i = ix(b.dataset.pi); S.zFill = {cfg: c.id, slot: s, i, label: slotLabel(s, i)}; S.zStamp = s.type; S.zSel = null; S.slotPick = null; setTool('zones'); });
     el.querySelectorAll('[data-clr]').forEach(b => b.onclick = () => { const s = sb(b.dataset.clr), i = ix(b.dataset.ci); if (s.list) { const a = slotVals(c, s); a.splice(i, 1); c.slots[s.key] = a; } else setSlot(c, s, i, null); gpChanged(); });
-    el.querySelectorAll('[data-lp]').forEach(b => b.onclick = () => { const s = sb(b.dataset.lp); c.slots[s.key] = slotVals(c, s).concat([null]); gpChanged(); });
-    el.querySelectorAll('[data-lm]').forEach(b => b.onclick = () => { const s = sb(b.dataset.lm), a = slotVals(c, s); a.pop(); c.slots[s.key] = a; gpChanged(); });
+    el.querySelectorAll('[data-lp]').forEach(b => b.onclick = () => { const s = sb(b.dataset.lp), st = s.list.step || 1, a = slotVals(c, s); if (!(c.slots || {})[s.key] && s.auto) { c.slots = c.slots || {}; c.slots[s.key] = a; gpChanged(); return; } if (a.length + st > (s.list.max || 99)) return; c.slots[s.key] = a.concat(Array(st).fill(null)); gpChanged(); });
+    el.querySelectorAll('[data-lm]').forEach(b => b.onclick = () => { const s = sb(b.dataset.lm), st = s.list.step || 1, a = slotVals(c, s); if (a.length - st < (s.list.min || 0)) return; a.splice(a.length - st, st); c.slots[s.key] = a; gpChanged(); });
     el.querySelectorAll('[data-auto]').forEach(b => b.onclick = () => { const n = autoFill(c, sb(b.dataset.auto)); app.flash(n ? `${n} zone${n > 1 ? 's' : ''} placed: move any that are not right` : 'Nothing to place: fill the starts (and points or route) first'); if (n) gpChanged(); });
     el.querySelectorAll('[data-opt]').forEach(x => x.onchange = () => { c.opt = c.opt || {}; c.opt[x.dataset.opt] = x.checked; gpChanged(); });
     if ($('cfDup')) $('cfDup').onclick = () => { const q = JSON.parse(JSON.stringify(c)); q.id = newId('c', S.GP.configs); q.name = (c.name || '') + ' copy'; delete q.stem; S.GP.configs.push(q); S.cfgSel = q.id; gpChanged(); };
@@ -862,7 +883,7 @@ function wirePanel() { const el = $('side');
     $('bNotes').onclick = () => { S.showNotes = !S.showNotes; panel(); render(); }; }
   el.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => { S.showCheck = b.dataset.sc; panel(); render(); });
   if ($('satList')) satPanel();
-  if (S.mode === 'gameplay') wireGP();
+  if (S.mode === 'gameplay') { wireGP(); if (S.tool === 'units') wireUnits(); }
   el.querySelectorAll('[data-zs]').forEach(c => c.onchange = () => { c.checked ? S.zShow.add(c.dataset.zs) : S.zShow.delete(c.dataset.zs); try { localStorage.setItem('zShow', JSON.stringify([...S.zShow])); } catch (e) {} render(); });
   if ($('bAddSat')) $('bAddSat').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => addSat(i.files[0], i.files[0].name); i.click(); };
   if ($('pkSlot')) { if (!PK) { PK = document.createElement('div'); PK.id = 'pk'; picker(PK); } $('pkSlot').appendChild(PK); if (panel.sim !== S.SIM) { panel.sim = S.SIM; pkList(); } } }
@@ -1005,3 +1026,91 @@ $('bTheirs').onclick = takeTheirs; $('bMine').onclick = keepMine;
 chrome(); panel(); status(); render();
 Promise.all([loadLayout(), loadSats(), loadMk()]).catch(e => { S.lastErr = String(e); status(); });
 loadProjects(); loadTools(); loadStatus(); loadGP(); setInterval(poll, 1000); setInterval(() => { if (!S.drag) loadStatus(); }, 15000);
+
+// ---------- Manage units (Unit stamp until 3 Dec; version 2 step 2, 📄5.2f 3h): units from the game's own lists, each configuration its own ----------
+const UIMGSRC = f => '/api/v2/units/img?f=' + encodeURIComponent(f);
+const KIND = {cars: 'vehicle', tanks: 'tank', helicopters: 'helicopter', squads: 'squad'};
+function unitPanel() { let h = `<h2>Manage units</h2>`;
+  if (!S.UC || S.UC.loading) { if (!S.UC) { S.UC = {loading: true}; loadUC(); } return h + '<div class="hint">Reading the unit list…</div>'; }
+  if (S.UC.error) return h + `<div class="err">${esc(S.UC.error)}</div>`;
+  if (S.UC.missing) return h + `<div class="hint">The unit list is read from your game's own files the first time (vehicles, tanks, helicopters and squads, their upgrade presets, icons and top-down outlines). It takes a minute or two and is kept for next time.</div>
+    ${S.UC.game_dir ? '' : '<div class="warn">The game folder is not set: File › Preferences.</div>'}<button class="btn go" id="uBuild" ${S.UC.game_dir ? '' : 'disabled'}>Make the unit list</button>${jobLine('unit list')}`;
+  const G = S.GP, c = cfgById(S.cfgSel);
+  if (!G || !G.configs.length) return h + '<div class="hint">Units belong to a configuration: make one in Gameplay › Configurations first.</div>';
+  h += `<label class="f">Configuration<select class="fld" id="uCfg">${G.configs.map(q => `<option value="${q.id}" ${q.id === S.cfgSel ? 'selected' : ''}>${esc(q.name || q.mode)} · ${unitsOf(q).length} units</option>`).join('')}</select></label>`;
+  if (!c) return h;
+  const u = S.uSel && uById(S.uSel);
+  if (u) return h + unitEditor(c, u);
+  const others = G.configs.filter(q => q.id !== c.id);
+  if (S.uStamp) { const e = S.UCK[S.uStamp] || {}; h += `<div class="placing">Placing <b>${esc(e.name || S.uStamp)}</b>: click the map. R / Shift+R turns 15°, Esc stops. <a href="#" id="uStop" style="color:inherit">Stop</a></div>`; }
+  h += `<label class="f">New units' team <i style="display:inline-block;width:10px;height:10px;background:${teamCol(S.uTeam || 'player')};border-radius:2px"></i><select class="fld" id="uTeam">${(S.UC.teams || []).map(t => `<option ${t.id === (S.uTeam || 'player') ? 'selected' : ''}>${esc(t.id)}</option>`).join('')}</select></label>`;
+  h += `<input class="fld" id="uQ" placeholder="Search name, side or type (one flat list)" value="${esc(S.uQ)}"><div class="two"><select class="fld" id="uFac"><option value="">every side</option>${[...new Set(S.UC.units.map(e => e.faction))].sort().map(f => `<option ${S.uFac === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}</select>
+    <select class="fld" id="uKind"><option value="">every kind</option>${Object.entries(KIND).map(([t, k]) => `<option value="${t}" ${S.uKind === t ? 'selected' : ''}>${k}s</option>`).join('')}</select></div>`;
+  const q = S.uQ.toLowerCase(), by = {}, r = S.UC.units.filter(e => (!q || (e.name + ' ' + e.sysname + ' ' + e.faction + ' ' + KIND[e.table]).toLowerCase().includes(q)) && (!S.uFac || e.faction === S.uFac) && (!S.uKind || e.table === S.uKind))
+    .sort((a, b) => a.table.localeCompare(b.table) || a.name.localeCompare(b.name));
+  const card = e => `<div class="card${S.uStamp === e.key ? ' on' : ''}" data-uk="${esc(e.key)}" title="${esc(e.sysname)}\n${esc(e.name)} · ${esc(e.faction)} · ${KIND[e.table]}${(e.presets || []).length ? '\n' + e.presets.length + ' upgrade presets' : ''}">${e.icon ? `<img loading="lazy" src="${UIMGSRC(e.icon)}" alt="" style="object-fit:contain;padding:4px;box-sizing:border-box">` : `<img alt="${esc(e.sysname)} (no picture)">`}<div class="nm">${esc(e.name)}</div><div class="t">${KIND[e.table]}${e.size ? ' · ' + e.size[0].toFixed(0) + '×' + e.size[1].toFixed(0) + ' m' : e.members ? ' · ' + e.members.reduce((a, m) => a + m[1], 0) + ' men' : ''} · ${esc(e.sysname)}</div></div>`;
+  S.uOpen = S.uOpen || new Set();
+  if (q) h += `<div class="hint">${r.length} found</div><div class="cg">${r.map(card).join('')}</div>`;
+  else { r.forEach(e => (by[e.faction] = by[e.faction] || []).push(e));
+    h += `<div id="uPk">` + Object.entries(by).sort((a, b) => (a[1][0].source !== 'game') - (b[1][0].source !== 'game') || a[0].localeCompare(b[0])).map(([f, L_]) => `<details class="cat" data-uc="${esc(f)}" ${S.uOpen.has(f) || S.uFac ? 'open' : ''}><summary>${esc(f)} <span class="mut">(${L_.length})</span></summary><div class="cg">${L_.map(card).join('')}</div></details>`).join('') + `</div>`; }
+  const n = unitsOf(c).length;
+  if ((GMODES()[c.mode] || {}).family === 'uprising') h += `<div class="hint">Uprising: units the player starts with, and abandoned ones they take, stay in their army after the battle.</div>`;
+  h += `<div class="hint">${n} unit${n === 1 ? '' : 's'} in this configuration. Click one on the map to set it up; drag to move, R turns it, Del removes it.</div>`;
+  const srcs = [...new Set(G.configs.flatMap(q => unitsOf(q).map(x => x.src)).filter(x => x && x !== 'game'))];
+  if (srcs.length > 1) h += `<div class="warn">Units from ${srcs.length} mods (${srcs.map(esc).join(', ')}): players need all of them, and mods that change the same tables may not work together.</div>`;
+  const gone = [...new Set(unitsOf(c).filter(x => !S.UCK[x.key]).map(x => x.src || x.key))];
+  if (gone.length) h += `<div class="warn">Some units here are not in the unit list (${gone.map(esc).join(', ')}): import their mod below, or they export as placed without their presets.</div>`;
+  if ((S.UC.mods || []).length) h += `<h3>Mods with their own units</h3><div class="hint">Importing reads the mod's unit tables, icons and models into the list, as its own section.</div><div class="list">${S.UC.mods.map(m => `<div class="it"><div class="tx"><b>${esc(m.name)}</b><br><span class="dim" style="font-size:11px">${m.new} unit type${m.new === 1 ? '' : 's'} the game doesn't have · ${esc(m.folder)}</span></div><button class="btn sm" data-umod="${esc(m.folder)}">${m.imported ? 'Import again' : 'Import'}</button></div>`).join('')}</div>${jobLine('unit import')}`;
+  if (n && others.length) h += `<div class="two"><select class="fld" id="uAllTo">${others.map(o => `<option value="${o.id}">${esc(o.name || o.mode)}</option>`).join('')}</select><button class="btn" id="uAllGo">Copy all ${n} there</button></div>`;
+  return h; }
+function unitEditor(c, u) { const e = S.UCK[u.key] || {}, p = u.p = u.p || {}, sq = e.table === 'squads', G = S.GP, sel = (id, v, opts) => `<select class="fld" id="${id}">${opts.map(o => { const [k, lab] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(k)}" ${String(k) === String(v) ? 'selected' : ''}>${esc(lab)}</option>`; }).join('')}</select>`;
+  const pre = (e.presets || []).find(q => q.n === p.preset), preTr = pre && pre.trainings ? pre.trainings.split(',').filter(Boolean) : [], trs = p.trainings || preTr;
+  const zn = G.zones.filter(z => cfgUsed(c).has(z.id)), crews = (S.UC.units || []).filter(q => q.table === 'squads' && (q.drives || []).includes(e.drive));
+  let h = `<h3>${e.icon ? `<img src="${UIMGSRC(e.icon)}" style="height:26px;vertical-align:middle;margin-right:6px" alt="">` : ''}${esc(e.name || u.key)}</h3><div class="mut" style="font-size:12px">${esc(e.faction || '')} · ${KIND[e.table] || ''}${e.key ? '' : ' · <span class="warn">not in the unit list (a mod that is not installed?)</span>'}</div>
+    <label class="chk"><input type="checkbox" id="uAb" ${u.team === 'abandoned' ? 'checked' : ''}> Abandoned <span class="dim">· anyone can take it</span></label>
+    <label class="f">Team <i style="display:inline-block;width:10px;height:10px;background:${teamCol(u.team)};border-radius:2px"></i>${sel('uT', u.team, (S.UC.teams || []).map(t => t.id))}</label>
+    <label class="f">Upgrade preset${sel('uP', p.preset || '', [['', '(none)']].concat((e.presets || []).map(q => q.n)))}</label>`;
+  if (sq && (e.trainings || []).length) h += `<div class="f">Trainings ${p.trainings ? '<a href="#" id="uTrR" style="font-size:11px">as the preset</a>' : '<span class="dim" style="font-size:11px">· the preset\'s</span>'}<div style="columns:2;font-size:12px">${e.trainings.map(t => `<label class="chk" style="display:block"><input type="checkbox" data-tr="${esc(t.n)}" ${trs.includes(t.n) ? 'checked' : ''}> ${esc(t.name)}</label>`).join('')}</div></div>`;
+  if (!sq) h += `<label class="f">Crew${sel('uCr', p.crew || '', [['', `(its own${e.crew ? ': ' + ((S.UCK['squads:' + e.crew] || {}).name || e.crew) : ''})`]].concat(crews.map(q => [q.sysname, q.name])))}</label>
+    <div class="two"><label class="f">Fuel %<input class="fld" id="uFu" type="number" min="0" max="100" value="${p.fuel ?? 100}"></label><label class="f">Ammunition %<input class="fld" id="uAm" type="number" min="0" max="100" value="${p.ammo ?? 100}"></label></div>
+    <label class="chk"><input type="checkbox" id="uHd" ${p.hull_down ? 'checked' : ''}> Hull down</label>`;
+  h += `<div class="two"><label class="f">Name<input class="fld" id="uN" value="${esc(p.name || '')}" placeholder="for scripts"></label><label class="f">Group<input class="fld" id="uG" value="${esc(p.group || '')}"></label></div>
+    <div class="two"><label class="f">Level<input class="fld" id="uL" type="number" min="0" max="10" value="${p.level || 0}"></label><label class="f">Tags<input class="fld" id="uTg" value="${esc(p.tags || '')}"></label></div>
+    <div class="two"><label class="f">Behaviour${sel('uB', p.behavior || 'normal', S.UC.behaviors || ['normal'])}</label><label class="f">AI type${sel('uA', p.ai_type || 'script', S.UC.ai_types || ['script'])}</label></div>
+    <div class="f">Patrol zones <span class="dim" style="font-size:11px">· in order; zones this configuration uses</span><div style="max-height:110px;overflow:auto;font-size:12px">${zn.map(z => `<label class="chk" style="display:block"><input type="checkbox" data-pz="${z.id}" ${(p.patrol_zones || []).includes(z.id) ? 'checked' : ''}> ${esc(z.name || z.id)}${(p.patrol_zones || []).includes(z.id) ? ' <span class="dim">#' + ((p.patrol_zones || []).indexOf(z.id) + 1) + '</span>' : ''}</label>`).join('') || '<span class="dim">none yet</span>'}</div></div>
+    <label class="chk"><input type="checkbox" id="uPr" ${p.passive_recharge === false ? '' : 'checked'}> Recharges when idle</label>
+    <label class="f">Turn °<input class="fld" id="uY" type="number" step="15" value="${Math.round(u.yaw_deg || 0)}"></label>`;
+  const others = G.configs.filter(q => q.id !== c.id);
+  if (others.length) h += `<div class="two"><select class="fld" id="uTo">${others.map(o => `<option value="${o.id}">${esc(o.name || o.mode)}</option>`).join('')}</select><button class="btn" id="uToGo">Copy there</button></div>`;
+  h += `<div class="rowb"><button class="btn sm" id="uDup">Duplicate</button><button class="btn sm" id="uDel">Delete</button><button class="btn sm" id="uDone">Done</button></div>`;
+  return h; }
+function wireUnits() { const el = $('side'), g = id => $(id), c = cfgById(S.cfgSel);
+  if (g('uBuild')) g('uBuild').onclick = async () => { const r = await fetch('/api/v2/units/build', {method: 'POST'}); const j = await r.json(); if (!r.ok) { app.flash(j.error || 'Could not start'); return; }
+    app.flash('Reading the unit list from the game…'); for (;;) { const jb = await getJ('/api/job'); S.job = jb; panel(); if (jb.state !== 'running') break; await new Promise(r_ => setTimeout(r_, 1000)); } await loadUC(); };
+  el.querySelectorAll('[data-umod]').forEach(b => b.onclick = async () => { const r = await fetch('/api/v2/units/import?mod=' + encodeURIComponent(b.dataset.umod), {method: 'POST'}); const j = await r.json(); if (!r.ok) { app.flash(j.error || 'Could not start'); return; }
+    app.flash('Importing the mod\'s units…'); for (;;) { const jb = await getJ('/api/job'); S.job = jb; panel(); if (jb.state !== 'running') break; await new Promise(r_ => setTimeout(r_, 1000)); } await loadUC(); });
+  if (g('uCfg')) g('uCfg').onchange = e => { S.cfgSel = e.target.value; S.uSel = null; panel(); render(); };
+  if (g('uStop')) g('uStop').onclick = e => { e.preventDefault(); S.uStamp = null; panel(); render(); };
+  if (g('uTeam')) g('uTeam').onchange = e => { S.uTeam = e.target.value; panel(); render(); };
+  if (g('uQ')) g('uQ').oninput = e => { S.uQ = e.target.value; const pos = e.target.selectionStart; panel(); const n = g('uQ'); n.focus(); n.setSelectionRange(pos, pos); };
+  if (g('uFac')) g('uFac').onchange = e => { S.uFac = e.target.value; panel(); };
+  if (g('uKind')) g('uKind').onchange = e => { S.uKind = e.target.value; panel(); };
+  el.querySelectorAll('details[data-uc]').forEach(d => d.ontoggle = () => { d.open ? S.uOpen.add(d.dataset.uc) : S.uOpen.delete(d.dataset.uc); });
+  el.querySelectorAll('[data-uk]').forEach(d => d.onclick = () => { S.uStamp = S.uStamp === d.dataset.uk ? null : d.dataset.uk; S.uSel = null; panel(); render(); });
+  if (g('uAllGo')) g('uAllGo').onclick = () => { const n = copyUnits(unitsOf(c), g('uAllTo').value); gpChanged(); app.flash(`${n} units copied`); panel(); };
+  const u = S.uSel && uById(S.uSel); if (!u) return; const p = u.p = u.p || {}, ch = f => { f(); gpChanged(); panel(); render(); };
+  const v = (id, f) => { if (g(id)) g(id).onchange = e => ch(() => f(e.target)); };
+  v('uAb', t => { u.team = t.checked ? 'abandoned' : (S.uTeam && S.uTeam !== 'abandoned' ? S.uTeam : 'player'); });
+  v('uT', t => { u.team = t.value; }); v('uP', t => { p.preset = t.value; delete p.trainings; });
+  v('uCr', t => { p.crew = t.value; }); v('uFu', t => { p.fuel = Math.max(0, Math.min(100, +t.value || 0)); }); v('uAm', t => { p.ammo = Math.max(0, Math.min(100, +t.value || 0)); });
+  v('uHd', t => { p.hull_down = t.checked; }); v('uN', t => { p.name = t.value.trim(); }); v('uG', t => { p.group = t.value.trim(); }); v('uTg', t => { p.tags = t.value.trim(); });
+  v('uL', t => { p.level = Math.max(0, Math.min(10, Math.round(+t.value || 0))); }); v('uB', t => { p.behavior = t.value; }); v('uA', t => { p.ai_type = t.value; });
+  v('uPr', t => { p.passive_recharge = t.checked; }); v('uY', t => { u.yaw_deg = ((+t.value || 0) % 360 + 360) % 360; });
+  el.querySelectorAll('[data-tr]').forEach(x => x.onchange = () => ch(() => { const e_ = S.UCK[u.key] || {}, pre = (e_.presets || []).find(q => q.n === p.preset); const cur = p.trainings || (pre && pre.trainings ? pre.trainings.split(',').filter(Boolean) : []);
+    p.trainings = x.checked ? cur.concat([x.dataset.tr]) : cur.filter(t => t !== x.dataset.tr); }));
+  if (g('uTrR')) g('uTrR').onclick = e => { e.preventDefault(); ch(() => { delete p.trainings; }); };
+  el.querySelectorAll('[data-pz]').forEach(x => x.onchange = () => ch(() => { const a = p.patrol_zones || []; p.patrol_zones = x.checked ? a.concat([x.dataset.pz]) : a.filter(z => z !== x.dataset.pz); }));
+  if (g('uToGo')) g('uToGo').onclick = () => { copyUnits([u], g('uTo').value); gpChanged(); app.flash('Copied'); };
+  if (g('uDup')) g('uDup').onclick = () => ch(() => { const q = JSON.parse(JSON.stringify(u)); q.id = newId('u', unitsOf(c)); q.xy = [u.xy[0] + 8, u.xy[1]]; unitsOf(c).push(q); S.uSel = q.id; });
+  if (g('uDel')) g('uDel').onclick = () => ch(() => { c.units = unitsOf(c).filter(q => q.id !== u.id); S.uSel = null; });
+  if (g('uDone')) g('uDone').onclick = () => { S.uSel = null; panel(); render(); }; }

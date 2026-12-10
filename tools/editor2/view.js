@@ -143,7 +143,27 @@ function drawGP(P) { const z = S.cam.z, TT = ZT(), cfg = cfgById(S.cfgSel), inCf
   if (S.tool === 'zones' && S.zStamp && !S.drag) { const g = zGhost(); if (g) { const B = zBox(g), col = (TT[g.type] || {}).color || '#fff'; ctx.globalAlpha = 0.7; ctx.setLineDash([5, 3]); ctx.strokeStyle = col; ctx.lineWidth = 2;
     if (B.circle) { const c = W2S(B.c[0], B.c[1]); ctx.beginPath(); ctx.arc(c[0], c[1], B.r * z, 0, 7); } else P(boxCorners(B).concat([boxCorners(B)[0]])); ctx.stroke(); ctx.setLineDash([]);
     for (const q of zSpots(g)) { const s = W2S(q[0], q[1]); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(s[0], s[1], 3, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; } }
+  if (!ro && cfg) drawUnits(cfg);
   ctx.textAlign = 'left'; }
+// a unit: its top-down silhouette in its team's colour (squads: a dot per soldier), the game's icon beside it when zoomed in
+function drawUnit(u, ghost) { const e = S.UCK[u.key], z = S.cam.z, col = teamCol(u.team), on = !ghost && S.uSel === u.id, s0 = W2S(u.xy[0], u.xy[1]);
+  ctx.globalAlpha = ghost ? 0.6 : (S.tool === 'units' || S.tool === 'configs') ? 1 : 0.55;
+  if (e && e.table === 'squads') { for (const m of uMembers(u, e)) { const s = W2S(m[0], m[1]); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(s[0], s[1], Math.max(2.5, 0.7 * z), 0, 7); ctx.fill(); ctx.strokeStyle = '#000a'; ctx.lineWidth = 1; ctx.stroke(); }
+    const th = rad(u.yaw_deg || 0), f = W2S(u.xy[0] + Math.cos(th) * 3, u.xy[1] + Math.sin(th) * 3); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(s0[0], s0[1]); ctx.lineTo(f[0], f[1]); ctx.stroke(); }
+  else { const im = e && e.top ? uImg(e.top, col) : null; ctx.save(); ctx.translate(s0[0], s0[1]); ctx.rotate(-rad(u.yaw_deg || 0));
+    if (im) { const k = z / 12.5; ctx.drawImage(im, (e.corner[0] - 1 / 12.5) * z, -(e.corner[1] + 1 / 12.5) * z, im.width * k, im.height * k); }
+    else { const sz = uSize(e); ctx.fillStyle = col; ctx.fillRect(-sz[0] / 2 * z, -sz[1] / 2 * z, sz[0] * z, sz[1] * z); }
+    { const fx = (e && e.corner && e.size ? e.corner[0] + e.size[0] : uSize(e)[0] / 2) * z + 3, a = Math.max(5, Math.min(9, z * 2));   // front arrow: a small chevron just past the front
+      ctx.fillStyle = col; ctx.strokeStyle = '#000b'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(fx + a, 0); ctx.lineTo(fx, -a * 0.75); ctx.lineTo(fx, a * 0.75); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    ctx.restore(); }
+  if (on) { const sz = uSize(e), r = Math.max(sz[0], sz[1]) / 2 * z + 5; ctx.strokeStyle = '#4fc3f7'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(s0[0], s0[1], r, 0, 7); ctx.stroke(); }
+  if (!ghost && e && e.icon) { const ic = uImg(e.icon); if (ic) {          // the game's icon over the unit, no plate (user, 3 Dec 15:47)
+    const h = Math.min(32, 7.6 * z);                                    // 32 px at most (reached at about 4 px/m); zoomed out further it shrinks with the map (user, 3 Dec 15:50)
+    if (h >= 8) { const w = Math.min(ic.width * h / ic.height, h * 2.6); ctx.globalAlpha = 1; for (let k = 0; k < 2; k++) ctx.drawImage(ic, s0[0] - w / 2, s0[1] - h / 2, w, h); } } }   // drawn twice: the game's icons are partly see-through
+  if (!ghost && (z > 0.9 || on) && u.p && u.p.name) { ctx.font = '11px system-ui'; ctx.fillStyle = '#000b'; const tw = ctx.measureText(u.p.name).width; ctx.fillRect(s0[0] - tw / 2 - 3, s0[1] + 8, tw + 6, 14); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(u.p.name, s0[0], s0[1] + 19); }
+  ctx.globalAlpha = 1; }
+function drawUnits(c) { for (const u of unitsOf(c)) drawUnit(u);
+  if (S.tool === 'units' && S.uStamp && !S.drag) { const g = gridP([S.mouse.wx, S.mouse.wy]); drawUnit({key: S.uStamp, xy: g, yaw_deg: S.uYaw, team: S.uTeam || 'player'}, true); } }
 function zGhost() { const t = ZT()[S.zStamp]; if (!t) return null; const g = gridP([S.mouse.wx, S.mouse.wy]); return {type: S.zStamp, xy: [Math.round(g[0]), Math.round(g[1])], yaw_deg: t.auto_yaw && !S.zYaw ? null : S.zYaw}; }
 function drawMarkup(P) { ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const all = S.MK.strokes.concat(S.drag && S.drag.mode === 'mark' ? [S.drag.stroke] : []);
@@ -231,6 +251,11 @@ cv.addEventListener('mousedown', e => { app.closeMenus(); const w = S2W(e.offset
     if (ct === 'text') { e.preventDefault(); askNote(w, e.offsetX, e.offsetY); return; }
     S.drag = {mode: 'mark', box: ct === 'box', w0: w, stroke: {pts: [w], color: S.mkColor, w: 3}}; return; }
   if (ct === 'rect') { const k = rectKey(), h = rectHit(k, w); if (!h) return; snap_(); S.drag = {mode: 'rect', k, h, w0: w, r0: getRect(k).slice()}; return; }
+  if (ct === 'gpunit') { const c = cfgById(S.cfgSel); if (!S.GP || !c) { app.flash('Pick or make a configuration first: units belong to one'); return; }
+    const hu = uHit(w);
+    if (hu && !S.uStamp) { S.uSel = hu.id; S.drag = {mode: 'umove', id: hu.id, w0: w, o0: hu.xy.slice()}; app.panel(); render(); return; }
+    if (S.uStamp) { const u = newUnit(S.uStamp, gridP(w), S.uYaw); if (u) { S.uSel = u.id; gpChanged(); app.panel(); render(); } return; }
+    S.uSel = null; app.panel(); render(); return; }
   if (ct === 'gpzone' || ct === 'gpcfg') { if (!S.GP) return;
     if (ct === 'gpcfg' && S.slotPick) { const sp = S.slotPick, c = cfgById(sp.cfg);
       if (sp.building) { const hb = L && hit(w); if (hb && hb.k === 'b') { setSlot(c, sp.slot, sp.i, 'b:' + hb.id); S.slotPick = null; app.flash('Building picked for ' + sp.label); gpChanged(); } else app.flash('Click a building on the map'); return; }
@@ -273,6 +298,7 @@ window.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect()
     else if (d.mode === 'zrot') { const zn = zById(d.id), B = zBox(zn); let a = Math.atan2(w[1] - B.c[1], w[0] - B.c[0]) * 180 / Math.PI + 90; if (!e.altKey) a = Math.round(a / (e.shiftKey ? 45 : 5)) * (e.shiftKey ? 45 : 5); zn.yaw_deg = ((a % 360) + 360) % 360; d.moved = true; }
     else if (d.mode === 'zsize') { const zn = zById(d.id), B = zBox(zn); if (B.circle) zn.r = Math.max(3, Math.round(dist(w, B.c))); else { const l = boxLocal(B, w); zn.size = [Math.max(4, Math.round(2 * Math.abs(l[0]))), Math.max(4, Math.round(2 * Math.abs(l[1])))]; if (zn.yaw_deg == null) zn.yaw_deg = Math.round(B.yaw); } d.moved = true; }
     else if (d.mode === 'zspot') { const zn = zById(d.id), B = zBox(zn); if (!zn.spots) zn.spots = defSpots(zn); const l = boxLocal(B, w); zn.spots[d.spot] = [Math.round(l[0]), Math.round(l[1])]; d.moved = true; }
+    else if (d.mode === 'umove') { const t = gridP([d.o0[0] + w[0] - d.w0[0], d.o0[1] + w[1] - d.w0[1]]), u = uById(d.id); if (u) { u.xy = [Math.round(t[0] * 10) / 10, Math.round(t[1] * 10) / 10]; d.moved = true; } }
     else if (d.mode === 'zmove') { const t = gridP([d.o0[0] + w[0] - d.w0[0], d.o0[1] + w[1] - d.w0[1]]), zn = zById(d.id); zn.xy = [Math.round(t[0]), Math.round(t[1])]; d.moved = true; }
     else if (d.mode === 'mark') { const st = d.stroke; if (d.box) { const a = d.w0; st.pts = [a, [w[0], a[1]], w, [a[0], w[1]], a]; } else { const l = st.pts[st.pts.length - 1]; if (dist(l, w) * S.cam.z > 2) st.pts.push(w); } }
     else if (d.mode === 'move' || d.mode === 'axis') { if (!d.w0) { d.w0 = d.last; d.a0 = selAnchor(); d.done = [0, 0]; }
@@ -287,13 +313,13 @@ window.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect()
       if (!e.altKey) { const lv = Math.hypot(v[0], v[1]) || 1, lo = Math.hypot(ov[0], ov[1]); h[oth] = [-v[0] / lv * lo, -v[1] / lv * lo]; } setHd(o, S.selPt, h); }
     else if (d.mode === 'pt') { const o = objOf(S.sel[0]); S.snapHint = e.altKey ? null : snapPt(w, o.id, S.sel[0].k === 'z' || S.sel[0].k === 'f' || S.sel[0].k === 'wl'); if (S.snapHint && d.mates.some(([s]) => s.id === S.snapHint.sid)) S.snapHint = null;
       const p = S.snapHint ? S.snapHint.p : e.altKey ? w : gridP(w); o.pts[d.i] = [p[0], p[1]]; for (const [s, j] of d.mates) s.pts[j] = [p[0], p[1]]; d.moved = true; }
-    if (!['pan', 'box', 'sat', 'mark', 'zmove', 'zrot', 'zsize', 'zspot'].includes(d.mode)) app.panel(true); render(); }
+    if (!['pan', 'box', 'sat', 'mark', 'zmove', 'zrot', 'zsize', 'zspot', 'umove'].includes(d.mode)) app.panel(true); render(); }
   else if (S.draw) { S.snapHint = e.altKey ? null : snapPt(w, null, S.draw.kind === 'lot'); render(); }
-  else if ((ctool() === 'stamp' || (ctool() === 'gpzone' && S.zStamp)) && e.target === cv) render();
+  else if ((ctool() === 'stamp' || (ctool() === 'gpzone' && S.zStamp) || (ctool() === 'gpunit' && S.uStamp)) && e.target === cv) render();
   app.status(); });
 window.addEventListener('mouseup', e => { const d = S.drag; if (!d || d.mode === 'rkey') return;
   if (d.mode === 'sat') { satChanged(); app.panel(); }
-  if (['zmove', 'zrot', 'zsize', 'zspot'].includes(d.mode)) { S.drag = null; if (d.moved) gpChanged(); else { app.panel(); render(); } return; }
+  if (['zmove', 'zrot', 'zsize', 'zspot', 'umove'].includes(d.mode)) { S.drag = null; if (d.moved) gpChanged(); else { app.panel(); render(); } return; }
   if (d.mode === 'rect') { S.drag = null; if (d.moved) markDirty(); else undoS.pop(); app.panel(); render(); return; }
   if (d.mode === 'mark') { const st = d.stroke; S.drag = null; if (st.pts.length > 1 && (!d.box || dist(st.pts[0], st.pts[2]) * S.cam.z > 4)) { if (d.box) st.box = true; S.MK.strokes.push(st); mkChanged(); } render(); return; }
   if (d.mode === 'box') { const a = d.w0, b = [S.mouse.wx, S.mouse.wy], x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
@@ -333,15 +359,19 @@ window.addEventListener('keydown', e => { const tg = e.target.tagName; if (tg ==
     if (S.stampType) { S.stampType = null; app.panel(); render(); return; }
     if (S.slotPick) { S.slotPick = null; app.panel(); render(); return; } if (S.zStamp) { const back = !!S.zFill; S.zStamp = null; S.zFill = null; if (back) app.setTool('configs'); else { app.panel(); render(); } return; }
     if (S.zSel) { S.zSel = null; app.panel(); render(); return; }
+    if (S.uStamp) { S.uStamp = null; app.panel(); render(); return; } if (S.uSel) { S.uSel = null; app.panel(); render(); return; }
     if (S.tool !== 'select') app.setTool('select'); else setSel([]); return; }
   if (k === 'enter') { finishDraw(); return; }
   if (k === 'backspace' && S.draw) { S.draw.pts.pop(); S.draw.snaps.pop(); if (!S.draw.pts.length) S.draw = null; render(); e.preventDefault(); return; }
   if (k === '?' || k === 'h') { app.shortcuts(); return; }
   if (k === 'n') { S.showNotes = !S.showNotes; app.panel(); render(); return; }
   if (k === 't') { S.drawSmooth = !S.drawSmooth; app.panel(); render(); return; }
+  if (k === 'r' && ctool() === 'gpunit') { const st = e.shiftKey ? -15 : 15, u = !S.uStamp && S.uSel && uById(S.uSel);
+    if (u) { u.yaw_deg = ((u.yaw_deg || 0) + st + 360) % 360; gpChanged(); app.panel(); } else S.uYaw = (S.uYaw + st + 360) % 360; render(); return; }
   if (k === 'r' && ctool() === 'gpzone' && S.zStamp) { S.zYaw = (S.zYaw + (e.shiftKey ? -15 : 15) + 360) % 360; render(); return; }
   if (k === 'r') { if (ctool() === 'stamp') { S.stampYaw = (S.stampYaw + (e.shiftKey ? -90 : 90) + 360) % 360; render(); return; }
     if (L && S.sel.length && !S.drag) { snap_(); S.drag = Object.assign({mode: 'rkey'}, startRot(selCentre())); return; } }
+  if ((k === 'delete' || k === 'backspace') && S.tool === 'units' && S.uSel) { const c = cfgById(S.cfgSel); c.units = unitsOf(c).filter(u => u.id !== S.uSel); S.uSel = null; gpChanged(); app.panel(); render(); e.preventDefault(); return; }
   if (k === 'delete' || k === 'backspace') { if (!L) return; if (S.selPt !== null && S.sel.length === 1 && S.sel[0].k !== 'b') { const o = objOf(S.sel[0]); if (o.pts.length > (S.sel[0].k === 'z' || S.sel[0].k === 'f' || S.sel[0].k === 'wl' ? 3 : 2)) { snap_(); spl(o, S.selPt, 1); S.selPt = null; render(); } return; }
     if (S.zSel && (S.tool === 'zones' || S.tool === 'configs')) { delZone(S.zSel); gpChanged(); e.preventDefault(); return; }
     deleteSel(); e.preventDefault(); return; }

@@ -63,6 +63,24 @@ def dds_write(path, rgba):
         im = im.resize((max(1, im.size[0] // 2), max(1, im.size[1] // 2)), Image.LANCZOS)
     hdr = struct.pack("<4s7I44x8I5I", b"DDS ", 124, 0x2100F, h, w, w * 4, 1, len(levels), 32, 0x41, 0, 32, 0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000, 0x401008, 0, 0, 0, 0)
     open(path, "wb").write(hdr + b"".join(levels))
+def set_tdfmm(mr, on):
+    """TDF Mod Manager support (📄5.3a §3, user 2 Dec 20:52): the mod's text table (a full copy of the stock one plus the map's rows)
+    is merged instead of replacing every other mod's, so two map mods keep both maps' names. Only that key of mod.json's "tdfmm"
+    block is set or removed; every other key is kept (Workshop rule: change mod.json key by key)."""
+    f = os.path.join(mr, "mod.json")
+    if not os.path.exists(f): return "no mod.json: Mod Manager support not set"
+    d = json.load(open(f, encoding="utf-8")); t = d.get("tdfmm") if isinstance(d.get("tdfmm"), dict) else None; key = "locale/strres.xml"
+    if on:
+        t = dict(t or {}); fl = dict(t.get("files") or {}); fl[key] = "merge"; t["files"] = fl; d["tdfmm"] = t
+    elif t and (t.get("files") or {}).get(key) == "merge":
+        fl = dict(t["files"]); fl.pop(key); t = dict(t)
+        if fl: t["files"] = fl
+        else: t.pop("files", None)
+        if t: d["tdfmm"] = t
+        else: d.pop("tdfmm")
+    else: return "Mod Manager support: off"
+    tmp = f + ".tmp"; json.dump(d, open(tmp, "w", encoding="utf-8"), indent=4, ensure_ascii=False); os.replace(tmp, f)
+    return "Mod Manager support: " + ("the text table merges (mod.json tdfmm.files)" if on else "removed from mod.json")
 def ensure_mod(root, P, spawns):
     """a mod the game lists needs mod.json (📄2, the game's mods/README.txt); written once, with an icon, if the mod has none.
     Rules from the Workshop publisher (27 Nov): never rewrite an existing mod.json wholesale (to change it, read it, change only
@@ -109,6 +127,11 @@ GPDEFS_P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gpdefs.json
 def gpdefs(): return json.load(open(GPDEFS_P, encoding="utf-8"))
 TEMPLATES = {1: "skirmish_05a_1vs1", 5: "skirmish_11", 9: "skirmish_10"}      # Domination template by capture-point count (tools/data/domination)
 TEMPLATES_2V2 = {5: "skirmish_11_2vs2", 9: "skirmish_10_2vs2"}
+def dom_template(mode, n):
+    """the script a Domination configuration starts from: a stock one with this many points, else the 5-point one rewritten for n
+    (gameplay.py, counts.py; 📄5.2f 3g); one point is the capture-and-hold script (1v1 only)"""
+    T_ = TEMPLATES_2V2 if mode == "domination_2v2" else TEMPLATES
+    return T_.get(n) or (None if n < 2 else T_[5])
 SIZES = {"control_m": 100, "attack_radius_m": 60, "spawn_m": [24, 24], "concentrator_r": 10, "heli_r": 4, "arty_r": 9}
 SIDES = {"1": {"slots": [1, 4]}, "2": {"slots": [2, 3]}}
 def _gp_empty(P):
@@ -196,6 +219,7 @@ _STOCK = {"start": lambda i: f"spawn_{i + 1}", "ally": lambda i: f"spawn_{i + 1}
           "mar_stop": lambda i: f"mar_go_{i // 4 + 1}_{i % 4 + 1}", "patrol": lambda i: f"patrol_{i + 1}", "civ": lambda i: f"civ_{i + 1}", "civ_entry": lambda i: "civ_come",
           "civ_supply": lambda i: "civ_supply", "civ_fuel": lambda i: "civ_fuel", "enc_check": lambda i: "enc_1_check", "route": lambda i: f"way_{i + 1}",
           "checkpoints": lambda i: f"zone_{i + 1}", "ambush": lambda i: f"ambush_{i + 1}", "exit": lambda i: "exit", "convoy": lambda i: f"convoy_{i + 1}", "enc_building": lambda i: "enc_building", "start_area": lambda i: f"spawn_{i + 1}_zone"}
+_COUNT_FMT = {"gather": "concentrator_{}", "patrol": "patrol_{}", "civ": "civ_{}", "points": "point{}", "ambush": "ambush_{}"}
 def up_cfg(G, c, P, layout):
     """an Uprising configuration as uprising.py's input: the template sector's names for every filled slot, the unit spots,
     the picked building, and the names of switched-off parts (cut from the script)"""
@@ -230,23 +254,173 @@ def up_cfg(G, c, P, layout):
     for g in M.get("optional", []):
         if optOn(c, g): continue
         for s in g["slots"]:
-            n = s.get("count") or len(S_.get(s["key"]) or []) or 1
+            n = s.get("count") or max(len(S_.get(s["key"]) or []), 12 if "list" in s else 1)     # a list: every name the template could have
             out["cut"] += [_STOCK[s["key"]](i) for i in range(n)]
         if g["key"] == "patrols": out["patrols"] = False
     if c["mode"] == "up_convoy": out["checkpoints"] = len([x for x in S_.get("checkpoints") or [] if x])
+    out["counts"] = {}                                                # slots that grow: how many, for the script (uprising.py -> counts.py)
+    for s in _slots_of(M, c):
+        if "list" in s and s["key"] in _COUNT_FMT:
+            k = len([x for x in S_.get(s["key"]) or [] if x]) or (s["list"].get("auto") if s.get("auto") else 0)
+            if k: out["counts"][s["key"]] = k
+    out["gather"] = out["counts"].get("gather", 6); out["patrol_n"] = out["counts"].get("patrol", 6); out["ambush_n"] = out["counts"].get("ambush", 8)
     out["cut"] += [f"abandon_{i}" for i in range(1, 10)] + [f"xpl_{i}" for i in range(1, 10)]     # abandoned vehicles: with the later units stamp
     return out
 def optOn(c, g): return (c.get("opt") or {}).get(g["key"], g.get("on", False))
 def dom_v1(G, c):
     """a Domination configuration as gameplay.py's version-1 file"""
     Z = {z["id"]: z for z in G["zones"]}; S_ = c["slots"]; pts = [Z[x] for x in S_.get("points", []) if x in Z]
-    T_ = (TEMPLATES_2V2 if c["mode"] == "domination_2v2" else TEMPLATES).get(len(pts))
+    T_ = dom_template(c["mode"], len(pts))
     sp = {}
     for n in (1, 2, 3, 4):
         z = Z.get(S_.get(f"p{n}"))
         if z: sp[f"player{n}_spwn"] = dict(xy=z["xy"], size=z.get("size"), yaw_deg=z.get("yaw_deg"))
     return {"template": T_, "sizes": G.get("sizes") or dict(SIZES), "sides": SIDES, "display_name": c.get("title") or c.get("name"), "spawns": sp,
-            "points": [{k: v for k, v in dict(xy=z["xy"], size=z.get("size"), yaw_deg=z.get("yaw_deg"), name=f"point_{i + 1}", letter=chr(65 + i), label=z.get("name")).items() if v is not None} for i, z in enumerate(pts)]}
+            "points": [{k: v for k, v in dict(xy=z["xy"], size=z.get("size"), yaw_deg=z.get("yaw_deg"), name=f"point_{i + 1}", letter=chr(65 + i), label=z.get("name")).items() if v is not None} for i, z in enumerate(pts)],
+            "heli": {sd: [dict(xy=Z[x]["xy"], r=Z[x].get("r")) for x in S_.get(f"heli{sd}") or [] if x in Z] for sd in ("1", "2")},     # empty: the export places 5
+            "arty": {sd: [dict(xy=Z[x]["xy"], r=Z[x].get("r")) for x in S_.get(f"arty{sd}") or [] if x in Z] for sd in ("1", "2")}}
+
+# ---------- units (version 2 step 2, 📄5.2f item 3h): the catalogue (units.py) and each configuration's units in its .units.swp ----------
+UNITS_DIR = os.path.join(paths.CACHE, "units")
+EXTRA_TEAMS = ["player2", "player3", "player4", "player2_ally"]       # skirmish seats beyond forces.xml (stock skirmish maps use them)
+def units_catalogue():
+    f = os.path.join(UNITS_DIR, "catalogue.json")
+    if not os.path.exists(f): return {"missing": True, "game_dir": prefs_get().get("game_dir")}
+    d = json.load(open(f, encoding="utf-8")); have = {t["id"] for t in d["teams"]}
+    d["teams"] += [dict(id=t, color="") for t in EXTRA_TEAMS if t not in have]
+    # every team its own colour (user, 3 Dec 15:14): the game's own colour where no earlier team has it, else the next free one
+    # of a set that stays apart on the map (forces.xml gives player_ally and civilian, and each faction and its ally, the same colour)
+    FREE = ["#ff5252", "#448aff", "#ffd740", "#e040fb", "#18ffff", "#ff9100", "#b2ff59", "#f48fb1", "#8c9eff", "#a1887f", "#ffffff", "#00e676", "#ea80fc", "#84ffff", "#ffab40", "#cddc39", "#90a4ae", "#ff80ab", "#69f0ae", "#ffe57f"]
+    used = set(); first = ["player", "abandoned", "legion", "movement"]
+    for t in sorted(d["teams"], key=lambda t: first.index(t["id"]) if t["id"] in first else len(first)):
+        c = (t.get("color") or "").lower()
+        if not c or c in used or any(_cdist(c, u) < 60 for u in used): c = next((f for f in FREE if f not in used and all(_cdist(f, u) >= 60 for u in used)), next(f for f in FREE if f not in used))
+        t["color"] = c; used.add(c)
+    stock = {e["key"] for e in d["units"]}; imported = {}
+    for mf in sorted(glob.glob(os.path.join(UNITS_DIR, "mods", "*.json"))):       # imported mods' unit types (units.py build-mod): their own category
+        try: m = json.load(open(mf, encoding="utf-8"))
+        except Exception: continue
+        imported[m.get("made_from")] = len(m.get("units", []))
+        d["units"] += [dict(e, faction=f"{e['source']} · {e['faction']}") for e in m.get("units", []) if e["key"] not in stock]
+    try: d["mods"] = [dict(x, imported=x["folder"] in imported) for x in units_mods(stock)]
+    except Exception as e: d["mods"] = []; d["mods_error"] = str(e)
+    return d
+_SCAN = {}
+def _mods_dir(): pf = prefs_get(); return pf.get("mods_dir") or (os.path.join(pf["game_dir"], "mods") if pf.get("game_dir") else None)
+def units_mods(stock_keys):
+    """installed mods that add unit types (units.scan_mods), cached until a mod folder changes"""
+    pf = prefs_get(); g = pf.get("game_dir"); md = _mods_dir()
+    if not g or not md or not os.path.isdir(md): return []
+    import units as UN
+    stamp = tuple((d, os.path.getmtime(d)) for d in UN.mod_dirs(g, md))
+    if _SCAN.get("stamp") != stamp: _SCAN.update(stamp=stamp, mods=UN.scan_mods(g, stock_keys, md))
+    return _SCAN["mods"]
+def units_import_steps(folder):
+    md = _mods_dir(); d = os.path.join(md or "", os.path.basename(folder))
+    if not md or not os.path.isdir(d): raise ValueError(f"No mod {folder} in the mods folder.")
+    return [["tools/editor2/units.py", "build-mod", prefs_get()["game_dir"], UNITS_DIR, d]]
+_OBJ = {}
+def mod_object_warnings(layout):
+    """installed mods whose object table (buildings.xml) leaves out objects this map uses: with the mod enabled they are missing
+    from the map (user, 2 Dec 20:52: a warning). Casual Overhaul's table has 2,708 of the stock 2,802 rows."""
+    md = _mods_dir(); g = prefs_get().get("game_dir")
+    if not md or not g or not os.path.isdir(md): return []
+    import units as UN
+    used = {str(b.get("type", "")).strip() for b in json.load(open(layout, encoding="utf-8")).get("buildings", []) if not str(b.get("src", "")).startswith("decor:")}
+    out = []
+    for d in UN.mod_dirs(g, md):
+        f = os.path.join(d, "basis", "scripts", "species", "buildings.xml")
+        if not os.path.exists(f): continue
+        k = (f, os.path.getmtime(f))
+        if k not in _OBJ:
+            try: _OBJ[k] = {x.strip() for x in UN.table(open(f, encoding="utf-8", errors="replace").read())}
+            except Exception: continue
+        have = _OBJ[k]
+        if len(have) < 500: continue                                   # a partial table (only added or changed rows) removes nothing
+        miss = sorted(t for t in used if t and t not in have)
+        if miss: out.append(dict(mod=UN.mod_name(d), folder=os.path.basename(d), missing=miss[:12], n=len(miss)))
+    return out
+def unit_sources(G, sel=None):
+    """the mods the configurations' units come from: more than one is warned about (user, 2 Dec 20:52)"""
+    src = set()
+    for c in G.get("configs", []):
+        if sel is not None and c["id"] not in sel: continue
+        src |= {u.get("src") for u in c.get("units") or [] if u.get("src") and u.get("src") != "game"}
+    return sorted(src)
+def _cdist(a, b):
+    p = lambda h: [int(h.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    return sum((x - y) ** 2 for x, y in zip(p(a), p(b))) ** 0.5
+def units_build_steps():
+    g = prefs_get().get("game_dir")
+    if not g: raise ValueError("The game folder is not set (File › Preferences): the unit list is read from the game's files.")
+    return [["tools/editor2/units.py", "build", g, UNITS_DIR]]
+def export_names(G, c):
+    """zone id -> the name the zone gets in this configuration's exported map (for a unit's patrol zones)"""
+    D = gpdefs(); M = D["modes"].get(c["mode"], {}); S_ = c.get("slots") or {}; out = {}
+    for s in _slots_of(M, c):
+        v = S_.get(s["key"]); vals = v if isinstance(v, list) else [v]
+        for i, x in enumerate(vals):
+            if not x or str(x).startswith("b:"): continue
+            k = s["key"]
+            if c["mode"].startswith("domination"):
+                nm = (f"player{k[1]}_spwn" if re.fullmatch(r"p\d", k) else f"point_{i + 1}" if k == "points" else f"{k[:-1]}{k[-1]}_{i + 1}" if re.fullmatch(r"(heli|arty)[12]", k) else None)
+            else: nm = _STOCK[k](i) if k in _STOCK else None
+            if nm and x not in out: out[x] = nm
+    return out
+def _uid(*a): return int(hashlib.sha1("|".join(map(str, a)).encode()).hexdigest()[:8], 16) or 1
+def write_units(G, c, build, base, stem):
+    """<stem>.units.swp from the configuration's units: vehicles one record each, a squad its record plus one per member
+    (standing in rows of three, 2.5 m apart, centred on its point), as the official editor writes them (units.py)"""
+    import swsio, landio
+    U = c.get("units") or []; cat = units_catalogue(); CAT = {e["key"]: e for e in cat.get("units", [])}
+    _, hm, H = landio.read_height(open(os.path.join(build, base + ".land"), "rb").read()); N = H.shape[0]
+    zat = lambda x, y: float(H[min(max(int(round(y)), 0), N - 1), min(max(int(round(x)), 0), N - 1)])
+    q_ = lambda deg: [math.sin(-math.radians(deg) / 2), 0.0, 0.0, math.cos(-math.radians(deg) / 2)]
+    names = export_names(G, c); Zn = {z["id"]: z for z in G.get("zones", [])}; recs = []; miss = []
+    for n, u in enumerate(U):
+        e = CAT.get(u.get("key")); tb, sn = u["key"].split(":", 1)
+        if not e: miss.append(sn)
+        p = u.get("p") or {}; x, y = u["xy"]; yaw = float(u.get("yaw_deg") or 0); team = u.get("team") or "player"
+        pre = next((q for q in (e or {}).get("presets", []) if q["n"] == p.get("preset")), None) or {}
+        pz = " ".join(names.get(z) or (Zn.get(z) or {}).get("name", "") for z in p.get("patrol_zones") or [] if names.get(z) or Zn.get(z))
+        sid = _uid(stem, u["id"], "squad")
+        common = [["name", 2, p.get("name", "")], ["group_name", 2, p.get("group", "")], ["tags", 2, p.get("tags", "")], ["reserve", 2, "false"],
+                  ["level", 0, int(p.get("level") or 0)], ["behavior_mode", 2, p.get("behavior") or "normal"], ["ai_type", 2, p.get("ai_type") or "script"],
+                  ["passive_recharge", 2, "false" if p.get("passive_recharge") is False else "true"], ["patrol_zones", 2, pz], ["upgrade_preset", 2, p.get("preset") or ""]]
+        tail = lambda: [["orientation", 7, q_(yaw)], ["spawnName", 2, stem], ["team", 2, team], ["tractor_link_id", 0, 0], ["squad_id", 0, sid], ["trailer_link_id", 0, _uid(stem, u["id"], "link")]]
+        if tb == "squads":
+            trs = p.get("trainings") if p.get("trainings") is not None else [t for t in (pre.get("trainings") or "").split(",") if t]
+            up = pre.get("upgrade_id", "")
+            if p.get("trainings") is not None:                                # trainings chosen by hand: the preset's own upgrades, then each training's
+                own = [t for t in (pre.get("trainings") or "").split(",") if t]
+                up = up.replace(_training_up(own), "", 1) if own else up
+                up += _training_up(trs)
+            r = common + [["character", 2, ""], ["trainings", 2, ",".join(trs)]] + ([["upgrade_items", 2, pre["upgrade_items"]]] if pre.get("upgrade_items") else []) + \
+                [["script_id", 2, f"scripts/species/squads.txt#{sn}"], ["upgrade_id", 2, up], ["position", 5, [float(x), float(y), zat(x, y)]], ["base_upgrade_id", 2, up]] + tail()
+            recs.append(r)
+            mem = [h for h, k in ((e or {}).get("members") or [[sn, 1]]) for _ in range(k)]
+            th = math.radians(yaw); co, si = math.cos(th), math.sin(th)
+            rows = (len(mem) + 2) // 3
+            for j, h in enumerate(mem):
+                r_ = j // 3; inrow = min(3, len(mem) - r_ * 3)                 # rows of three across the facing, centred on the unit's point
+                lx, ly = 2.5 * ((rows - 1) / 2 - r_), 2.5 * (j % 3 - (inrow - 1) / 2)
+                mx, my = x + lx * co - ly * si, y + lx * si + ly * co
+                recs.append([["script_id", 2, f"scripts/species/humans.txt#{h}"], ["upgrade_id", 2, ""], ["position", 5, [mx, my, zat(mx, my)]],
+                             ["orientation", 7, q_(yaw)], ["spawnName", 2, stem], ["team", 2, team], ["squad_id", 0, sid]])
+        else:
+            up = pre.get("upgrade_id", "")
+            r = common + [["hull_down", 2, "true" if p.get("hull_down") else "false"], ["ammoQuantity", 1, float(p.get("ammo", 100))], ["crew", 2, p.get("crew", "")],
+                          ["fuelQuantity", 1, float(p.get("fuel", 100))], ["script_id", 2, f"scripts/species/{tb}.txt#{sn}"], ["upgrade_id", 2, up],
+                          ["position", 5, [float(x), float(y), zat(x, y)]], ["inventory", 2, pre.get("inventory", "")], ["base_upgrade_id", 2, up],
+                          ["entity_id", 0, _uid(stem, u["id"], "entity")]] + tail()
+            recs.append(r)
+    swsio.write(os.path.join(build, stem + ".units.swp"), recs)
+    src = sorted({(CAT.get(u["key"]) or {}).get("source", "game") for u in U})
+    return f"{stem}.units.swp: {len(U)} units, {len(recs)} records" + (f"; not in the unit list (kept as placed): {', '.join(sorted(set(miss)))}" if miss else "") + (f"; from {', '.join(src)}" if len(src) > 1 else "")
+def _training_up(trs):
+    """the squad upgrades a list of trainings adds (infantry_training.xml, from the catalogue's game files)"""
+    cat = units_catalogue(); T = cat.get("training_upgrades") or {}
+    return "".join(f"@scripts/species/squad_upgrades.txt#{u}" for t in trs for u in T.get(t, []))
 
 # ---------- status: what the chips show ----------
 def status(root, P):
@@ -271,6 +445,11 @@ def export_plan(root, layout, P, opts):
     Two exports (user, 26 Nov 22:22): Quick has no options and brings the map into the official editor (no game modes);
     Final makes it ready to play: game modes, the map's name and description in the game, and only on a current bake."""
     kind = opts.get("kind") or "final"
+    bare = kind == "final" and opts.get("output") == "bare"          # version 2 step 3 (📄5.2f 3i): map files only, into a folder of the user's
+    bare_dir = os.path.normpath((opts.get("bare_dir") or "").strip().strip('"')) if bare else None
+    if bare:
+        if not opts.get("bare_dir") or not os.path.isabs(bare_dir): raise ValueError("Choose the folder the map files go to.")
+        if "steamapps/workshop/" in bare_dir.lower().replace("\\", "/"): raise ValueError("That is a Steam Workshop download: Steam replaces it on every update. Choose another folder.")
     name = P.get("game_name"); tb = P.get("terrain_build"); cfg = map_config(root, P); ms = opts.get("mod_spawns") or mod_spawns(root, P)
     if not (name and tb and cfg): raise ValueError("This project is missing its terrain build or map settings (File › Map settings).")
     if not ms: raise NoModFolder("Choose the mod folder to export into.")
@@ -319,6 +498,8 @@ def export_plan(root, layout, P, opts):
             if os.path.exists(cust): U["custom_minimap"] = cust
             json.dump(U, open(ucj, "w"), indent=1)
             steps.append(["tools/layout/uprising.py", ucj, layout, out, os.path.join(DATA, "uprising"), os.path.join(DATA, "domination")])
+        if c.get("units") or c["mode"] in UP_TEMPLATES:                 # the configuration's units (Uprising writes an empty file first)
+            steps.append(lambda c=c: write_units(G, c, out, name, c["stem"]))
     def placeholder():
         if os.path.exists(os.path.join(ms, name + ".path")): return f"the mod folder already has {name}.path: kept"
         bp = os.path.join(root, "baked", name + ".path")
@@ -360,7 +541,7 @@ def export_plan(root, layout, P, opts):
         return f"configurations {', '.join(extra)}: {len(base)} map files each, with their own zones, script and settings"
     steps.append(stems)
     UPR = opts.get("uprising") or G.get("uprising") or {}
-    if kind == "final" and UPR.get("sector") and any(CF[cid]["mode"] in UP_TEMPLATES for cid in sel):
+    if kind == "final" and not bare and UPR.get("sector") and any(CF[cid]["mode"] in UP_TEMPLATES for cid in sel):
         UPR = dict(UPR, attack=[x for x in UPR.get("attack", []) if x in sel], defense=[x for x in UPR.get("defense", []) if x in sel])
         steps.append(lambda: write_global_map(ms, int(UPR["sector"]), [CF[x]["stem"] for x in UPR["attack"]], [CF[x]["stem"] for x in UPR["defense"]], bool(UPR.get("keep_stock"))))
     def minimaps_and_record():
@@ -376,6 +557,7 @@ def export_plan(root, layout, P, opts):
         P2["last_export"] = dict(build=os.path.basename(final), when=time.strftime("%Y-%m-%d %H:%M"), t=time.time(), modes=sel, mod_spawns=ms, hght=h, heights_changed=bool(prev and str(prev).startswith("v2:") and prev != h))
         P2["last_export"]["kind"] = kind; P2["mod_spawns"] = ms
         if kind == "final": P2["modes"] = sel; P2["title"] = opts["title"].strip(); P2["description"] = opts.get("description") or ""
+        if kind == "final": P2["final_output"] = "bare" if bare else "game"; P2["tdfmm"] = bool(opts.get("tdfmm"))
         _save(root, P2); msg.append(f"exported to {ms}")
         msg.append(archive_export(root, layout, P2))
         if os.path.isdir(g): shutil.rmtree(g)                          # graded heights: remade by every export
@@ -391,7 +573,23 @@ def export_plan(root, layout, P, opts):
                 c["title"] = ttl; c["description"] = d.get("description", c.get("description", ""))
             if opts.get("uprising"): G["uprising"] = opts["uprising"]
             gameplay_put(root, _P(root), G); return "\n".join(str(x) for x in out_)
-        steps.append(strres_all)
+        def tdfmm():
+            return set_tdfmm(mod_root(ms), bool(opts.get("tdfmm")))
+        def bare_copy():                                             # every ticked configuration's map files (with the bake from the mod folder) and minimaps
+            sp = os.path.join(bare_dir, "spawns"); mm = os.path.join(bare_dir, "textures", "minimaps"); os.makedirs(sp, exist_ok=True); n = 0
+            src_mm = os.path.join(os.path.dirname(ms), "textures", "minimaps")
+            for cid in sel:
+                st = CF[cid]["stem"]
+                for f in os.listdir(ms):
+                    if f.startswith(st + ".") and not f.endswith((".json", ".npy", ".png", ".bak")): shutil.copyfile(os.path.join(ms, f), os.path.join(sp, f)); n += 1
+                for v in ("", "_b", "_f"):
+                    f = os.path.join(src_mm, st + v + ".dds")
+                    if os.path.exists(f): os.makedirs(mm, exist_ok=True); shutil.copyfile(f, os.path.join(mm, st + v + ".dds")); n += 1
+            P2 = _P(root); P2["final_output"] = "bare"; P2["bare_dir"] = bare_dir; _save(root, P2)
+            return f"bare export: {n} files -> {bare_dir} (spawns, textures/minimaps)"
+        if bare: steps.append(bare_copy)
+        else:
+            steps.append(strres_all); steps.append(tdfmm)
         def ready():
             st = status(root, _P(root))["bake"]
             if st in ("baked", "carried"): return "READY: the map is baked and ready to play"
@@ -442,7 +640,10 @@ def final_defaults(root, P):
         tpl = dom_v1(G, c)["template"] if c["mode"].startswith("domination") else None
         cf.append(dict(id=c["id"], title=c.get("title") or (c.get("name") if c.get("name") not in (None, "", "Domination") else None) or P.get("title") or nice,
                        description=c.get("description") or strres_get((tpl or TEMPLATES[5]) + "_description") or ""))
-    return dict(title=P.get("title") or nice, description=P.get("description") or strres_get(TEMPLATES[5] + "_description") or "", stock_table=os.path.exists(STOCK_STRRES), configs=cf)
+    try: mw = mod_object_warnings(_layout_of(root))
+    except Exception: mw = []
+    return dict(title=P.get("title") or nice, description=P.get("description") or strres_get(TEMPLATES[5] + "_description") or "", stock_table=os.path.exists(STOCK_STRRES), configs=cf,
+                mod_warnings=mw, unit_mods=unit_sources(G))
 def write_strres(root, ms, name, title, desc):
     """upsert rows <name> and <name>_description into <mod>/localization/en/basis_en/locale/strres.xml. The game replaces the whole
     table with a mod's, so a new file starts from the stock table; an existing one (other maps of the same mod) is kept and updated."""
@@ -1206,17 +1407,18 @@ def new_from_existing(work, title, game_name, stock, biome, roads="convert"):
 # ---------- a stock map's zones as editor zones and configurations (New map › Existing map; user 28 Nov 11:16) ----------
 # stock name -> (zone type, slot key, index in that slot); "skip" = helpers the export places itself
 _ZRULES = [(r"player(\d)_spwn", "player_start", lambda m: (f"p{m[1]}", None)), (r"point_(\d+)", "capture_point", lambda m: ("points", int(m[1]) - 1)),
-    (r"point_?\d+a", "skip", None), (r"(heli|arty)\d+_\d+|all_\d+|all|temp", "skip", None),
+    (r"point_?\d+a", "skip", None), (r"heli([12])_(\d+)", "heli_point", lambda m: (f"heli{m[1]}", int(m[2]) - 1)), (r"arty([12])_(\d+)", "arty_point", lambda m: (f"arty{m[1]}", int(m[2]) - 1)),
+    (r"(heli|arty)\d+_\d+|all_\d+|all|temp", "skip", None),
     (r"point(\d+)", "capture_point", lambda m: ("points", int(m[1]) - 1)),
     (r"spawn_(\d)", "sector_start", lambda m: ("start", int(m[1]) - 1)), (r"spawn_(\d)_zone", "start_area", lambda m: ("start_area", int(m[1]) - 1)), (r"spawn_(\d)_ally", "ally_start", lambda m: ("ally", int(m[1]) - 1)),
     (r"spawn_(\d)_tech", "tech_start", lambda m: ("tech_start", int(m[1]) - 1)), (r"tech_(\d)_(\d)", "tech_point", lambda m: ("tech", (int(m[1]) - 1) * 3 + int(m[2]) - 1)),
     (r"evac_(\d)", "pullout", lambda m: ("pullout", int(m[1]) - 1)), (r"retreat_(\d)", "escape", lambda m: ("escape", int(m[1]) - 1)),
     (r"supply_(\d)_base_(\d)", "supply_base", lambda m: ("supply", (int(m[1]) - 1) * 4 + int(m[2]) - 1)), (r"concentrator_?(\d+)", "gather", lambda m: ("gather", int(m[1]) - 1)),
-    (r"patrol_?(\d+)", "patrol_stop", lambda m: ("patrol", int(m[1]) - 1)), (r"civ_(\d)", "civ_stop", lambda m: ("civ", int(m[1]) - 1)),
+    (r"patrol_?(\d+)", "patrol_stop", lambda m: ("patrol", int(m[1]) - 1)), (r"civ_(\d+)", "civ_stop", lambda m: ("civ", int(m[1]) - 1)),
     (r"civ_come", "civ_entry", lambda m: ("civ_entry", None)), (r"civ_supply", "civ_stop", lambda m: ("civ_supply", None)), (r"civ_fuel", "civ_stop", lambda m: ("civ_fuel", None)),
     (r"mar_spawn_(\d)", "marauder_entry", lambda m: ("mar_entry", int(m[1]) - 1)), (r"mar_go_(\d)_(\d)", "marauder_stop", lambda m: ("mar_stop", (int(m[1]) - 1) * 4 + int(m[2]) - 1)),
-    (r"enc_1_check", "distress_check", lambda m: ("enc_check", None)), (r"way_(\d)", "route_stop", lambda m: ("route", int(m[1]) - 1)),
-    (r"zone_(\d)", "checkpoint", lambda m: ("checkpoints", int(m[1]) - 1)), (r"ambush_(\d)", "ambush", lambda m: ("ambush", int(m[1]) - 1)),
+    (r"enc_1_check", "distress_check", lambda m: ("enc_check", None)), (r"way_(\d+)", "route_stop", lambda m: ("route", int(m[1]) - 1)),
+    (r"zone_(\d+)", "checkpoint", lambda m: ("checkpoints", int(m[1]) - 1)), (r"ambush_(\d+)", "ambush", lambda m: ("ambush", int(m[1]) - 1)),
     (r"exit", "exit", lambda m: ("exit", None)), (r"convoy_(\d)", "convoy_spot", lambda m: ("convoy", int(m[1]) - 1)),
     (r"abandon_(\d)", "abandoned", lambda m: None)]
 def _stock_mode(nm, names):

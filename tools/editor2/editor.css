@@ -91,8 +91,8 @@ a{color:#7db7ff}
 .key i{display:block;width:16px;height:10px}
 /* picker */
 #pk{display:flex;flex-direction:column;gap:6px}
-#pk .cat>summary{cursor:pointer;padding:5px 2px;border-bottom:1px solid var(--ln);font-weight:600;list-style:none}
-#pk .cat>summary::before{content:'▸ ';color:var(--mut)}#pk .cat[open]>summary::before{content:'▾ '}
+#pk .cat>summary,#uPk .cat>summary{cursor:pointer;padding:5px 2px;border-bottom:1px solid var(--ln);font-weight:600;list-style:none}
+#pk .cat>summary::before,#uPk .cat>summary::before{content:'▸ ';color:var(--mut)}#pk .cat[open]>summary::before,#uPk .cat[open]>summary::before{content:'▾ '}
 .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 8px}
 .card{min-width:0;background:#1b1e21;border:1px solid var(--ln2);border-radius:4px;cursor:pointer;display:flex;flex-direction:column}
 .card.on{border-color:var(--acc)}

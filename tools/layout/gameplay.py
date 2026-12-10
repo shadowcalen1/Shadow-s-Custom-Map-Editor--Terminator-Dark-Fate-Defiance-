@@ -1,7 +1,7 @@
 """gameplay.py <gameplay.json> <layout.json> <build dir> <stock spawns dir> <stock minimaps dir> - Domination layer (📄5.2b).
-Writes into <build dir>: <map>.zones.swp (zone records cloned from the template map's zones, re-placed), <map>.swt and <map>.set
-(byte copies of the template's: zone names are kept identical, so the template script needs no edit), and minimaps/<map>.dds,
-_b.dds, _f.dds (640x640 uncompressed, header from the template's; --custom-minimap <png>: the user's picture instead of the drawn ground). Placement of the helper zones (concentrators, heli, arty):
+Writes into <build dir>: <map>.zones.swp (zone records cloned from the template map's zones, re-placed), <map>.set (the template's) and <map>.swt
+(the template's with zone names kept, rewritten by counts.py for the number of points, helicopter route points and artillery positions), and minimaps/<map>.dds,
+_b.dds, _f.dds (640x640 uncompressed, header from the template's; --custom-minimap <png>: the user's picture instead of the drawn ground). Helicopter route and artillery positions are the editor's (heli/arty per side) or, left empty, placed here. Placement of the helper zones:
 open, flat, reachable ground picked by farthest-point sampling; the heli and arty zones of side 1 (slots 1 and 4) go in its half."""
 import sys, os, json, math, copy, shutil, struct
 import numpy as np
@@ -91,17 +91,37 @@ for i, p in enumerate(GP["points"]):
     recs.append(clone("point_1a", p["name"] + "a", x, y, radius=float(Z["attack_radius_m"])))
 # --- helpers ---
 for i, q in enumerate(fps(far_sp, 12, fixed, 8)): recs.append(clone("concentrator_1", f"concentrator_{i+1}", *q, radius=float(Z["concentrator_r"])))
+HA = {}                                                          # helicopter route and artillery positions per side: the editor's, else 5 placed here
 for side, m in (("1", s1), ("2", s2)):
-    for i, q in enumerate(fps(m & far_sp, 5, fixed, 15)): recs.append(clone("heli1_1", f"heli{side}_{i+1}", *q, radius=float(Z["heli_r"])))
+    mine = (GP.get("heli") or {}).get(side) or []
+    pts_ = [(o["xy"], o.get("r")) for o in mine] or [(q, None) for q in (fps(m & far_sp, 5, fixed, 15) or fps(m, 5, fixed, 4))]
+    for i, (q, r) in enumerate(pts_): recs.append(clone("heli1_1", f"heli{side}_{i+1}", *q, radius=float(r or Z["heli_r"])))
+    HA[f"heli{side}"] = len(pts_)
+    mine = (GP.get("arty") or {}).get(side) or []
     rear = m & (np.abs(sd) > 380)
-    for i, q in enumerate(fps(rear, 5, fixed, 10)): recs.append(clone("arty1_1", f"arty{side}_{i+1}", *q, radius=float(Z["arty_r"])))
+    pts_ = [(o["xy"], o.get("r")) for o in mine] or [(q, None) for q in (fps(rear, 5, fixed, 10) or fps(m & far_sp, 5, fixed, 10) or fps(m, 5, fixed, 4))]   # small maps have no ground 380 m back
+    for i, (q, r) in enumerate(pts_): recs.append(clone("arty1_1", f"arty{side}_{i+1}", *q, radius=float(r or Z["arty_r"])))
+    HA[f"arty{side}"] = len(pts_)
 qx, qy = (PX0 + PX1) / 2, (PY0 + PY1) / 2; w2, h2 = (PX1 - PX0) / 2, (PY1 - PY0) / 2
 for i, (x, y) in enumerate([(qx - w2 / 2, qy - h2 / 2), (qx - w2 / 2, qy + h2 / 2), (qx + w2 / 2, qy + h2 / 2), (qx + w2 / 2, qy - h2 / 2)]):
     recs.append(clone("all_1", f"all_{i+1}", x, y, size__x=float(w2), size__y=float(h2), orientation=quat(0)))
 recs.append(clone("all", "all", qx, qy, size__x=float(2 * w2), size__y=float(2 * h2), orientation=quat(0)))
 S.write(os.path.join(build, name + ".zones.swp"), recs)
 names = [S.get(r, "name") for r in recs]; say(f"zones: {len(recs)}", names)
-for ext in (".swt", ".set"): shutil.copyfile(os.path.join(stock, T + ext), os.path.join(build, name + ext))
+shutil.copyfile(os.path.join(stock, T + ".set"), os.path.join(build, name + ".set"))
+# the script: the template's, rewritten for this many points, helicopter route points and artillery positions (counts.py, 📄5.2f 3g)
+import counts
+t = open(os.path.join(stock, T + ".swt"), encoding="utf-8", errors="replace").read()
+def _n(var):
+    m = _re.search(r'<Variable name="' + var + r'" type="string" default="([^"]*)"', t); return len(m.group(1).split(",")) if m else 0
+fams = []
+if _n("all_zones") >= 2: fams.append(dict(fmt="point_{}", n=_n("all_zones"), k=len(GP["points"]), zone_only=True, score=True))
+for side in ("1", "2"):
+    if _n(f"heli{side}"): fams.append(dict(fmt=f"heli{side}_{{}}", n=_n(f"heli{side}"), k=HA[f"heli{side}"]))
+    if _n(f"arty_way{side}"): fams.append(dict(fmt=f"arty{side}_{{}}", n=_n(f"arty_way{side}"), k=HA[f"arty{side}"]))
+t, rep_ = counts.rewrite(t, fams)
+for r_ in rep_: say("script:", r_)
+open(os.path.join(build, name + ".swt"), "w", encoding="utf-8").write(t)
 json.dump({S.get(r, "name"): [round(v, 1) for v in S.get(r, "position")] for r in recs}, open(os.path.join(build, name + ".zones.json"), "w"), indent=0)
 
 # --- minimaps (minimap.py) ---

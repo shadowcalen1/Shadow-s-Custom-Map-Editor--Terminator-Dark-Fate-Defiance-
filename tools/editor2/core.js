@@ -15,7 +15,7 @@ const THUMB = t => '/thumbs/' + encodeURIComponent(t) + '.png';
 const MODES = {
   build: {name: 'Build', groups: [[['select', 'Select'], ['roads', 'Roads & paths'], ['bridges', 'Bridges'], ['lots', 'Lots & districts'], ['generate', 'Generate buildings'], ['fences', 'Fences']],
                                   [['foliage', 'Foliage'], ['water', 'Water'], ['cliffs', 'Cliffs & walls']]]},
-  gameplay: {name: 'Gameplay', groups: [[['configs', 'Configurations'], ['zones', 'Zone stamp']], [['area', 'Play area'], ['camera', 'Camera limits']]]},
+  gameplay: {name: 'Gameplay', groups: [[['configs', 'Configurations'], ['zones', 'Zone stamp'], ['units', 'Manage units']], [['area', 'Play area'], ['camera', 'Camera limits']]]},
   notes: {name: 'Notes', groups: [[['pen', 'Pen'], ['text', 'Text'], ['box', 'Box']]]},
   view: {name: 'View', groups: [[['layers', 'Layers'], ['colours', 'Colour by'], ['sat', 'Satellite images'], ['zshow', 'Show zones for']]]}};
 const LATER = new Set(['colours']);   // panels that say what is coming, map acts as Select
@@ -31,7 +31,8 @@ const S = {
   sel: [], selPt: null, stampType: null, stampYaw: 0, draw: null, drag: null, mouse: {x: 0, y: 0, wx: 0, wy: 0}, snapHint: null, alignIdx: -1,
   layers: {hill: true, sat: true, guide: false, mark: true, door: true, fol: true, prop: true, gp: true},
   SIM: null, OPEN: new Set(), pulse: null, project: '', projects: [], toolsInfo: null, job: null,
-  checks: null, GP: null, GD: null, zShow: new Set((() => { try { return JSON.parse(localStorage.getItem('zShow') || '[]'); } catch (e) { return []; } })()), zSel: null, cfgSel: null, slotPick: null, zStamp: null, zFill: null, zYaw: 0, zQ: '', zGroup: '', showCheck: 'bad'};
+  checks: null, GP: null, GD: null, zShow: new Set((() => { try { return JSON.parse(localStorage.getItem('zShow') || '[]'); } catch (e) { return []; } })()), zSel: null, cfgSel: null, slotPick: null, zStamp: null, zFill: null, zYaw: 0, zQ: '', zGroup: '', showCheck: 'bad',
+  UC: null, UCK: {}, uStamp: null, uYaw: 0, uSel: null, uQ: '', uFac: '', uCopyTo: ''};
 const isCheckNote = n => n.claude && /^C\d+/.test(String(n.text));
 const newCls = {road: 'residential', path: 'footway'};
 const undoS = [], redoS = [];
@@ -44,7 +45,7 @@ function ctool() {
   if (t === 'bridges') return 'bridge';
   if (t === 'lots') return S.lotMode === 'fill' ? 'fill' : 'lot';
   if (t === 'pen' || t === 'text' || t === 'box') return t;
-  if (t === 'configs') return 'gpcfg'; if (t === 'zones') return 'gpzone';
+  if (t === 'configs') return 'gpcfg'; if (t === 'zones') return 'gpzone'; if (t === 'units') return 'gpunit';
   if (t === 'area' || t === 'camera') return 'rect';
   if (t === 'foliage' && (S.folMode === 'area' || S.folMode === 'line')) return S.folMode === 'area' ? 'farea' : 'fline';
   if (t === 'water' && (S.watMode === 'river' || S.watMode === 'lake')) return S.watMode === 'river' ? 'wriver' : 'wlake';
@@ -183,7 +184,8 @@ const toolPanel = t => t.panel || (t.name === 'align' ? 'roads' : null);
 // zones are plain map things from the Zone stamp; a configuration is a game mode whose slots are filled with zones (or a building);
 // each configuration exports as its own file set on the same terrain (project_ops.py, gameplay.py)
 let gpTimer = null;
-async function loadGP() { try { if (!S.GD) S.GD = await getJ('/api/v2/gpdefs'); S.GP = await getJ('/api/v2/gameplay'); if (!S.cfgSel && S.GP.configs.length) S.cfgSel = S.GP.configs[0].id; } catch (e) { S.GP = null; } app.render(); app.panel(); }
+async function loadGP() { try { if (!S.GD) S.GD = await getJ('/api/v2/gpdefs'); S.GP = await getJ('/api/v2/gameplay'); if (!S.cfgSel && S.GP.configs.length) S.cfgSel = S.GP.configs[0].id;
+    if (!S.UC && S.GP.configs.some(c => (c.units || []).length)) { S.UC = {loading: true}; loadUC(); } } catch (e) { S.GP = null; } app.render(); app.panel(); }
 function gpChanged() { clearTimeout(gpTimer); gpTimer = setTimeout(async () => { try { const r = await fetch('/api/v2/gameplay', {method: 'PUT', body: JSON.stringify(S.GP)}); if (!r.ok) throw 0;
     const G = await getJ('/api/v2/gameplay'); G.configs.forEach(c => { const o = S.GP.configs.find(q => q.id === c.id); if (o) o.stem = c.stem; }); app.loadStatus && app.loadStatus(); } catch (e) { S.lastErr = 'gameplay save failed'; app.status(); } }, 500); app.panel(); app.render(); }
 const ZT = () => (S.GD && S.GD.zone_types) || {};
@@ -215,7 +217,7 @@ function slotsOf(c) { const M = GMODES()[c.mode] || {}; let out = (M.slots || []
   for (const g of M.optional || []) if (optOn(c, g)) out = out.concat(g.slots.map(s => Object.assign({group: g.label}, s)));
   return out; }
 const optOn = (c, g) => (c.opt && c.opt[g.key] != null) ? c.opt[g.key] : !!g.on;
-function slotVals(c, s) { const v = (c.slots || {})[s.key]; if (s.list) return (v || []).slice(); if (s.count) { const a = (v || []).slice(0, s.count); while (a.length < s.count) a.push(null); return a; } return [v || null]; }
+function slotVals(c, s) { const v = (c.slots || {})[s.key]; if (s.list) { const a = (v || []).slice(), m = s.list.min || 0; while (a.length < m) a.push(null); return a; } if (s.count) { const a = (v || []).slice(0, s.count); while (a.length < s.count) a.push(null); return a; } return [v || null]; }
 function setSlot(c, s, i, val) { c.slots = c.slots || {}; if (s.list || s.count) { const a = slotVals(c, s); if (i == null || i >= a.length) a.push(val); else a[i] = val; c.slots[s.key] = a; } else c.slots[s.key] = val; }
 function zUses(id) { const out = []; for (const c of (S.GP ? S.GP.configs : [])) for (const s of slotsOf(c)) slotVals(c, s).forEach((v, i) => { if (v === id) out.push({c, s, i}); }); return out; }
 function slotLabel(s, i) { return s.list || s.count ? `${s.label} ${i + 1}` : s.label; }
@@ -268,3 +270,25 @@ function rectHit(k, w) { const r = getRect(k), tol = 9 / S.cam.z, nx = Math.abs(
   if (w[0] > r[0] && w[0] < r[2] && w[1] > r[1] && w[1] < r[3]) return {move: true};
   return null; }
 function polyArea(P) { let a = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a) / 2; }
+
+// ---------- units (version 2 step 2, 📄5.2f 3h): the catalogue read from the game (units.py) and each configuration's units ----------
+// A unit: {id, key: 'tanks:Fnd_abrams', xy, yaw_deg, team, p: {preset, name, group, tags, level, behavior, ai_type, patrol_zones, trainings,
+//          crew, fuel, ammo, hull_down, passive_recharge}}; it belongs to one configuration (c.units). Facing: the model's front along yaw_deg.
+async function loadUC() { try { const d = await getJ('/api/v2/units'); S.UC = d; S.UCK = {}; (d.units || []).forEach(e => S.UCK[e.key] = e); } catch (e) { S.UC = {error: String(e)}; } app.panel(); app.render(); }
+const unitsOf = c => (c ? (c.units = c.units || []) : []);
+const uById = id => unitsOf(cfgById(S.cfgSel)).find(u => u.id === id);
+const teamCol = t => { const T_ = (S.UC && S.UC.teams || []).find(q => q.id === t); return T_ ? T_.color : '#cccccc'; };
+const uSize = e => e && e.size ? e.size : e && e.table === 'squads' ? [5, 7.5] : [5, 3];
+function uMembers(u, e) { const n = e && e.members ? e.members.reduce((a, m) => a + m[1], 0) : 1, th = rad(u.yaw_deg || 0), c = Math.cos(th), s = Math.sin(th), out = [];   // as write_units: rows of three behind the point
+  const rows = Math.ceil(n / 3);                                    // rows of three across the facing, centred on the unit's point (as write_units)
+  for (let j = 0; j < n; j++) { const r = Math.floor(j / 3), inRow = Math.min(3, n - r * 3), lx = 2.5 * ((rows - 1) / 2 - r), ly = 2.5 * (j % 3 - (inRow - 1) / 2); out.push([u.xy[0] + lx * c - ly * s, u.xy[1] + lx * s + ly * c]); } return out; }
+function uHit(w) { let best = null, bd = 1e9; for (const u of unitsOf(cfgById(S.cfgSel))) { const e = S.UCK[u.key], sz = uSize(e), r = Math.max(Math.max(sz[0], sz[1]) / 2, 8 / S.cam.z), d = dist(w, u.xy); if (d < r && d < bd) { bd = d; best = u; } } return best; }
+const UIMG = {};
+function uImg(file, col) { if (!file) return null; const k = file + '|' + (col || ''); if (UIMG[k]) return UIMG[k].ok ? UIMG[k].c : null;
+  const im = new Image(), rec = UIMG[k] = {ok: false}; im.onload = () => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    if (col) { x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); } rec.c = c; rec.ok = true; app.render(); };
+  im.src = '/api/v2/units/img?f=' + encodeURIComponent(file); return null; }
+function newUnit(key, xy, yaw) { const c = cfgById(S.cfgSel); if (!c) return null; const e = S.UCK[key] || {}, team = S.uTeam || 'player';
+  const u = {id: newId('u', unitsOf(c)), key, xy: [Math.round(xy[0] * 10) / 10, Math.round(xy[1] * 10) / 10], yaw_deg: yaw || 0, team, p: {preset: (e.presets && e.presets[0] || {}).n || ''}, src: e.source || 'game'};
+  unitsOf(c).push(u); return u; }
+function copyUnits(us, toId) { const c = cfgById(toId); if (!c) return 0; for (const u of us) { const q = JSON.parse(JSON.stringify(u)); q.id = newId('u', unitsOf(c)); unitsOf(c).push(q); } return us.length; }

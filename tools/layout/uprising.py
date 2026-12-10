@@ -3,7 +3,8 @@ Writes into <build dir>, under the configuration's own name (stem): <stem>.zones
 where the editor's zones are; helpers the user did not place are placed here), <stem>.swt (the template sector script with the
 parts switched off cut: triggers whose conditions name a cut zone or object are deactivated, actions naming one disabled),
 <stem>.sws (the map's objects + the named decals and building the script uses), an empty <stem>.units.swp and the minimaps.
-config.json: {template, stem, base, zones: [{name, xy, size | r, yaw, circle}], building: {name: [x, y]}, cut: [names]}"""
+config.json: {template, stem, base, zones: [{name, xy, size | r, yaw, circle}], building: {name: [x, y]}, cut: [names],
+counts: {gather | patrol | civ | points | ambush: n} (slots that grow; the script is rewritten for n by counts.py), gather, patrol_n, ambush_n}"""
 import sys, os, json, math, copy, re
 import numpy as np
 from scipy import ndimage as ndi
@@ -96,6 +97,12 @@ def put(nm, xy, yaw=0.0, size=None, r=None):
     if size is not None and S.get(q, "size.x") is not None: S.set_(q, "size.x", float(size[0]), 1); S.set_(q, "size.y", float(size[1]), 1)
     recs.append(q); have.add(nm)
 for z in C["zones"]: put(z["name"], z["xy"], z.get("yaw", 0), z.get("size"), z.get("r"))
+for z in C["zones"]:                                                  # capture points: letter and order by number (a copied record keeps its source's), and each one's attack zone
+    m = re.fullmatch(r"point(\d+)", z["name"])
+    if not m: continue
+    i = int(m[1]); q = next(r for r in recs if str(S.get(r, "name")) == z["name"])
+    if S.get(q, "control_name") is not None: S.set_(q, "control_name", chr(64 + i)); S.set_(q, "priority", i)
+    if f"point{i}a" not in have: put(f"point{i}a", z["xy"])
 # helpers not placed by the user: the whole play area, a holding zone, gathering zones and patrol stops around the middle
 cx, cy = (PX0 + PX1) / 2, (PY0 + PY1) / 2
 pts = [z["xy"] for z in C["zones"] if re.fullmatch(r"point\d+", z["name"])]
@@ -110,7 +117,14 @@ def ring(prefix, n, R, r):
         if nm in have or _proto(nm) is None: continue
         a = 2 * math.pi * i / n + 0.3; x = min(max(mid[0] + R * math.cos(a), CX0 + 15), CX1 - 15); y = min(max(mid[1] + R * math.sin(a), CY0 + 15), CY1 - 15); put(nm, (x, y), 0, None, r)
 ring("concentrator_", int(C.get("gather", 6)), rad_, 11)
-if C.get("patrols", True): ring("patrol_", 6, rad_ * 0.7, 8)
+if C.get("patrols", True): ring("patrol_", int(C.get("patrol_n", 6)), rad_ * 0.7, 8)
+way = sorted(((int(z["name"][4:]), z["xy"]) for z in C["zones"] if re.fullmatch(r"way_\d+", z["name"])))
+if way and _proto("ambush_1") is not None and not any(n.startswith("ambush_") for n in have):     # convoy ambush spots left to the export: beside the route
+    W = [np.array(xy, float) for _, xy in way]; na = int(C.get("ambush_n", 8))
+    for i in range(na):
+        a, b = W[i % max(1, len(W) - 1)], W[i % max(1, len(W) - 1) + 1] if len(W) > 1 else W[0] + [0, 1]
+        d = b - a; L = np.hypot(*d) or 1; sd = 35 if i % 2 else -35; q = a + d * 0.5 + np.array([-d[1], d[0]]) / L * sd
+        put(f"ambush_{i + 1}", (min(max(q[0], CX0 + 15), CX1 - 15), min(max(q[1], CY0 + 15), CY1 - 15)), 0, None, 20)
 if "enc_building" in C.get("building", {}) and "enc_1_check" not in have:
     bx, by = C["building"]["enc_building"]; put("enc_1_check", (bx, by), 0, (40, 40))
 for z in C.get("spots", []): put(z["name"], z["xy"], 0, None, z.get("r", 0.5))
@@ -167,6 +181,16 @@ say(f"objects: {len(OB)}, named: {sorted(provided)}")
 # --- script: the template's, with what is not on this map cut ---
 t = open(os.path.join(data, T + ".swt"), encoding="utf-8", errors="replace").read()
 if C.get("checkpoints"): t = convoy_script(t, int(C["checkpoints"]))
+import counts                                                         # slots that grow: the script rewritten for their count (📄5.2f 3g)
+FMT = {"gather": ("concentrator_{}", {}), "patrol": ("patrol_{}", {}), "civ": ("civ_{}", {}), "points": ("point{}", {"score": True}), "ambush": ("ambush_{}", {"zone_only": True, "cycle": True})}
+_tn = {str(S.get(r, "name")) for r in TR}; fams = []
+for key, k in (C.get("counts") or {}).items():
+    if key not in FMT: continue
+    fmt, extra = FMT[key]; rx_ = re.compile(re.escape(fmt).replace(r"\{\}", r"(\d+)") + "$")
+    n = max([int(m[1]) for m in map(rx_.match, _tn) if m] + [0])
+    if n: fams.append(dict(fmt=fmt, n=n, k=int(k), **extra))
+t, rep_ = counts.rewrite(t, fams)
+for r_ in rep_: say("script:", r_)
 miss = set(C.get("cut", [])) | {n for n in named if n not in provided}
 toks = lambda s: set(x for x in re.split(r'[,\s"=()!<>&;+#]+', s) if x)
 zone_names = {str(S.get(r, "name")) for r in TR}

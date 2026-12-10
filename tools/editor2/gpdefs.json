@@ -1,5 +1,5 @@
 {
- "doc": "Zone types and game mode slots (📄5.2f item 3b, version B). Read by the editor (ui.js) and the export (project_ops.py).",
+ "doc": "Zone types and game mode slots (📄5.2f item 3b, version B). Read by the editor (ui.js) and the export (project_ops.py). Version 2 step 1 (2 Dec): list slots take list.min/max (+ and − stop there), list.step (they add and remove that many) and list.auto (how many the export or Auto places when left empty); group heads a run of slots shown together (a side's starts); the export rewrites the script for the count (tools/layout/counts.py). list.stock: the counts the stock script has; any other count is rewritten by counts.py and shown as experimental (user, 2 Dec 22:16: not tested in the game).",
  "zone_types": {
   "plain": {
    "name": "Plain zone",
@@ -294,6 +294,28 @@
    ],
    "kind": "passive",
    "color": "#5ab0ff"
+  },
+  "heli_point": {
+   "name": "Helicopter route point",
+   "group": "Domination",
+   "does": "one side's helicopters fly between these, in order",
+   "shape": "circle",
+   "size": [
+    6
+   ],
+   "kind": "passive",
+   "color": "#7fd3ff"
+  },
+  "arty_point": {
+   "name": "Artillery position",
+   "group": "Domination",
+   "does": "one side's artillery drives between these and fires from them",
+   "shape": "circle",
+   "size": [
+    9
+   ],
+   "kind": "passive",
+   "color": "#ffb35a"
   }
  },
  "modes": {
@@ -306,33 +328,103 @@
      "key": "p1",
      "label": "Side 1 · player 1",
      "type": "player_start",
-     "does": ""
-    },
-    {
-     "key": "p2",
-     "label": "Side 2 · player 1",
-     "type": "player_start",
-     "does": ""
+     "does": "",
+     "group": "Side 1"
     },
     {
      "key": "p4",
      "label": "Side 1 · player 2",
      "type": "player_start",
-     "does": ""
+     "does": "",
+     "group": "Side 1"
+    },
+    {
+     "key": "heli1",
+     "label": "Side 1 · helicopter route",
+     "type": "heli_point",
+     "group": "Side 1",
+     "does": "its helicopters fly these in order · the export places 5 when left empty",
+     "list": {
+      "min": 1,
+      "max": 12,
+      "auto": 5,
+      "stock": [
+       5
+      ]
+     },
+     "auto": true
+    },
+    {
+     "key": "arty1",
+     "label": "Side 1 · artillery positions",
+     "type": "arty_point",
+     "group": "Side 1",
+     "does": "its artillery drives between these · the export places 5 when left empty",
+     "list": {
+      "min": 1,
+      "max": 12,
+      "auto": 5,
+      "stock": [
+       5
+      ]
+     },
+     "auto": true
+    },
+    {
+     "key": "p2",
+     "label": "Side 2 · player 1",
+     "type": "player_start",
+     "does": "",
+     "group": "Side 2"
     },
     {
      "key": "p3",
      "label": "Side 2 · player 2",
      "type": "player_start",
-     "does": ""
+     "does": "",
+     "group": "Side 2"
+    },
+    {
+     "key": "heli2",
+     "label": "Side 2 · helicopter route",
+     "type": "heli_point",
+     "group": "Side 2",
+     "does": "its helicopters fly these in order · the export places 5 when left empty",
+     "list": {
+      "min": 1,
+      "max": 12,
+      "auto": 5,
+      "stock": [
+       5
+      ]
+     },
+     "auto": true
+    },
+    {
+     "key": "arty2",
+     "label": "Side 2 · artillery positions",
+     "type": "arty_point",
+     "group": "Side 2",
+     "does": "its artillery drives between these · the export places 5 when left empty",
+     "list": {
+      "min": 1,
+      "max": 12,
+      "auto": 5,
+      "stock": [
+       5
+      ]
+     },
+     "auto": true
     },
     {
      "key": "points",
      "label": "Capture points",
      "type": "capture_point",
-     "does": "the stock scripts take 1, 5 or 9",
+     "does": "1 (the capture-and-hold script) or 2 or more, lettered A, B, C… in this order; the export writes the script for this many",
      "list": {
-      "allowed": [
+      "min": 1,
+      "max": 26,
+      "stock": [
        1,
        5,
        9
@@ -340,7 +432,7 @@
      }
     }
    ],
-   "autos": "Gathering, helicopter and artillery zones are placed by the export."
+   "autos": "Gathering zones are placed by the export."
   },
   "domination_2v2": {
    "name": "Domination 2v2",
@@ -351,40 +443,110 @@
      "key": "p1",
      "label": "Side 1 · player 1",
      "type": "player_start",
-     "does": ""
-    },
-    {
-     "key": "p2",
-     "label": "Side 2 · player 1",
-     "type": "player_start",
-     "does": ""
+     "does": "",
+     "group": "Side 1"
     },
     {
      "key": "p4",
      "label": "Side 1 · player 2",
      "type": "player_start",
-     "does": ""
+     "does": "",
+     "group": "Side 1"
+    },
+    {
+     "key": "heli1",
+     "label": "Side 1 · helicopter route",
+     "type": "heli_point",
+     "group": "Side 1",
+     "does": "its helicopters fly these in order · the export places 5 when left empty",
+     "list": {
+      "min": 1,
+      "max": 12,
+      "auto": 5,
+      "stock": [
+       5
+      ]
+     },
+     "auto": true
+    },
+    {
+     "key": "arty1",
+     "label": "Side 1 · artillery positions",
+     "type": "arty_point",
+     "group": "Side 1",
+     "does": "its artillery drives between these · the export places 5 when left empty",
+     "list": {
+      "min": 1,
+      "max": 12,
+      "auto": 5,
+      "stock": [
+       5
+      ]
+     },
+     "auto": true
+    },
+    {
+     "key": "p2",
+     "label": "Side 2 · player 1",
+     "type": "player_start",
+     "does": "",
+     "group": "Side 2"
     },
     {
      "key": "p3",
      "label": "Side 2 · player 2",
      "type": "player_start",
-     "does": ""
+     "does": "",
+     "group": "Side 2"
+    },
+    {
+     "key": "heli2",
+     "label": "Side 2 · helicopter route",
+     "type": "heli_point",
+     "group": "Side 2",
+     "does": "its helicopters fly these in order · the export places 5 when left empty",
+     "list": {
+      "min": 1,
+      "max": 12,
+      "auto": 5,
+      "stock": [
+       5
+      ]
+     },
+     "auto": true
+    },
+    {
+     "key": "arty2",
+     "label": "Side 2 · artillery positions",
+     "type": "arty_point",
+     "group": "Side 2",
+     "does": "its artillery drives between these · the export places 5 when left empty",
+     "list": {
+      "min": 1,
+      "max": 12,
+      "auto": 5,
+      "stock": [
+       5
+      ]
+     },
+     "auto": true
     },
     {
      "key": "points",
      "label": "Capture points",
      "type": "capture_point",
-     "does": "the stock 2v2 scripts take 5 or 9",
+     "does": "2 or more, lettered A, B, C… in this order; the export writes the script for this many",
      "list": {
-      "allowed": [
+      "min": 2,
+      "max": 26,
+      "stock": [
        5,
        9
       ]
      }
     }
    ],
-   "autos": "Gathering, helicopter and artillery zones are placed by the export."
+   "autos": "Gathering zones are placed by the export."
   },
   "up_capture": {
    "name": "Uprising Capture",
@@ -422,16 +584,22 @@
      "key": "escape",
      "label": "Escape points",
      "type": "escape",
-     "does": "the losers drive off the map here",
+     "does": "the losers drive off the map here · one for each start",
      "count": 4
     },
     {
      "key": "gather",
      "label": "Gathering zones",
      "type": "gather",
-     "does": "attackers gather here before moving in",
-     "count": 6,
-     "auto": true
+     "does": "attackers gather here before moving in · as many as you like (2 or more)",
+     "auto": true,
+     "list": {
+      "min": 2,
+      "auto": 6,
+      "stock": [
+       6
+      ]
+     }
     }
    ],
    "optional": [
@@ -525,9 +693,15 @@
        "key": "patrol",
        "label": "Patrol stops",
        "type": "patrol_stop",
-       "does": "",
-       "count": 6,
-       "auto": true
+       "does": "a loop some defenders drive · 2 or more",
+       "auto": true,
+       "list": {
+        "min": 2,
+        "auto": 6,
+        "stock": [
+         6
+        ]
+       }
       }
      ]
     },
@@ -547,8 +721,13 @@
        "key": "civ",
        "label": "Civilian stops",
        "type": "civ_stop",
-       "does": "a loop",
-       "count": 5
+       "does": "a loop · 2 or more",
+       "list": {
+        "min": 2,
+        "stock": [
+         5
+        ]
+       }
       },
       {
        "key": "civ_supply",
@@ -590,10 +769,13 @@
      "key": "points",
      "label": "Capture points",
      "type": "capture_point",
-     "does": "2 to 6, lettered A, B, C… in this order",
+     "does": "2 or more, lettered A, B, C… in this order; the export writes the script for this many",
      "list": {
       "min": 2,
-      "max": 6
+      "max": 26,
+      "stock": [
+       6
+      ]
      }
     },
     {
@@ -614,16 +796,22 @@
      "key": "escape",
      "label": "Escape points",
      "type": "escape",
-     "does": "the losers drive off the map here",
+     "does": "the losers drive off the map here · one for each start",
      "count": 4
     },
     {
      "key": "gather",
      "label": "Gathering zones",
      "type": "gather",
-     "does": "attackers gather here before moving in",
-     "count": 6,
-     "auto": true
+     "does": "attackers gather here before moving in · as many as you like (2 or more)",
+     "auto": true,
+     "list": {
+      "min": 2,
+      "auto": 6,
+      "stock": [
+       6
+      ]
+     }
     }
    ],
    "optional": [
@@ -717,9 +905,15 @@
        "key": "patrol",
        "label": "Patrol stops",
        "type": "patrol_stop",
-       "does": "",
-       "count": 6,
-       "auto": true
+       "does": "a loop some defenders drive · 2 or more",
+       "auto": true,
+       "list": {
+        "min": 2,
+        "auto": 6,
+        "stock": [
+         6
+        ]
+       }
       }
      ]
     },
@@ -739,8 +933,13 @@
        "key": "civ",
        "label": "Civilian stops",
        "type": "civ_stop",
-       "does": "a loop",
-       "count": 5
+       "does": "a loop · 2 or more",
+       "list": {
+        "min": 2,
+        "stock": [
+         5
+        ]
+       }
       },
       {
        "key": "civ_supply",
@@ -788,16 +987,22 @@
      "key": "escape",
      "label": "Escape points",
      "type": "escape",
-     "does": "the losers drive off the map here",
+     "does": "the losers drive off the map here · one for each start",
      "count": 4
     },
     {
      "key": "gather",
      "label": "Gathering zones",
      "type": "gather",
-     "does": "attackers gather here before moving in",
-     "count": 6,
-     "auto": true
+     "does": "attackers gather here before moving in · as many as you like (2 or more)",
+     "auto": true,
+     "list": {
+      "min": 2,
+      "auto": 6,
+      "stock": [
+       6
+      ]
+     }
     }
    ],
    "optional": [
@@ -891,9 +1096,15 @@
        "key": "patrol",
        "label": "Patrol stops",
        "type": "patrol_stop",
-       "does": "",
-       "count": 6,
-       "auto": true
+       "does": "a loop some defenders drive · 2 or more",
+       "auto": true,
+       "list": {
+        "min": 2,
+        "auto": 6,
+        "stock": [
+         6
+        ]
+       }
       }
      ]
     },
@@ -913,8 +1124,13 @@
        "key": "civ",
        "label": "Civilian stops",
        "type": "civ_stop",
-       "does": "a loop",
-       "count": 5
+       "does": "a loop · 2 or more",
+       "list": {
+        "min": 2,
+        "stock": [
+         5
+        ]
+       }
       },
       {
        "key": "civ_supply",
@@ -962,16 +1178,22 @@
      "key": "escape",
      "label": "Escape points",
      "type": "escape",
-     "does": "the losers drive off the map here",
+     "does": "the losers drive off the map here · one for each start",
      "count": 2
     },
     {
      "key": "gather",
      "label": "Gathering zones",
      "type": "gather",
-     "does": "attackers gather here before moving in",
-     "count": 6,
-     "auto": true
+     "does": "attackers gather here before moving in · as many as you like (2 or more)",
+     "auto": true,
+     "list": {
+      "min": 2,
+      "auto": 6,
+      "stock": [
+       4
+      ]
+     }
     },
     {
      "key": "convoy",
@@ -986,7 +1208,10 @@
      "type": "route_stop",
      "does": "in order; one more than the checkpoints: the convoy goes stop 1, checkpoint 1, stop 2 … to the last stop and the exit",
      "list": {
-      "min": 2
+      "min": 2,
+      "stock": [
+       6
+      ]
      }
     },
     {
@@ -995,7 +1220,10 @@
      "type": "checkpoint",
      "does": "in order; the export writes the script for this many (each before the stop of the same number)",
      "list": {
-      "min": 1
+      "min": 1,
+      "stock": [
+       5
+      ]
      }
     },
     {
@@ -1008,9 +1236,15 @@
      "key": "ambush",
      "label": "Ambush spots",
      "type": "ambush",
-     "does": "",
-     "count": 8,
-     "auto": true
+     "does": "attackers wait here · 1 or more",
+     "auto": true,
+     "list": {
+      "min": 1,
+      "auto": 8,
+      "stock": [
+       8
+      ]
+     }
     }
    ],
    "optional": [
@@ -1110,8 +1344,13 @@
        "key": "civ",
        "label": "Civilian stops",
        "type": "civ_stop",
-       "does": "a loop",
-       "count": 5
+       "does": "a loop · 2 or more",
+       "list": {
+        "min": 2,
+        "stock": [
+         5
+        ]
+       }
       },
       {
        "key": "civ_supply",
