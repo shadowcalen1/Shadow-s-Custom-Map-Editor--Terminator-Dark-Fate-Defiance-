@@ -9,18 +9,20 @@ from mods you have installed. Then export it as a mod the game loads, bake it in
 
 Two ways, from the [releases page](https://github.com/shadowcalen1/Shadow-s-Custom-Map-Editor--Terminator-Dark-Fate-Defiance-/releases/latest):
 
-- **Steam Workshop + installer** (updates come through Steam): subscribe to **TDF Map Editor** on the Steam Workshop, download
-  `TDF_Map_Editor_Installer-<version>.zip`, unzip it and double-click `install.bat`. It adds **TDF Map Editor** to your Start
-  menu and desktop; the shortcut finds the editor wherever Steam keeps it.
+- **Steam Workshop + launcher** (updates come through Steam): subscribe to **TDF Map Editor** on the Steam Workshop, download
+  `TDF_Map_Editor-Launcher_only_Steam-<version>.zip`, unzip it anywhere and double-click `Start TDF Map Editor.bat`. It installs
+  nothing: it finds the editor wherever Steam keeps it and starts it.
 - **Full download** (no Steam needed): download `TDF_Map_Editor-<version>.zip`, unzip it anywhere and double-click
-  `Start map editor.bat`. Run `install\install.bat` from inside it if you want the Start menu and desktop shortcuts.
+  `Start map editor.bat`.
+
+Nothing is installed either way. For a desktop shortcut, right-click the `.bat` file › Send to › Desktop (create shortcut).
 
 The editor opens in your web browser. Keep the black window open while you edit; closing it stops the editor. Starting it
 again while it runs only opens the page.
 
 If Windows warns about the files ("Windows protected your PC" or a blocked download), right-click the downloaded zip,
 choose **Properties**, tick **Unblock**, and unzip again. The only programs that run are Python's own (signed) `python.exe`
-and two small scripts you can read: `Start map editor.bat` and `install\launcher.ps1`.
+and small scripts you can read: `Start map editor.bat`, and in the Steam launcher `Start TDF Map Editor.bat` and `launcher.ps1`.
 
 ## Exports
 
@@ -34,6 +36,16 @@ and two small scripts you can read: `Start map editor.bat` and `install\launcher
 civilian stops, gathering zones or ambush spots than the game's own map has (marked in the editor). The editor rewrites the
 game's script for that number; this has not been tested in every combination yet.
 
+## AI assistants (MCP)
+
+The editor comes with an MCP server, so an AI assistant that supports MCP (Model Context Protocol) can work in it with you:
+open projects, read the map and its checks, set up zones, configurations and units, and export. It works through the running
+editor (starting it if needed), so you see every change live in the page. **File › Preferences › AI assistants** shows the
+command for your copy, ready to paste into any MCP client, with versions for Claude Desktop, Claude Code, and the ChatGPT
+desktop app and Codex. The editor doesn't change any assistant's settings itself.
+
+The editor's port (8780 unless another program needs it) is also in Preferences.
+
 ## Your maps
 
 Your projects, settings and caches are in **Documents\TDF Map Editor**. Updating or unsubscribing never touches them.
@@ -43,7 +55,7 @@ Exports go into a mod in the game's `mods` folder; the editor finds the game in 
 
 ## Remove it
 
-Run `uninstall.bat` from the installer (it removes the shortcuts), then unsubscribe on Steam or delete the folder. Your maps stay in
+Unsubscribe on Steam or delete the folder (and the launcher's folder, if you use it). Your maps stay in
 Documents\TDF Map Editor until you delete them.
 
 ## What's inside

@@ -361,16 +361,29 @@ async function watchJob(preId, done) { for (;;) { let j; try { j = await getJ('/
     const pre = $(preId); if (pre) { pre.textContent = qxLog.slice(-6000); pre.scrollTop = pre.scrollHeight; }
     if (j.state !== 'running') { loadStatus(); done(j.state === 'done', qxLog); break; }
     await new Promise(r => setTimeout(r, 1000)); } }
+const mcpBox = (title, text) => `<div style="margin:6px 0"><div style="font-size:12px;display:flex;align-items:center;gap:6px"><span class="grow">${esc(title)}</span><button class="btn sm" data-cp>Copy</button></div><pre style="margin:2px 0;padding:6px;background:#15181b;border:1px solid var(--ln2);border-radius:4px;font-size:11px;white-space:pre-wrap;word-break:break-all;user-select:all">${esc(text)}</pre></div>`;
 async function openPrefs() { dlgKind = 'prefs'; const pf = await req('/api/v2/prefs');
   openDlg(`<h2>Preferences</h2>
     <label style="display:flex;flex-direction:column;gap:4px">Game folder <span class="dim" style="font-weight:400">(Terminator: Dark Fate - Defiance, where it is installed)</span><span style="display:flex;gap:6px"><input class="fld" id="pfG" value="${esc(pf.game_dir || '')}" placeholder="…\\steamapps\\common\\Terminator Dark Fate - Defiance"><button class="btn" id="pfB">Browse…</button></span></label>
     <div class="mut" id="pfW">${pf.game_dir ? `${pf.how === 'found automatically' ? 'Found automatically in your Steam libraries.' : 'Set by you.'} Exports go to a new mod in <b>${esc(pf.mods_dir || pf.game_dir + '\\mods')}</b> unless a project has its own mod folder.` : '<span class="warn">Not found in your Steam libraries: choose the folder.</span>'}</div>
+    <label style="display:flex;flex-direction:column;gap:4px">Port <span class="dim" style="font-weight:400">(the editor's address is http://localhost:<i>port</i>; change it only if another program uses ${pf.default_port})</span><input class="fld" id="pfP" type="number" min="1024" max="65535" style="width:110px" value="${pf.port}"></label>
+    ${pf.port !== location.port * 1 && location.port ? `<div class="warn">The editor is running on ${esc(location.port)}: it moves to ${pf.port} the next time it starts.</div>` : ''}
+    <details><summary style="cursor:pointer;font-weight:600">AI assistants (MCP)</summary>
+      <div class="mut" style="font-size:12px;margin:4px 0">An AI assistant that supports MCP (Model Context Protocol) servers can work in the editor with you: open projects, read the map and its checks, set up zones, configurations and units, and export. It goes through the running editor (starting it if needed), so you see its changes live. Add this server to your assistant:</div>
+      ${mcpBox('Any MCP client (a local, stdio server)', `name:     ${pf.mcp.name}\ncommand:  ${pf.mcp.command}\nargs:     ${pf.mcp.args.join(' ')}`)}
+      ${mcpBox('Claude Desktop (claude_desktop_config.json, under "mcpServers")', JSON.stringify({[pf.mcp.name]: {command: pf.mcp.command, args: pf.mcp.args}}, null, 2))}
+      ${mcpBox('Claude Code (a terminal)', `claude mcp add --scope user ${pf.mcp.name} -- ${[pf.mcp.command].concat(pf.mcp.args).map(q => '"' + q + '"').join(' ')}`)}
+      ${mcpBox('ChatGPT desktop app and Codex (Settings › MCP servers › Add, STDIO; or a terminal)', `codex mcp add ${pf.mcp.name} -- ${[pf.mcp.command].concat(pf.mcp.args).map(q => '"' + q + '"').join(' ')}`)}
+      ${mcpBox('…or in ~/.codex/config.toml', `[mcp_servers.${pf.mcp.name}]\ncommand = '${pf.mcp.command}'\nargs = [${pf.mcp.args.map(q => "'" + q + "'").join(', ')}]`)}
+      <div class="dim" style="font-size:11px">These paths are this copy of the editor's. If you move it (or Steam moves its library), copy them again.</div></details>
     <div id="pfRes"></div><div class="foot">${pf.saved ? '<button class="btn" id="pfA">Find it automatically</button>' : ''}<span class="grow"></span><button class="btn" data-close>Cancel</button><button class="btn go" id="pfGo">Save</button></div>`,
     d => { d.querySelector('#pfB').onclick = async () => { const b = d.querySelector('#pfB'); b.disabled = true; b.textContent = 'Choose in the window…';
         const j = await req('/api/v2/pickfolder?' + new URLSearchParams({start: d.querySelector('#pfG').value, title: 'Choose the game folder'}), {method: 'POST'}); b.disabled = false; b.textContent = 'Browse…';
         if (j.path) d.querySelector('#pfG').value = j.path; else if (j.error) flash(j.error); };
-      const save = async g => { const r = await req('/api/v2/prefs', {method: 'PUT', body: JSON.stringify({game_dir: g})});
-        if (r.error) { d.querySelector('#pfRes').innerHTML = `<div class="err">${esc(r.error)}</div>`; return; } closeDlg(); flash(r.game_dir ? 'Game folder: ' + r.game_dir : 'Game folder not found'); };
+      d.querySelectorAll('[data-cp]').forEach(b => b.onclick = async () => { const t = b.parentElement.querySelector('pre').textContent; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch (e) { flash('Select the text and copy it'); } setTimeout(() => b.textContent = 'Copy', 1500); });
+      const save = async g => { const port = +d.querySelector('#pfP').value || pf.default_port; const r = await req('/api/v2/prefs', {method: 'PUT', body: JSON.stringify({game_dir: g, port})});
+        if (r.error) { d.querySelector('#pfRes').innerHTML = `<div class="err">${esc(r.error)}</div>`; return; } closeDlg();
+        flash((r.game_dir ? 'Game folder: ' + r.game_dir : 'Game folder not found') + (port !== pf.port ? ` · the editor moves to port ${port} the next time it starts` : '')); };
       d.querySelector('#pfGo').onclick = () => save(d.querySelector('#pfG').value.trim());
       if (d.querySelector('#pfA')) d.querySelector('#pfA').onclick = () => save(''); }); }
 // ---------- Game › Lighting: the look of a stock map (its .lighting, read from the user's game files on export) ----------

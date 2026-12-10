@@ -169,6 +169,8 @@ async function poll() { if (polling) return; polling = true; const seq = S.saveS
     if (v.layout !== S.ver && !S.dirty && !S.saving && !S.drag && !S.draw && !S.conflict && seq === S.saveSeq) await loadLayout();
     if (v.sat !== S.satVer && !S.satDirty && !(S.drag && S.drag.mode === 'sat')) await loadSats();
     if (v.markup !== S.mkVer && !(S.drag && S.drag.mode === 'mark')) await loadMk();
+    if (v.gameplay !== undefined) { if (S.gpVer === undefined) S.gpVer = v.gameplay;                  // zones, configurations, units changed by an assistant (MCP): reload them
+      else if (v.gameplay !== S.gpVer && !gpTimer && !S.gpSaving && !S.drag) { S.gpVer = v.gameplay; await loadGP(); } }
     if (S.lastErr.startsWith('server')) S.lastErr = ''; }
   catch (e) { S.lastErr = 'server not reachable: is run_editor.bat still running?'; }
   polling = false; app.status(); }
@@ -186,8 +188,9 @@ const toolPanel = t => t.panel || (t.name === 'align' ? 'roads' : null);
 let gpTimer = null;
 async function loadGP() { try { if (!S.GD) S.GD = await getJ('/api/v2/gpdefs'); S.GP = await getJ('/api/v2/gameplay'); if (!S.cfgSel && S.GP.configs.length) S.cfgSel = S.GP.configs[0].id;
     if (!S.UC && S.GP.configs.some(c => (c.units || []).length)) { S.UC = {loading: true}; loadUC(); } } catch (e) { S.GP = null; } app.render(); app.panel(); }
-function gpChanged() { clearTimeout(gpTimer); gpTimer = setTimeout(async () => { try { const r = await fetch('/api/v2/gameplay', {method: 'PUT', body: JSON.stringify(S.GP)}); if (!r.ok) throw 0;
-    const G = await getJ('/api/v2/gameplay'); G.configs.forEach(c => { const o = S.GP.configs.find(q => q.id === c.id); if (o) o.stem = c.stem; }); app.loadStatus && app.loadStatus(); } catch (e) { S.lastErr = 'gameplay save failed'; app.status(); } }, 500); app.panel(); app.render(); }
+function gpChanged() { clearTimeout(gpTimer); gpTimer = setTimeout(async () => { gpTimer = null; S.gpSaving = true; try { const r = await fetch('/api/v2/gameplay', {method: 'PUT', body: JSON.stringify(S.GP)}); if (!r.ok) throw 0;
+    try { S.gpVer = (await getJ('/api/version')).gameplay; } catch (e) {}
+    const G = await getJ('/api/v2/gameplay'); G.configs.forEach(c => { const o = S.GP.configs.find(q => q.id === c.id); if (o) o.stem = c.stem; }); app.loadStatus && app.loadStatus(); } catch (e) { S.lastErr = 'gameplay save failed'; app.status(); } S.gpSaving = false; }, 500); app.panel(); app.render(); }
 const ZT = () => (S.GD && S.GD.zone_types) || {};
 const GMODES = () => (S.GD && S.GD.modes) || {};
 const zById = id => S.GP && S.GP.zones.find(z => z.id === id);

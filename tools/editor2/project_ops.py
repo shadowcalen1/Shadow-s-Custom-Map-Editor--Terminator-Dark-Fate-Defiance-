@@ -1654,7 +1654,11 @@ def prefs_get():
     if not is_game_dir(g):
         g = find_game(); how = "found automatically" if g else "not found"
     mods = os.path.join(g, "mods") if g else None
-    return dict(game_dir=g, mods_dir=mods if mods and os.path.isdir(mods) else None, how=how, saved=P.get("game_dir"))
+    py = sys.executable
+    if os.path.basename(py).lower() == "pythonw.exe": py = os.path.join(os.path.dirname(py), "python.exe")
+    return dict(game_dir=g, mods_dir=mods if mods and os.path.isdir(mods) else None, how=how, saved=P.get("game_dir"),
+                port=paths.port(), default_port=paths.DEFAULT_PORT,
+                mcp=dict(name="tdf-map-editor", command=py, args=[os.path.join(MB, "tools", "mcp", "editor_mcp.py")]))   # any MCP client (user, 10 Dec 15:24: not tied to one)
 # ---------- Game › Lighting (📄5.2f): the look of a stock map, read from the user's own game files ----------
 def _gamepak():
     d = os.path.dirname(os.path.abspath(__file__))
@@ -1721,7 +1725,14 @@ def prefs_put(body):
     P = {}
     try: P = json.load(open(PREFS, encoding="utf-8"))
     except Exception: pass
-    if g: P["game_dir"] = os.path.normpath(g)
-    else: P.pop("game_dir", None)
+    if "game_dir" in body:
+        if g: P["game_dir"] = os.path.normpath(g)
+        else: P.pop("game_dir", None)
+    if "port" in body:
+        try: v = int(body.get("port") or paths.DEFAULT_PORT)
+        except (TypeError, ValueError): raise ValueError("The port is a number from 1024 to 65535.")
+        if not 1024 <= v <= 65535: raise ValueError("The port is a number from 1024 to 65535.")
+        if v == paths.DEFAULT_PORT: P.pop("port", None)
+        else: P["port"] = v
     json.dump(P, open(PREFS, "w", encoding="utf-8"), indent=1)
     return prefs_get()

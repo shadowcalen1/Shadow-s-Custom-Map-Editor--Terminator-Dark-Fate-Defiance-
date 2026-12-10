@@ -3,5 +3,5 @@
  "version": "2.0.0",
  "game_app_id": 1839950,
  "start": "Start map editor.bat",
- "note": "Marks a folder as the map editor, so the launcher (install/launcher.ps1) can find it wherever Steam keeps it."
+ "note": "Marks a folder as the map editor, so the Steam launcher (launcher.ps1) can find it wherever Steam keeps it."
 }

@@ -17,8 +17,10 @@ Writes are atomic (temp file + replace), so Claude can edit the same files from 
 import http.server, socketserver, json, os, sys, argparse, threading, urllib.parse, mimetypes, webbrowser
 mimetypes.add_type("image/webp", ".webp")
 ap = argparse.ArgumentParser(); here = os.path.dirname(os.path.abspath(__file__))
-ap.add_argument("--map", default=None); ap.add_argument("--port", type=int, default=8780)   # --map: a map folder; default: the last project loaded (editor_last.json), else the first found
+ap.add_argument("--map", default=None); ap.add_argument("--port", type=int, default=None)   # --port: default Preferences' port (paths.port(), 8780)   # --map: a map folder; default: the last project loaded (editor_last.json), else the first found
 ap.add_argument("--no-browser", action="store_true"); ap.add_argument("--v2", action="store_true"); a = ap.parse_args()   # --v2: open the new editor
+ED2 = os.path.abspath(os.path.join(here, "..", "editor2")); sys.path.insert(0, ED2); sys.dont_write_bytecode = True; import paths; sys.dont_write_bytecode = False
+if a.port is None: a.port = paths.port()
 import socket as _sk                                                   # already running (a second start, the launcher): open the page and stop
 try:
     with _sk.create_connection(("127.0.0.1", a.port), timeout=0.5): pass
@@ -45,6 +47,7 @@ def set_project(folder):
     ROOT = os.path.abspath(folder); ED = os.path.join(ROOT, "editor")
     LAYOUT = ([f for f in sorted(glob.glob(os.path.join(ROOT, "*_layout.json"))) if os.path.basename(f).count(".") == 1] or [os.path.join(ROOT, "la_layout.json")])[0]
     FILES = dict(layout=LAYOUT, sat=os.path.join(ED, "sat.json"), markup=os.path.join(ROOT, "markup.json"))
+    gp = glob.glob(os.path.join(ROOT, "*_gameplay.json")); FILES["gameplay"] = gp[0] if gp else os.path.join(ROOT, "_none_gameplay.json")   # stamped only: the page reloads it when an agent changed it (MCP)
     try: json.dump({"project": os.path.basename(ROOT)}, open(LAST, "w"))
     except Exception: pass
 _start = a.map
@@ -123,7 +126,10 @@ class H(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         if v2(self, "GET"): return
         u = urllib.parse.urlparse(self.path); p = u.path
-        if p == "/api/version": return self.send(200, {k: stamp(v) for k, v in FILES.items()})
+        if p == "/api/version":
+            gp = glob.glob(os.path.join(ROOT, "*_gameplay.json"))
+            if gp: FILES["gameplay"] = gp[0]
+            return self.send(200, dict({k: stamp(v) for k, v in FILES.items()}, port=a.port, project=os.path.basename(ROOT)))
         if p == "/api/tools":
             T = tools(); need = sorted({m for t in T.get("tools", []) for m in t.get("needs", [])})
             return self.send(200, {"tools": T.get("tools", []), "missing": missing_packages(need) if need else [], "layout": os.path.basename(LAYOUT)})

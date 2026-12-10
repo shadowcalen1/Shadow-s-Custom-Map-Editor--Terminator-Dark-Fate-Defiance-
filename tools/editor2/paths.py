@@ -4,7 +4,7 @@ The program folder (MapBuild: tools/, tools/data/) may be a Steam Workshop downl
 replace it on an update, so nothing the user makes is written there. The user's files go to Documents\\TDF Map Editor:
   projects\\         one folder per map project
   cache\\            stock maps unpacked from the game's archives, the stock lighting list
-  settings.json     Preferences (the game folder)
+  settings.json     Preferences (the game folder, the port)
   last_project.json the project opened last
 The development checkout (MapBuild with catalogue\\ and work\\) keeps its old places, so nothing moves there.
 TDF_MAPEDITOR_HOME overrides the user folder (tests, or a portable copy on a USB stick)."""
@@ -47,6 +47,16 @@ else:
 for _d in (WORK, CACHE):
     try: os.makedirs(_d, exist_ok=True)
     except OSError: pass
+
+DEFAULT_PORT = 8780
+def port():
+    """the port the editor runs on: Preferences (settings.json "port"), else 8780. The editor, the Steam launcher and the MCP
+    server all read it here, so they agree (user, 10 Dec 15:19)"""
+    try:
+        import json
+        v = int(json.load(open(PREFS, encoding="utf-8")).get("port") or DEFAULT_PORT)
+        return v if 1024 <= v <= 65535 else DEFAULT_PORT
+    except Exception: return DEFAULT_PORT
 
 def rel(p):
     """a path for a map config: relative to the program folder when inside it (the tools join it to MapBuild), else absolute
