@@ -16,6 +16,7 @@ const MODES = {
   build: {name: 'Build', groups: [[['select', 'Select'], ['roads', 'Roads & paths'], ['bridges', 'Bridges'], ['lots', 'Lots & districts'], ['generate', 'Generate buildings'], ['fences', 'Fences']],
                                   [['foliage', 'Foliage'], ['water', 'Water'], ['cliffs', 'Cliffs & walls']]]},
   gameplay: {name: 'Gameplay', groups: [[['configs', 'Configurations'], ['zones', 'Zone stamp'], ['units', 'Manage units']], [['area', 'Play area'], ['camera', 'Camera limits']]]},
+  script: {name: 'Script', groups: [[['triggers', 'Triggers'], ['messages', 'Messages']]]},
   notes: {name: 'Notes', groups: [[['pen', 'Pen'], ['text', 'Text'], ['box', 'Box']]]},
   view: {name: 'View', groups: [[['layers', 'Layers'], ['colours', 'Colour by'], ['sat', 'Satellite images'], ['zshow', 'Show zones for']]]}};
 const LATER = new Set(['colours']);   // panels that say what is coming, map acts as Select
@@ -139,8 +140,8 @@ function selectSameType() { if (!S.sel.length) return; const o = objOf(S.sel[0])
 
 // ---------- undo ----------
 function snap_() { undoS.push(JSON.stringify(S.L)); if (undoS.length > 200) undoS.shift(); redoS.length = 0; markDirty(); }
-function doUndo() { if (!undoS.length) return; redoS.push(JSON.stringify(S.L)); S.L = JSON.parse(undoS.pop()); S.sel = []; S.selPt = null; markDirty(); app.panel(); app.render(); }
-function doRedo() { if (!redoS.length) return; undoS.push(JSON.stringify(S.L)); S.L = JSON.parse(redoS.pop()); S.sel = []; S.selPt = null; markDirty(); app.panel(); app.render(); }
+function doUndo() { if (S.mode === 'script' && window.scUndo) { scUndo(false); return; } if (!undoS.length) return; redoS.push(JSON.stringify(S.L)); S.L = JSON.parse(undoS.pop()); S.sel = []; S.selPt = null; markDirty(); app.panel(); app.render(); }
+function doRedo() { if (S.mode === 'script' && window.scUndo) { scUndo(true); return; } if (!redoS.length) return; undoS.push(JSON.stringify(S.L)); S.L = JSON.parse(redoS.pop()); S.sel = []; S.selPt = null; markDirty(); app.panel(); app.render(); }
 
 // ---------- server link: load, autosave, live reload, conflicts ----------
 async function getJ(u) { const r = await fetch(u, {cache: 'no-store'}); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }
@@ -259,7 +260,11 @@ function setRect(k, r) { const N = D.map.size, q = r.map(v => Math.round(v));
   q[0] = Math.max(0, Math.min(q[0], N - 32)); q[1] = Math.max(0, Math.min(q[1], N - 32)); q[2] = Math.min(N, Math.max(q[2], q[0] + 32)); q[3] = Math.min(N, Math.max(q[3], q[1] + 32));
   if (k === 'play' && !S.L.camera) S.L.camera = camRect();          // the camera stays where it is when the play area moves
   S.L[k] = q; }
+// the official editor bakes the path map over the play area; the game's bake is unstable above 1,670 m (developers via the user, 11 Dec; 📄2b)
+const BAKE_MAX = 1670;
+function playTooBig() { const p = playRect(); return p[2] - p[0] > BAKE_MAX || p[3] - p[1] > BAKE_MAX; }
 function rectIssues() { const p = playRect(), c = camRect(), N = D.map.size, out = [];
+  if (p[2] - p[0] > BAKE_MAX || p[3] - p[1] > BAKE_MAX) out.push(`The play area is ${Math.round(p[2] - p[0])} × ${Math.round(p[3] - p[1])} m: the game's path bake is unreliable above ${BAKE_MAX.toLocaleString()} m on a side (the developers, Dec 2026). Keep each side at ${BAKE_MAX.toLocaleString()} m or less.`);
   if (c[0] < p[0] || c[1] < p[1] || c[2] > p[2] || c[3] > p[3]) out.push('The camera limits reach outside the play area: units outside the play area cannot be reached.');
   if (Math.min(p[0], p[1], N - p[2], N - p[3]) < 16) out.push('The play area is within 16 m of the map edge: stock maps keep a wide border outside it.');
   if (S.GP) { const inC = xy => xy[0] >= c[0] && xy[0] <= c[2] && xy[1] >= c[1] && xy[1] <= c[3];

@@ -82,13 +82,14 @@ def import_heightmap(root, ed, data, name, lo, hi):
         top = 65535.0 if (A.max() > 255 or mode.startswith("I")) else 255.0
         if lo is None or hi is None: return {"error": "Say what black and white mean in metres (this image does not store metres)."}
         Z = lo + A / top * (hi - lo)
-    if Z.shape[0] != Z.shape[1]: return {"error": f"The image is {Z.shape[1]} x {Z.shape[0]}: it must be square."}
     note = ""
+    if Z.shape[0] != Z.shape[1]:                                       # not square: its centred square (13 Dec)
+        import project_ops; h0, w0 = Z.shape; Z = project_ops.square_crop(Z); A = Z; note = f"cropped from {w0} x {h0} to its centred {Z.shape[0]} x {Z.shape[0]}; "
     if Z.shape[0] != N:
         from scipy import ndimage
         Z = ndimage.zoom(Z, (N - 1) / (Z.shape[0] - 1), order=1)[:N, :N]
         if Z.shape[0] < N: Z = np.pad(Z, ((0, N - Z.shape[0]), (0, N - Z.shape[1])), mode="edge")
-        note = f"resized from {A.shape[0]} to {N} samples; "
+        note += f"resized from {A.shape[0]} to {N} samples; "
     Z = Z[::-1]                                                          # back to row 0 = south
     if Z.min() < 0: return {"error": f"The lowest point would be {Z.min():.1f} m: heights must be 0 m or more. Raise 'black is'."}
     r = import_heights_array(root, ed, Z, name); r["note"] = (note + r.get("note", "")).strip("; "); return r
@@ -186,11 +187,18 @@ def handle(h, method, u, ctx):
             return h.send(200, json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else [])
         if p == "/minimap" and method == "GET":
             if "v" not in q and "custom" not in q: return h.send(200, O.minimap_info(root, P))
-            try: fp = O.minimap_file(root, P, {"m": "", "b": "_b", "f": "_f"}.get(q.get("v", "m"), "?"), bool(q.get("custom")))
+            try: fp = O.minimap_file(root, P, {"m": "", "b": "_b", "f": "_f", "w": "_workshop"}.get(q.get("v", "m"), "?"), bool(q.get("custom")), bool(q.get("preview")))
             except ValueError as e: return h.send(400, {"error": str(e)})
             if not os.path.exists(fp): return h.send(404, {"error": "no minimap yet"})
-            data = open(fp, "rb").read(); h.send_response(200); h.send_header("Content-Type", "image/png"); h.send_header("Content-Length", str(len(data)))
+            data = open(fp, "rb").read(); h.send_response(200); h.send_header("Content-Type", "image/jpeg" if fp.endswith(".jpg") else "image/png"); h.send_header("Content-Length", str(len(data)))
             h.send_header("Cache-Control", "no-store"); h.end_headers(); h.wfile.write(data); return
+        if p == "/workshop_picture" and method == "GET": return h.send(200, O.workshop_info(root, P))
+        if p == "/workshop_picture" and method == "POST":               # Game › Workshop picture (13 Dec)
+            try: return h.send(200, O.workshop_picture(root, P, lay, json.loads(h.body() or b"{}"), q.get("config")))
+            except ValueError as e: return h.send(400, {"error": str(e)})
+        if p == "/minimap_draw" and method == "POST":                   # Game › Minimap › Draw now (13 Dec)
+            try: return h.send(200, O.minimap_draw(root, P, lay, q.get("config"), None if "edge" not in q else q.get("edge") == "1"))
+            except ValueError as e: return h.send(400, {"error": str(e)})
         if p == "/minimap_custom" and method in ("POST", "DELETE"):
             try: return h.send(200, O.minimap_custom_put(root, h.body() if method == "POST" else b""))
             except ValueError as e: return h.send(400, {"error": str(e)})
@@ -282,6 +290,78 @@ def handle(h, method, u, ctx):
         if p == "/uprising_sectors" and method == "GET": return h.send(200, O.uprising_sectors())
         if p == "/gameplay" and method == "GET": return h.send(200, O.gameplay_get(root, P))
         if p == "/gameplay" and method == "PUT": return h.send(200, {"ok": True, "file": O.gameplay_put(root, P, json.loads(h.body() or b"{}"))})
+        if p.startswith("/script"):                                    # Custom configurations' scripts (📄5.2g §6, script_ops.py)
+            import script_ops as SO
+            G = O.gameplay_get(root, P); c = next((x for x in G.get("configs", []) if x["id"] == q.get("config")), None)
+            if p == "/script/catalogue" and method == "GET": return h.send(200, SO.catalogue() or {"missing": True, "game_dir": O.prefs_get().get("game_dir")})
+            if p == "/script/catalogue/build" and method == "POST":
+                try: steps = SO.catalogue_build_steps(O.prefs_get().get("game_dir"))
+                except ValueError as e: return h.send(400, {"error": str(e)})
+                if not ctx["run_steps"]("script catalogue", steps): return h.send(409, {"error": "another tool is still running"})
+                return h.send(200, {"ok": True})
+            if p == "/script/stock_text" and method == "GET":             # the game's text for keys a script uses (Messages menu, read-only)
+                cc = next((x for x in G.get("configs", []) if x["id"] == q.get("config")), None) or {}
+                gd = O.prefs_get().get("game_dir")
+                if not gd: return h.send(400, {"error": "the game folder is not set (File › Preferences)"})
+                if q.get("used") and cc:                                      # every key the script names, less the map's own
+                    U = SO.used_text_keys(SO.script_get(root, P, cc), (SO.catalogue() or {}).get("entries", {})); MS = SO.messages_get(root, P)
+                    own = {m["key"] for k in ("messages", "objectives", "dialogs") for m in MS.get(k, [])}
+                    keys = sorted({k for v in U.values() for k in v} - own)
+                else: keys = [k for k in q.get("keys", "").split(",") if k][:400]
+                T = SO.stock_text(gd, cc.get("plays_as") or "uprising", O.stock_origin(root, P)[1], keys)
+                return h.send(200, {"text": T, "missing": [k for k in keys if k not in T]})
+            if p == "/script/find" and method == "GET":                   # the game's actions and conditions as signatures (for AI assistants)
+                from script import text as TX
+                cat = SO.catalogue()
+                if not cat: return h.send(400, {"error": "the script catalogue is not made yet (Gameplay › Configurations › Custom, or POST /script/catalogue/build)"})
+                if q.get("name"): return h.send(200, {"text": "\n\n".join(TX.entry(cat["entries"], x.strip()) for x in q["name"].split(",") if x.strip())})
+                return h.send(200, {"text": TX.find(cat["entries"], q.get("q", ""), q.get("sort"), int(q.get("limit", 40)), q.get("category"))})
+            if p == "/script/messages" and method == "GET": return h.send(200, SO.messages_get(root, P))
+            if p == "/script/messages" and method == "PUT": return h.send(200, SO.messages_put(root, P, json.loads(h.body() or b"{}")))
+            if p == "/script/audio" and method == "POST":               # a message line's .wav, kept in the project (audio/); converted at export
+                import re as _re, io, wave
+                nm = _re.sub(r"[^A-Za-z0-9_$-]+", "_", q.get("name", "line"))[:80] or "line"; data = h.body() or b""
+                try: wave.open(io.BytesIO(data), "rb").getnframes()
+                except Exception: return h.send(400, {"error": "That is not a .wav file the editor can read (PCM .wav)"})
+                d = os.path.join(root, "audio"); os.makedirs(d, exist_ok=True); open(os.path.join(d, nm + ".wav"), "wb").write(data)
+                return h.send(200, {"ok": True, "path": "audio/" + nm + ".wav"})
+            if not c or c.get("mode") != "custom": return h.send(400, {"error": "no Custom configuration " + str(q.get("config"))})
+            if p == "/script/version" and method == "GET": return h.send(200, {"version": SO.script_version(root, P, c)})
+            if p == "/script" and method == "GET": M_ = SO.script_get(root, P, c); M_["_version"] = SO.script_version(root, P, c); return h.send(200, M_)
+            if p == "/script" and method == "PUT" and q.get("base") and q["base"] != SO.script_version(root, P, c):   # changed since the page read it (an assistant): not overwritten
+                return h.send(409, {"error": "the script was changed elsewhere since this page read it", "version": SO.script_version(root, P, c)})
+            if p == "/script/text" and method == "GET":                   # for AI assistants (MCP): compact text with ids (script/text.py)
+                from script import text as TX
+                M_ = SO.script_get(root, P, c)
+                if q.get("trigger"):
+                    ids = [x.strip() for x in q["trigger"].split(",") if x.strip()]; byname = {t["name"]: t["id"] for t in M_["triggers"]}
+                    return h.send(200, {"text": "\n\n".join(TX.trigger(M_, byname.get(x, x), int(q.get("max_lines", 150))) for x in ids), "version": SO.script_version(root, P, c)})
+                return h.send(200, {"text": TX.outline(M_, SO.check(root, P, c, G), q.get("q"), int(q.get("offset", 0)), int(q.get("limit", 200)), c.get("plays_as")), "version": SO.script_version(root, P, c)})
+            if p == "/script/ops" and method == "POST":                   # edits as operations (script/edit.py), saved once, checked
+                from script import edit as ED, text as TX
+                body = json.loads(h.body() or b"{}"); M_ = SO.script_get(root, P, c); cat = SO.catalogue() or {"entries": {}}
+                if body.get("base") and body["base"] != SO.script_version(root, P, c): return h.send(409, {"error": "the script changed since you read it: read it again", "version": SO.script_version(root, P, c)})
+                try: r = ED.apply(M_, body.get("ops") or [], cat.get("entries"))
+                except ValueError as e: return h.send(400, {"error": str(e)})
+                if body.get("dry_run"): return h.send(200, dict(r, dry_run=True))
+                SO.script_put(root, P, c, M_); pr = SO.check(root, P, c, G); tch = set(r["touched"])
+                return h.send(200, dict(r, ok=True, version=SO.script_version(root, P, c), errors=[x for x in pr if x["level"] == "error"][:20],
+                                        notes=[x for x in pr if x["level"] != "error" and x.get("trigger") in tch][:20],
+                                        text="\n\n".join(TX.trigger(M_, t, 40) for t in r["shown"][:3]) if body.get("show", True) else ""))
+            if p == "/script" and method == "PUT": return h.send(200, {"ok": True, "problems": SO.script_check.check(SO.script_put(root, P, c, json.loads(h.body() or b"{}")), SO.catalogue() or {"entries": {}}, SO.zone_lists(root, P, G, c)), "version": SO.script_version(root, P, c)})
+            if p == "/script/check" and method == "GET": return h.send(200, {"problems": SO.check(root, P, c, G)})
+            if p == "/script/info" and method == "GET":
+                M = SO.script_get(root, P, c); pr = SO.check(root, P, c, G)
+                return h.send(200, {"triggers": len(M["triggers"]), "errors": sum(x["level"] == "error" for x in pr), "notes": sum(x["level"] == "note" for x in pr),
+                                    "first": [x["text"] for x in pr if x["level"] == "error"][:3], "has_stock": os.path.exists(SO.stock_script_path(root, P)), "stock": dict(zip(("name", "source"), O.stock_origin(root, P))),
+                                    "catalogue": SO.catalogue() is not None, "zones": sorted(SO.zone_names(G).values()), "zone_map": SO.zone_names(G)})
+            if p == "/script/reset" and method == "POST":           # start again: the old script is kept in editor_saves
+                f = SO.script_path(root, P, c["id"])
+                if os.path.exists(f):
+                    bk = os.path.join(root, "editor_saves"); os.makedirs(bk, exist_ok=True); os.replace(f, os.path.join(bk, os.path.basename(f)[:-5] + "_before_" + time.strftime("%Y%m%d_%H%M%S") + ".json"))
+                c["start_from"] = q.get("start_from") or c.get("start_from") or "blank"; O.gameplay_put(root, P, G)
+                M = SO.script_get(root, P, c); return h.send(200, {"ok": True, "triggers": len(M["triggers"])})
+            return h.send(404, {"error": f"no {method} {u.path}"})
         if p == "/import" and method == "POST":
             req = json.loads(h.body() or b"{}"); return h.send(200, O.import_apply(root, lay, ed, P, req.get("parts", [])))
         return h.send(404, {"error": f"no {method} {u.path}"})

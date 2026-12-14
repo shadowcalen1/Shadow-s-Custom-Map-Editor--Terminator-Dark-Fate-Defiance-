@@ -1367,6 +1367,13 @@
      ]
     }
    ]
+  },
+  "custom": {
+   "name": "Custom",
+   "family": "custom",
+   "export": true,
+   "slots": [],
+   "doc": "its own script (Script mode); every zone of the map exports under its own name; Plays as an Uprising sector battle or a Skirmish (📄5.2g §6)"
   }
  }
 }

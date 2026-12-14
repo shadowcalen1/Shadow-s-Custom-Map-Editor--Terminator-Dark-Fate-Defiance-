@@ -21,10 +21,11 @@ function chrome() {
   $('tools').querySelectorAll('button').forEach(b => b.onclick = () => setTool(b.dataset.tool));
   $('row2extra').innerHTML = S.mode === 'notes' ? COLORS.map(c => `<button class="dot${c === S.mkColor ? ' on' : ''}" style="background:${c}" data-c="${c}" aria-label="note colour"></button>`).join('') : '';
   $('row2extra').querySelectorAll('.dot').forEach(b => b.onclick = () => { S.mkColor = b.dataset.c; if (!['pen', 'text', 'box'].includes(S.tool)) setTool('pen'); chrome(); });
-  $('row2right').innerHTML = S.mode === 'build' ? `<span class="tsep"></span><button class="tog" id="tAxes" title="Move arrows follow the world or the object (X)">Axes: ${S.axesObj ? 'object' : 'world'}<span class="k">X</span></button>
+  $('row2right').innerHTML = S.mode === 'script' ? (app.scriptRow2 ? app.scriptRow2() : '') : S.mode === 'build' ? `<span class="tsep"></span><button class="tog" id="tAxes" title="Move arrows follow the world or the object (X)">Axes: ${S.axesObj ? 'object' : 'world'}<span class="k">X</span></button>
     <button class="tog${S.alignOn ? ' on' : ''}" id="tAlign" title="Quick align (Q): points snap to roads and lots, objects face the nearest road, turns snap to road directions">Quick align<span class="k">Q</span></button>
     <button class="tog${S.gridOn ? ' on' : ''}" id="tGrid" title="Snap to grid (G): positions round to the grid size, turns to the angle step">Grid<span class="k">G</span></button>
     <span class="gridset${S.gridOn ? '' : ' off'}" title="Grid size and angle step"><input id="gM" type="number" min="0.1" step="0.5" value="${S.gridM}" aria-label="grid size in metres"> m <input id="gD" type="number" min="1" max="90" step="1" value="${S.gridDeg}" aria-label="angle step in degrees"> °</span>` : '';
+  if (S.mode === 'script' && app.scriptRow2Wire) app.scriptRow2Wire();
   if ($('tAxes')) { $('tAxes').onclick = () => { S.axesObj = !S.axesObj; chrome(); render(); }; $('tAlign').onclick = () => { S.alignOn = !S.alignOn; chrome(); render(); }; $('tGrid').onclick = () => { S.gridOn = !S.gridOn; chrome(); render(); };
     $('gM').onchange = e => { const v = +e.target.value; if (v > 0) { S.gridM = v; S.gridOn = true; } chrome(); render(); }; $('gD').onchange = e => { const v = +e.target.value; if (v >= 1 && v <= 90) { S.gridDeg = v; S.gridOn = true; } chrome(); render(); }; }
   const st = steps(), todo = st.list.filter(s => s.state === 'todo'), nw = st.warn.length;
@@ -47,6 +48,7 @@ function steps() { const c = S.checks || {}, list = [
     {txt: 'Bake in the official editor and import the bake', short: 'Bake', state: S.status && ['baked', 'carried'].includes(S.status.bake) ? 'done' : 'todo', info: S.status && ['baked', 'carried'].includes(S.status.bake) ? 'baked' : S.status && S.status.bake === 'stale' ? 'bake again: the terrain changed' : 'see the Not baked notice', act: 'bake'},
     {txt: 'Final export, ready to play', short: 'Final', state: S.status && S.status.last_export && S.status.last_export.kind === 'final' && ['baked', 'carried'].includes(S.status.bake) ? 'done' : 'todo', info: S.status && S.status.last_export && S.status.last_export.kind === 'final' ? 'last ' + S.status.last_export.when : 'File › Final export', act: 'final'}];
   const warn = []; if (c.over && c.over.length) warn.push({txt: `${c.over.length} building${c.over.length > 1 ? 's' : ''} stand${c.over.length > 1 ? '' : 's'} on a road`, act: 'over'});
+  if (playTooBig()) { const p = playRect(); warn.push({txt: `The play area (${Math.round(p[2] - p[0])} × ${Math.round(p[3] - p[1])} m) is over ${BAKE_MAX.toLocaleString()} m on a side: the path bake may fail`, act: 'play'}); }
   warn.push({txt: 'Run the full check (steep roads, uneven ground, overlaps, short road ends…)', act: 'check', soft: true});
   const cb = S.MK.notes.filter(n => isCheckNote(n) && n.sev === 'bad').length; if (cb) warn.push({txt: `The check found ${cb} problem${cb > 1 ? 's' : ''}`, act: 'notes'});
   const nn = S.MK.notes.filter(n => !isCheckNote(n)).length; if (nn) warn.push({txt: `${nn} note${nn > 1 ? 's' : ''} on the map`, act: 'notes', soft: true});
@@ -61,6 +63,7 @@ function openChecklist(refresh) { const st = steps(), p = $('pop');
   p.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const s = st.list[+b.dataset.i]; closePop(); if (s.act === 'export') quickExport(); else if (s.act === 'final') openFinal(); else if (s.act === 'bake') { if (S.status && S.status.bake === 'baked') return; if ($('chipBake')) openBakePop(); else openImport(); } else setMode(s.go[0], s.go[1]); });
   p.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const w = st.allWarn[+b.dataset.w]; closePop();
     if (w.act === 'over') { const ids = S.checks.over; setMode('build', 'select'); setSel(ids.map(id => ({k: 'b', id}))); const b0 = S.L.buildings.find(o => o.id === ids[0]); if (b0) goTo(b0.x, b0.y, 2); flash(`${ids.length} selected: each one overlaps a road. Move them (arrows or drag) or delete them.`); }
+    if (w.act === 'play') setMode('gameplay', 'area');
     if (w.act === 'notes') setMode('notes', 'pen'); if (w.act === 'check') runBuildTool('check'); });
   if (!refresh) { const r = $('chipCheck').getBoundingClientRect(); p.style.top = (r.bottom + 6) + 'px'; p.style.left = Math.max(8, r.right - 390) + 'px'; p.hidden = false; $('chipCheck').setAttribute('aria-expanded', 'true'); } }
 function openBakePop() { const p = $('pop'), bk = S.status.bake;
@@ -73,7 +76,9 @@ app.chrome = chrome;
 
 function setMode(m, tool) { S.mode = m; setTool(tool || MODES[m].groups[0][0][0]); }
 function setTool(t) { if (MODEOF[t] && MODEOF[t] !== S.mode) S.mode = MODEOF[t]; if (t !== 'sat') S.alignIdx = -1; if (LATER.has(t) || ['roads', 'bridges', 'lots', 'pen', 'text', 'box', 'sat', 'layers'].includes(t)) S.stampType = null;
-  S.tool = t; S.draw = null; S.snapHint = null; cv.style.cursor = t === 'pen' || t === 'box' ? 'cell' : t === 'text' ? 'text' : 'crosshair'; closeMenus(); chrome(); panel(); render(); status(); }
+  const wasScript = MODEOF[S.tool] === 'script';
+  S.tool = t; S.draw = null; S.snapHint = null;
+  if (S.mode === 'script') { if (!wasScript && app.scriptEnter) app.scriptEnter(); else if (app.scriptTool) app.scriptTool(t); } else if (wasScript && app.scriptLeave) app.scriptLeave(); cv.style.cursor = t === 'pen' || t === 'box' ? 'cell' : t === 'text' ? 'text' : 'crosshair'; closeMenus(); chrome(); panel(); render(); status(); }
 app.setTool = setTool;
 
 // ---------- status ----------
@@ -111,7 +116,7 @@ function menuItems(m) { const has = S.sel.length > 0;
     {label: 'Check the map', act: () => runBuildTool('check'), k: 'notes C1, C2…'},
     {label: 'Run a map tool…', act: openToolsDlg, k: S.toolsInfo ? S.toolsInfo.tools.length + ' tools' : ''}];
   if (m === 'game') return [
-    {label: 'Name and description…', act: () => openFinal(), k: 'in Final export'}, {label: 'Minimap…', act: openMinimap}, {label: 'Lighting…', act: openLighting}, '-',
+    {label: 'Name and description…', act: () => openFinal(), k: 'in Final export'}, {label: 'Minimap…', act: openMinimap}, {label: 'Workshop picture…', act: openWorkshopPic}, {label: 'Lighting…', act: openLighting}, '-',
     {note: 'Modes, name and description are set in File › Final export; play area and camera limits are in Gameplay.'}];
   if (m === 'help') return [{label: 'Shortcuts', k: '?', act: shortcuts}, Object.assign({label: 'Guide: your first map'}, later(4)), {label: 'About this editor', act: about}];
   return []; }
@@ -157,6 +162,7 @@ function shortcuts() { dlgKind = 'help'; const rows = [
     ['Road points', 'Select a road, click a point: drag its handles (Alt breaks the pair) · C makes it a corner · double-click a road or lot adds a point · Del removes the point · drag a junction and every road on it follows'],
     ['Objects', 'In Select, pick from the list below, click the map to place · R / Shift+R turns 90° · Esc stops placing'],
     ['Notes', 'Pen: drag draws · Text: click pins a note · Box: drag a box · Alt-click erases · N shows or hides notes'],
+    ['Script', 'Wheel zooms · Space+drag or the middle mouse pans · drag from a pin to another to wire, into empty space to add a node already wired · drag a wire off an input to move or drop it · Tab or right-click adds a node · double-click a trigger opens its graph, Esc goes back · F fits · M View map · Ctrl+C / Ctrl+V copy nodes (also into another trigger) · Ctrl+D duplicates · Del deletes · Ctrl+Z / Ctrl+Y'],
     ['Satellite images', 'Align an image, then drag it to move, a corner to turn and scale (Alt: scale only), an edge to scale from the opposite edge (Shift: stretch one way) · arrows nudge · Ctrl+V pastes a screenshot as a new image']];
   openDlg(`<h2>Shortcuts</h2><table>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</table><div class="foot"><button class="btn" data-close>Close</button></div>`); }
 app.shortcuts = shortcuts;
@@ -232,7 +238,7 @@ function nmHeight() { closeDlg(); const el = document.createElement('div'); el.i
       <label>Biome${biomeSel('nmB')}</label><span class="mut" id="nmInfo" style="max-width:260px;font-size:12px"></span></div>
       <div id="nmRes" style="max-width:340px"></div><button class="btn go" id="nmGo" disabled>Create project</button></div>`;
   const cv2 = el.querySelector('#nmC'), g = cv2.getContext('2d');
-  const draw = () => { g.fillStyle = '#3b4045'; g.fillRect(0, 0, 760, 760); if (img) g.drawImage(img, 0, 0, 760, 760); g.setLineDash([8, 5]); g.strokeStyle = '#3fae5f'; g.lineWidth = 3; g.strokeRect(box[0] * 760, box[1] * 760, (box[2] - box[0]) * 760, (box[3] - box[1]) * 760); g.setLineDash([]);
+  const draw = () => { g.fillStyle = '#3b4045'; g.fillRect(0, 0, 760, 760); if (img) { const w = img.naturalWidth, h = img.naturalHeight, n = Math.min(w, h); g.drawImage(img, Math.floor((w - n) / 2), Math.floor((h - n) / 2), n, n, 0, 0, 760, 760); }   // not square: the centred square, as the server crops it g.setLineDash([8, 5]); g.strokeStyle = '#3fae5f'; g.lineWidth = 3; g.strokeRect(box[0] * 760, box[1] * 760, (box[2] - box[0]) * 760, (box[3] - box[1]) * 760); g.setLineDash([]);
     const S_ = +el.querySelector('#nmS').value; el.querySelector('#nmHint').textContent = (file ? file.name + ' · ' : '') + `play area ${Math.round((box[2] - box[0]) * S_)} × ${Math.round((box[3] - box[1]) * S_)} m · drag on the image to draw it`; };
   const pos = e => { const r = cv2.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; };
   cv2.onmousedown = e => { drag = pos(e); }; window.addEventListener('mousemove', e => { if (!drag) return; const p = pos(e); box = [Math.min(drag[0], p[0]), Math.min(drag[1], p[1]), Math.max(drag[0], p[0]), Math.max(drag[1], p[1])]; draw(); });
@@ -241,7 +247,7 @@ function nmHeight() { closeDlg(); const el = document.createElement('div'); el.i
   el.querySelector('#nmF').onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.png,.tif,.tiff,image/png,image/tiff'; i.onchange = () => { file = i.files[0]; if (!file) return;
       const m = file.name.match(/_(-?[\d.]+)-(-?[\d.]+)m\.png$/i); if (m) { el.querySelector('#nmLo').value = m[1]; el.querySelector('#nmHi').value = m[2]; }
       el.querySelector('#nmInfo').textContent = /\.tiff?$/i.test(file.name) ? 'A float TIFF holds metres: black and white are ignored.' : m ? 'Height range read from the file name.' : 'Say what black and white mean in metres.';
-      const u = URL.createObjectURL(file); img = new Image(); img.onload = draw; img.onerror = () => { img = null; draw(); el.querySelector('#nmInfo').textContent += ' (no preview for this file type)'; }; img.src = u; el.querySelector('#nmGo').disabled = false; el.querySelector('#nmF').textContent = 'Change file…'; draw(); }; i.click(); };
+      const u = URL.createObjectURL(file); img = new Image(); img.onload = () => { const w = img.naturalWidth, h = img.naturalHeight; if (w !== h) el.querySelector('#nmInfo').textContent += ` The image is ${w} × ${h}: its centred ${Math.min(w, h)} × ${Math.min(w, h)} square is used.`; draw(); }; img.onerror = () => { img = null; draw(); el.querySelector('#nmInfo').textContent += ' (no preview for this file type)'; }; img.src = u; el.querySelector('#nmGo').disabled = false; el.querySelector('#nmF').textContent = 'Change file…'; draw(); }; i.click(); };
   const close = () => el.remove(); el.querySelector('#nmX').onclick = e => { e.preventDefault(); close(); }; el.querySelector('#nmBk').onclick = () => { close(); openNewMap(); };
   el.querySelector('#nmGo').onclick = () => nmCreate('?' + new URLSearchParams({source: 'heightmap', title: NM.title, size: el.querySelector('#nmS').value, lo: el.querySelector('#nmLo').value, hi: el.querySelector('#nmHi').value, biome: el.querySelector('#nmB').value, play: box.map(v => v.toFixed(4)).join(',')}), file, el.querySelector('#nmRes'));
   draw(); }
@@ -381,7 +387,7 @@ async function openPrefs() { dlgKind = 'prefs'; const pf = await req('/api/v2/pr
     ${pf.port !== location.port * 1 && location.port ? `<div class="warn">The editor is running on ${esc(location.port)}: it moves to ${pf.port} the next time it starts.</div>` : ''}
     ${sc.supported ? `<div style="display:flex;gap:16px;align-items:center"><span>Shortcuts</span><label class="chk"><input type="checkbox" id="pfSS" ${sc.start ? 'checked' : ''}> Start menu</label><label class="chk"><input type="checkbox" id="pfSD" ${sc.desktop ? 'checked' : ''}> Desktop</label></div>` : ''}
     <details><summary style="cursor:pointer;font-weight:600">AI assistants (MCP)</summary>
-      <div class="mut" style="font-size:12px;margin:4px 0">An AI assistant that supports MCP (Model Context Protocol) servers can work in the editor with you: open projects, read the map and its checks, set up zones, configurations and units, and export. It goes through the running editor (starting it if needed), so you see its changes live. Add this server to your assistant:</div>
+      <div class="mut" style="font-size:12px;margin:4px 0">An AI assistant that supports MCP (Model Context Protocol) servers can work on your maps with you through TDFDMapTools: open projects, read the map and its checks, see any part of it as a picture, edit roads and buildings, set up zones, configurations and units, draw the minimaps, and export. Editor work goes through the running editor (starting it if needed), so you see its changes live. Add this server to your assistant:</div>
       ${mcpBox('Any MCP client (a local, stdio server)', `name:     ${pf.mcp.name}\ncommand:  ${pf.mcp.command}\nargs:     ${pf.mcp.args.join(' ')}`)}
       ${mcpBox('Claude Desktop (claude_desktop_config.json, under "mcpServers")', JSON.stringify({[pf.mcp.name]: {command: pf.mcp.command, args: pf.mcp.args}}, null, 2))}
       ${mcpBox('Claude Code (a terminal)', `claude mcp add --scope user ${pf.mcp.name} -- ${[pf.mcp.command].concat(pf.mcp.args).map(q => '"' + q + '"').join(' ')}`)}
@@ -421,16 +427,39 @@ async function openLighting() { dlgKind = 'lighting'; openDlg(`<h2>Lighting</h2>
       d.querySelector('#lgDef').onclick = async () => { await req('/api/v2/lighting', {method: 'PUT', body: '{}'}); closeDlg(); flash('Lighting: the biome\'s, from the next export'); }; }); }
 // ---------- Game › Minimap: the three pictures Final export draws (gameplay.py), or the user's own picture ----------
 async function openMinimap() { dlgKind = 'minimap'; const j = await req('/api/v2/minimap'); if (dlgKind !== 'minimap') return; const t = Date.now();
-  const img = (u, cap) => `<figure class="mmf"><img src="${u}&t=${t}" alt=""><figcaption>${cap}</figcaption></figure>`;
-  const drawn = j.variants && j.variants.length ? `<div class="mmrow">${img('/api/v2/minimap?v=m', 'In the match')}${img('/api/v2/minimap?v=b', 'With spawns and points')}${img('/api/v2/minimap?v=f', 'Light')}</div><div class="mut">From the Final export of ${esc(j.when || '?')}.</div>` : '<div class="mut">No minimap yet: Final export draws it (with Domination ticked), from the terrain, roads and buildings of the play area.</div>';
-  openDlg(`<h2>Minimap</h2><div class="mut">The game shows the play area as a square picture, north up. Final export draws three versions; the second carries the spawn slots (cyan and red) and capture points (white).</div>${drawn}
+  const img = (u, cap) => `<figure class="mmf"><img src="${u}&t=${t}" alt="" onerror="this.parentNode.style.display='none'"><figcaption>${cap}</figcaption></figure>`;
+  const row = q => `<div class="mmrow">${img('/api/v2/minimap?v=m' + q, 'In the match')}${img('/api/v2/minimap?v=b' + q, 'Skirmish lobby (spawns and points)')}${img('/api/v2/minimap?v=f' + q, 'Light')}</div>`;
+  const drawn = j.preview ? row('&preview=1') + `<div class="mut">Drawn ${esc(j.preview)} from the map as it is now${j.variants && j.variants.length ? ` (the Final export of ${esc(j.when || '?')} keeps its own until the next one)` : ''}.</div>`
+    : j.variants && j.variants.length ? row('') + `<div class="mut">From the Final export of ${esc(j.when || '?')}.</div>` : '<div class="mut">No minimap yet. Draw now shows it; Final export draws it again (with Domination ticked).</div>';
+  const doms = (S.GP && S.GP.configs || []).filter(c => /^domination_/.test(c.mode));
+  const drawBar = `<div class="rowb">${doms.length > 1 ? `<select class="fld" id="mmCfg">${doms.map(c => `<option value="${c.id}">${esc(c.name || c.mode)}</option>`).join('')}</select>` : ''}<label class="chk"><input type="checkbox" id="mmEdge" ${j.edge === false ? '' : 'checked'}> Transparent outside the play area</label><button class="btn go" id="mmDraw">Draw now</button></div>
+    <div class="mut" style="font-size:12px">${doms.length ? 'Spawns and points from ' + (doms.length > 1 ? 'the configuration chosen here' : esc(doms[0].name || doms[0].mode)) + '.' : 'No Domination configuration yet: drawn without spawn and point markers.'} Buildings, trees and the play area as they are now; terrain, ground paint and roads from the last export (export again to update those). The box is kept for Final export too; the thumbnail (the version with spawns and points) always shows the ground there.</div>`;
+  openDlg(`<h2>Minimap</h2><div class="mut">The game shows the play area as a square picture, north up. Final export draws three versions: the one shown in the match, the skirmish lobby's preview (with the spawn slots and capture points; seen in game 13 Dec), and a light one (its use not yet known).</div>${drawn}${drawBar}
     <h3>Your own picture</h3><div class="mut">${j.custom ? 'In use from the next Final export (the spawn and point markers are still drawn on the second version):' : 'Use your own picture of the play area instead of the drawn ground: square, north up, the play area edge to edge (a non-square picture is cropped to its middle).'}</div>
     ${j.custom ? `<div class="mmrow">${img('/api/v2/minimap?custom=1', 'Your picture')}</div>` : ''}
     <div class="rowb"><label class="btn">Choose a picture…<input type="file" id="mmF" accept="image/png,image/jpeg" hidden></label>${j.custom ? '<button class="btn" id="mmDel">Use the drawn minimap again</button>' : ''}</div><div id="mmRes"></div>
     <div class="foot"><button class="btn" data-close>Close</button></div>`,
-    d => { d.querySelector('#mmF').onchange = async e => { const f = e.target.files[0]; if (!f) return; const r = await req('/api/v2/minimap_custom', {method: 'POST', body: f});
+    d => { d.querySelector('#mmDraw').onclick = async e => { e.target.disabled = true; e.target.textContent = 'Drawing…'; const cs = d.querySelector('#mmCfg');
+        const r = await req('/api/v2/minimap_draw?edge=' + (d.querySelector('#mmEdge').checked ? 1 : 0) + (cs ? '&config=' + encodeURIComponent(cs.value) : ''), {method: 'POST'});
+        if (r.error) { e.target.disabled = false; e.target.textContent = 'Draw now'; d.querySelector('#mmRes').innerHTML = `<div class="err">${esc(r.error)}</div>`; return; } flash('Minimap drawn'); openMinimap(); };
+      d.querySelector('#mmF').onchange = async e => { const f = e.target.files[0]; if (!f) return; const r = await req('/api/v2/minimap_custom', {method: 'POST', body: f});
         if (r.error) { d.querySelector('#mmRes').innerHTML = `<div class="err">${esc(r.error)}</div>`; return; } flash('Minimap: your picture, from the next Final export' + (r.note ? ' (' + r.note + ')' : '')); openMinimap(); };
       const del = d.querySelector('#mmDel'); if (del) del.onclick = async () => { await req('/api/v2/minimap_custom', {method: 'DELETE'}); flash('Minimap: drawn again from the next Final export'); openMinimap(); }; }); }
+// ---------- Game › Workshop picture (user, 13 Dec 19:42): a picture for the map's Steam Workshop page, the layers the user ticks ----------
+async function openWorkshopPic() { dlgKind = 'wspic'; const j = await req('/api/v2/workshop_picture'); if (dlgKind !== 'wspic') return; const t = Date.now(), L = j.layers || {};
+  const doms = (S.GP && S.GP.configs || []).filter(c => /^domination_/.test(c.mode));
+  const box = (k, lab, hint) => `<label class="chk" title="${esc(hint)}"><input type="checkbox" data-ws="${k}" ${L[k] ? 'checked' : ''}> ${lab} <span class="dim" style="font-size:11px">· ${esc(hint)}</span></label>`;
+  openDlg(`<h2>Workshop picture</h2><div class="mut">A picture of the map for its Steam Workshop page, not used by the game. Final export puts it in the mod folder as workshop_preview.jpg: choose it under Preview image in the game's mod publisher.</div>
+    ${j.when ? `<div class="mmrow"><figure class="mmf" style="flex:0 0 260px"><img src="/api/v2/minimap?v=w&t=${t}" alt="" style="max-width:260px"><figcaption>Made ${esc(j.when)}</figcaption></figure></div>` : '<div class="mut">Not made yet.</div>'}
+    <h3>Layers</h3>${box('tint', 'Colour tint', 'the blue of the in-match minimap; off: the ground\'s own colours')}${box('grid', 'Grid lines', 'the 4 x 4 grid and its stars')}${box('cells', 'Grid shading', 'each grid square in 4 x 4 cells, slightly lighter or darker')}
+    ${box('poi', 'Points of interest', doms.length ? 'spawns and capture points' : 'spawns and capture points (no Domination configuration yet)')}${box('cull', 'Cut out of bounds', 'outside the play area: the dark dotted design; off: the ground to the edges')}
+    ${box('name', 'Map name', 'across the top, in spaced capitals')}<input class="fld" id="wsTitle" value="${esc(j.title || '')}" placeholder="the map's name">
+    ${doms.length > 1 ? `<label class="f">Points from<select class="fld" id="wsCfg">${doms.map(c => `<option value="${c.id}">${esc(c.name || c.mode)}</option>`).join('')}</select></label>` : ''}
+    <div class="mut" style="font-size:12px">Buildings, trees and the play area as they are now; terrain, ground paint and roads from the last export.</div><div id="wsRes"></div>
+    <div class="foot"><button class="btn go" id="wsGo">Make the picture</button><button class="btn" data-close>Close</button></div>`,
+    d => { d.querySelector('#wsGo').onclick = async e => { e.target.disabled = true; e.target.textContent = 'Drawing…'; const o = {}; d.querySelectorAll('[data-ws]').forEach(b => o[b.dataset.ws] = b.checked); o.title = d.querySelector('#wsTitle').value;
+      const cs = d.querySelector('#wsCfg'); const r = await req('/api/v2/workshop_picture' + (cs ? '?config=' + encodeURIComponent(cs.value) : ''), {method: 'POST', body: JSON.stringify(o)});
+      if (r.error) { e.target.disabled = false; e.target.textContent = 'Make the picture'; d.querySelector('#wsRes').innerHTML = `<div class="err">${esc(r.error)}</div>`; return; } flash('Workshop picture made'); openWorkshopPic(); }; }); }
 async function openFinal() { dlgKind = 'final'; const st = await loadStatus(), P = await loadProject(); if (!st) { flash('Could not read the project'); return; }
   const fd = await req('/api/v2/final'), pf = st.mod_spawns ? {} : await req('/api/v2/prefs'); const prev = P.modes || [], baked = ['baked', 'carried'].includes(st.bake);
   const upCfgs = st.modes.filter(m => m.family === 'uprising' && m.ready), secs = upCfgs.length ? await req('/api/v2/uprising_sectors') : {}, upr = upCfgs.length ? ((S.GP && S.GP.uprising) || {}) : null;
@@ -749,26 +778,27 @@ function rectPanel(t) { const k = t === 'camera' ? 'camera' : 'play', r = getRec
     <div class="hint">${t === 'camera' ? 'Where the camera can go: players see only inside this box (blue), and spawn slots and capture points belong inside it. Stock maps keep it about 50 m inside the play area.' : 'Where units can go (orange): ground outside it is closed to everyone, and the minimap shows this area. The camera limits (blue) sit inside it.'} Drag an edge or corner to resize, inside to move${S.gridOn ? ' (snaps to the grid; Alt: free)' : ''}.</div>
     <div class="two">${f(0, 'West edge m', r[0])}${f(2, 'East edge m', r[2])}</div><div class="two">${f(1, 'South edge m', r[1])}${f(3, 'North edge m', r[3])}</div>
     <div class="mut">${Math.round(r[2] - r[0])} × ${Math.round(r[3] - r[1])} m on a ${D.map.size} m map${k === 'play' ? '' : ` · ${Math.round(Math.min(r[0] - playRect()[0], r[1] - playRect()[1], playRect()[2] - r[2], playRect()[3] - r[3]))} m inside the play area at the narrowest`}</div>
-    <div class="rowb">${k === 'camera' ? `<button class="btn" id="rcReset">50 m inside the play area</button>` : `<button class="btn" id="rcFit">Whole map, 64 m border</button>`}</div>
+    <div class="rowb">${k === 'camera' ? `<button class="btn" id="rcReset">50 m inside the play area</button>` : `<button class="btn" id="rcFit">${D.map.size - 128 > BAKE_MAX ? `Largest safe area (${BAKE_MAX.toLocaleString()} m, centred)` : 'Whole map, 64 m border'}</button>`}</div>
     ${iss.length ? `<h3>Check</h3>${iss.map(x => `<div class="warn">${esc(x)}</div>`).join('')}` : '<div class="ok">No problems.</div>'}
-    <div class="hint">Export writes both into the map's limits file and closes the ground outside the play area. The path map depends on the play area: after changing it, bake again.</div>`; }
+    <div class="hint">Export writes both into the map's limits file and closes the ground outside the play area. The path map depends on the play area: after changing it, bake again. The official editor bakes the play area: keep each side at 1,670 m or less (larger bakes are unreliable).</div>`; }
 function wireRect() { const k = S.tool === 'camera' ? 'camera' : 'play', el = $('side');
   el.querySelectorAll('[data-rc]').forEach(i => i.onchange = () => { const r = getRect(k).slice(); r[+i.dataset.rc] = +i.value; snap_(); setRect(k, r); markDirty(); panel(); render(); });
   const rs = $('rcReset'); if (rs) rs.onclick = () => { const p = playRect(); snap_(); setRect('camera', [p[0] + CAM_INSET, p[1] + CAM_INSET, p[2] - CAM_INSET, p[3] - CAM_INSET]); markDirty(); panel(); render(); };
-  const ft = $('rcFit'); if (ft) ft.onclick = () => { const N = D.map.size; snap_(); setRect('play', [64, 64, N - 64, N - 64]); markDirty(); panel(); render(); }; }
+  const ft = $('rcFit'); if (ft) ft.onclick = () => { const N = D.map.size; snap_(); const w = Math.min(N - 128, BAKE_MAX), a = (N - w) / 2; setRect('play', [a, a, a + w, a + w]); markDirty(); panel(); render(); }; }
 function gpPanel(t) { const G = S.GP; if (!G || !S.GD) return `<h2>${TOOLNAME[t]}</h2><div class="hint">Loading…</div>`;
   return t === 'configs' ? cfgPanel() : zonePanel(); }
 const zName = id => { if (!id) return ''; if (String(id).startsWith('b:')) { const b = S.L && S.L.buildings.find(o => o.id === id.slice(2)); return b ? ((T[b.type] || {}).name || b.type) : 'a removed building'; } const z = zById(id); return z ? (z.name || z.id) : 'a removed zone'; };
 function cfgPanel() { const G = S.GP, MD = GMODES(), c = cfgById(S.cfgSel), st = ((S.status && S.status.modes) || []);
-  const fam = {skirmish: 'Skirmish', uprising: 'Uprising'};
+  const fam = {skirmish: 'Skirmish', uprising: 'Uprising', custom: 'Custom'};
   let h = `<h2>Configurations</h2><div class="hint">A configuration is one game mode on this map: fill its slots with zones from the Zone stamp. Each exports as its own map in the game, on this terrain.</div>`;
   if (S.slotPick) h += `<div class="placing">Filling <b>${esc(S.slotPick.label)}</b>: click ${S.slotPick.building ? 'a building' : 'one of the lit-up zones'} on the map. Esc cancels. <a href="#" id="spCancel" style="color:inherit">Stop</a></div>`;
-  for (const f of ['skirmish', 'uprising']) { const cs = G.configs.filter(q => (MD[q.mode] || {}).family === f); if (!cs.length) continue;
+  for (const f of ['skirmish', 'uprising', 'custom']) { const cs = G.configs.filter(q => (MD[q.mode] || {}).family === f); if (!cs.length) continue;
     h += `<h3>${fam[f]}</h3><div class="list">${cs.map(q => { const m = st.find(x => x.key === q.id); return `<div class="it" data-cfg="${q.id}"><div class="tx"><b>${esc(q.name || MD[q.mode].name)}</b> <span class="mut">· ${esc(MD[q.mode].name)}</span><br><span class="${m && m.ready ? 'ok' : m && m.later && !m.needs.includes(':') ? 'dim' : 'warn'}" style="font-size:12px">${m ? (m.ready ? 'complete' : esc(m.needs)) : '…'}</span></div>${q.id === S.cfgSel ? '<span class="ok">open</span>' : ''}</div>`; }).join('')}</div>`; }
   h += `<div class="two"><select class="fld" id="cfNewM">${Object.entries(MD).map(([k, m]) => `<option value="${k}">${esc(m.name)}${m.export ? '' : ' (export: next step)'}</option>`).join('')}</select><button class="btn" id="cfNew">+ New configuration</button></div>`;
   if (!c) return h + (G.configs.length ? '' : '<div class="hint">No configurations yet. Pick a mode and press + New configuration.</div>');
   const M = MD[c.mode] || {};
   h += `<h3>${esc(c.name || M.name)}</h3><label class="f">Name<input class="fld" id="cfName" value="${esc(c.name || '')}"></label><div class="mut" style="font-size:12px">${esc(M.name)}${c.stem ? ' · exports as ' + esc(c.stem) : ''}</div>`;
+  if (c.mode === 'custom') return h + customBlock(c);
   const row = (s, i, v) => { const lab = slotLabel(s, i), act = S.slotPick && S.slotPick.cfg === c.id && S.slotPick.key === s.key && S.slotPick.i === i;
     return `<div class="it slot${act ? ' on' : ''}" data-sk="${esc(s.key)}" data-si="${i == null ? '' : i}" style="${act ? 'background:#2a3036' : ''}"><div class="tx">${esc(lab)}${!s.list && !s.count && s.does ? `<br><span class="dim" style="font-size:11px">${esc(s.does)}</span>` : ''}</div>
       <span class="${v ? '' : 'warn'}" style="font-size:12px;text-align:right">${v ? esc(zName(v)) : 'empty'}</span>${s.pick ? '' : `<button class="btn sm" data-plus="${esc(s.key)}" data-pi="${i == null ? '' : i}" title="Place a new ${esc((ZT()[s.type] || {}).name || 'zone')} for this slot">+</button>`}${v ? `<button class="btn sm" data-clr="${esc(s.key)}" data-ci="${i == null ? '' : i}" title="Empty this slot">×</button>` : ''}</div>`; };
@@ -851,10 +881,42 @@ function autoFill(c, s) { const vals = slotVals(c, s); if (s.list && s.list.auto
   vals.forEach((v, i) => { if (v) return; const p = posOf(i); if (!p || !p.xy) return; const z = {id: newId('z', S.GP.zones), type: s.type, name: `${T_.name || 'Zone'} ${base + n + 1}`, xy: clampC(p.xy), yaw_deg: p.yaw_deg != null ? Math.round(p.yaw_deg) : (T_.auto_yaw ? null : 0)};
     S.GP.zones.push(z); setSlot(c, s, i, z.id); n++; });
   return n; }
+// ---------- Custom configurations (📄5.2g §6): their own thing, with their own script (the graph editor: Script mode, next build step) ----------
+async function loadSI(c) { S.SI = S.SI || {}; S.SI[c.id] = {loading: true}; await fetch('/api/v2/gameplay', {method: 'PUT', body: JSON.stringify(S.GP)}); S.SI[c.id] = await req('/api/v2/script/info?config=' + encodeURIComponent(c.id)); if (S.cfgSel === c.id) panel(); }
+function customBlock(c) { S.SI = S.SI || {}; const I = S.SI[c.id];
+  if (!I) loadSI(c);
+  let h = `<div class="hint">A Custom configuration is its own thing: no mode slots. Every zone of the map exports under its own name, and the configuration's script decides what happens.</div>
+    <label class="f">Plays as<select class="fld" id="cfPlays"><option value="uprising" ${!['skirmish', 'campaign'].includes(c.plays_as) ? 'selected' : ''}>Uprising sector battle</option><option value="skirmish" ${c.plays_as === 'skirmish' ? 'selected' : ''}>Skirmish</option>${(() => { const sn = I && I.stock && I.stock.name;
+      return `<option value="campaign" ${c.plays_as === 'campaign' ? 'selected' : ''}>Campaign mission</option>`; })()}</select></label>
+    <label class="f">Exports as<input class="fld" id="cfStem" value="${esc(c.stem || '')}" title="The map's file name in the game (letters, digits and _)"></label>
+    ${c.plays_as === 'campaign' ? (() => { const sn = I && I.stock && I.stock.name, src = I && I.stock && I.stock.source;
+      return `<div class="hint">Plays like a campaign battle (it ends with the game's End mission).${sn && c.stem === sn ? ` Under the stock name it replaces the stock mission ${esc(sn)}${src && src !== 'base' ? ', in the mod\'s ' + esc(src) + ' folders' : ''}.` : ` Putting it into a campaign is the mod's own work: a row in spawns.xml and global_map_missions.xml, and a trigger on the campaign map that starts it.`}</div>`; })() : ''}`;
+  if (!I || I.loading) return h + '<div class="hint">Reading the script…</div>' + `<div class="rowb"><button class="btn" id="cfDup">Duplicate configuration</button><button class="btn" id="cfDel">Remove</button></div>`;
+  if (I.error) return h + `<div class="err">${esc(I.error)}</div>`;
+  h += `<h3>Script</h3><div>${I.triggers} trigger${I.triggers === 1 ? '' : 's'} · <span class="${I.errors ? 'warn' : 'ok'}">${I.errors ? I.errors + ' error' + (I.errors === 1 ? '' : 's') : 'no errors'}</span> · ${I.notes} note${I.notes === 1 ? '' : 's'}</div>`;
+  if (I.first && I.first.length) h += I.first.map(x => `<div class="warn" style="font-size:12px">${esc(x)}</div>`).join('');
+  h += `<button class="btn go" id="cfScript">Edit the script (Script mode)</button>`;
+  if (!I.catalogue) h += `<div class="hint">The script catalogue (the game's actions and conditions) is read from your game files once.</div><button class="btn" id="cfCat">Make the script catalogue</button>${jobLine('script catalogue')}`;
+  h += `<div class="two"><select class="fld" id="cfStartM"><option value="blank">a blank script</option>${I.has_stock ? '<option value="stock">this map\'s own script</option>' : ''}</select><button class="btn" id="cfStart">Start again from</button></div>`;
+  h += `<h3>Zones the script can use</h3><div class="mut" style="font-size:12px">${I.zones.length ? I.zones.map(esc).join(', ') : 'none yet: place zones with the Zone stamp'}</div>`;
+  return h + `<div class="rowb"><button class="btn" id="cfDup">Duplicate configuration</button><button class="btn" id="cfDel">Remove</button></div>`; }
 function wireGP() { const el = $('side'), c = cfgById(S.cfgSel);
+  if (el.querySelector('#cfScript')) el.querySelector('#cfScript').onclick = () => { SC.cfg = c.id; SC.M = null; setMode('script'); };
   el.querySelectorAll('[data-cfg]').forEach(d => d.onclick = () => { S.cfgSel = d.dataset.cfg; S.slotPick = null; panel(); render(); });
   if ($('cfNew')) $('cfNew').onclick = () => { const m = $('cfNewM').value, M = GMODES()[m]; const q = {id: newId('c', S.GP.configs), mode: m, name: M.name + (S.GP.configs.some(x => x.mode === m) ? ' ' + (S.GP.configs.filter(x => x.mode === m).length + 1) : ''), slots: {}, opt: {}};
+    if (m === 'custom') Object.assign(q, {plays_as: 'uprising', start_from: 'blank'});
     S.GP.configs.push(q); S.cfgSel = q.id; gpChanged(); };
+  if ($('cfPlays')) $('cfPlays').onchange = e => { const q = cfgById(S.cfgSel), I = (S.SI || {})[q.id], sn = I && I.stock && I.stock.name; q.plays_as = e.target.value;
+    if (q.plays_as === 'campaign' && sn) { if (q.stem !== sn) q.stem_own = q.stem; q.stem = sn; } else if (q.stem_own) { q.stem = q.stem_own; delete q.stem_own; }   // a campaign mission exports under the stock name
+    delete (S.SI || {})[q.id]; gpChanged(); panel(); };
+  if ($('cfStem')) $('cfStem').onchange = e => { const q = cfgById(S.cfgSel), v = e.target.value.trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '');
+    if (!v) { panel(); return; } if (S.GP.configs.some(x => x !== q && x.stem === v)) { flash('Another configuration exports as ' + v); panel(); return; }
+    q.stem = v; delete q.stem_own; gpChanged(); panel(); };
+  if ($('cfCat')) $('cfCat').onclick = async () => { const j = await req('/api/v2/script/catalogue/build', {method: 'POST'}); if (j.error) app.flash(j.error); else app.flash('Reading the game\'s actions and conditions…'); };
+  if ($('cfStart')) $('cfStart').onclick = async () => { const q = cfgById(S.cfgSel), v = $('cfStartM').value;
+    if (!confirm(`Start this configuration's script again from ${v === 'stock' ? "this map's own script" : 'a blank script'}? The current script is kept in editor_saves.`)) return;
+    await fetch('/api/v2/gameplay', {method: 'PUT', body: JSON.stringify(S.GP)}); const j = await req('/api/v2/script/reset?config=' + encodeURIComponent(q.id) + '&start_from=' + v, {method: 'POST'}); if (j.error) return app.flash(j.error);
+    q.start_from = v; delete S.SI[q.id]; app.flash(`Script started again: ${j.triggers} trigger${j.triggers === 1 ? '' : 's'}`); panel(); };
   if ($('spCancel')) $('spCancel').onclick = e => { e.preventDefault(); S.slotPick = null; panel(); render(); };
   if ($('zsStop')) $('zsStop').onclick = e => { e.preventDefault(); const back = !!S.zFill; S.zStamp = null; S.zFill = null; if (back) setTool('configs'); else { panel(); render(); } };
   if ($('zEditGo')) $('zEditGo').onclick = () => setTool('zones');

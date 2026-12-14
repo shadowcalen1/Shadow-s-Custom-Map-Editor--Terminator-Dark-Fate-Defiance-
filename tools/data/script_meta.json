@@ -1,0 +1,1405 @@
+{
+ "version": 1,
+ "note": "made by script/make_meta.py; edit there",
+ "entries": {
+  "a_activateTriggerVariableAction": {
+   "title": "Variable on HUD",
+   "category": "Variables"
+  },
+  "a_activateTriggerVariablesWindowAction": {
+   "title": "Variables window",
+   "category": "Variables"
+  },
+  "a_addAnswer": {
+   "title": "Add to list",
+   "category": "Variables"
+  },
+  "a_addDelayedReinforcement": {
+   "title": "Delayed reinforcement",
+   "category": "Reinforcements"
+  },
+  "a_addImprovements": {
+   "title": "Bonus indicator",
+   "category": "Zones and map",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "unit": "unit_name",
+       "zone": "zone_name",
+       "building": "building_name"
+      }
+     }
+    },
+    "3": {
+     "subtype": "number"
+    }
+   }
+  },
+  "a_addLegionReinforcement": {
+   "title": "Legion reinforcement slots",
+   "category": "Reinforcements"
+  },
+  "a_attachCamera": {
+   "title": "Attach camera",
+   "category": "Camera and cut-scenes",
+   "latent": true,
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "unit": "unit_name",
+       "sysname": "sysname",
+       "zone": "zone_name",
+       "building": "building_name"
+      }
+     }
+    }
+   }
+  },
+  "a_attachTrailer": {
+   "title": "Attach trailer",
+   "category": "Units"
+  },
+  "a_attackAction": {
+   "title": "Attack",
+   "category": "Movement",
+   "params": {
+    "3": {
+     "by": {
+      "select": 2,
+      "types": {
+       "unit": "unit_name",
+       "zone": "zone_name"
+      }
+     }
+    },
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_attackFaction": {
+   "title": "Faction attacks faction",
+   "category": "Global map"
+  },
+  "a_attackPoint": {
+   "title": "Faction attacks region",
+   "category": "Global map"
+  },
+  "a_calculate": {
+   "title": "Calculate",
+   "category": "Variables",
+   "params": {
+    "0": {
+     "subtype": "expression"
+    }
+   }
+  },
+  "a_calculateFightResult": {
+   "title": "Combat result",
+   "category": "Variables",
+   "params": {
+    "0": {
+     "subtype": "expression"
+    }
+   }
+  },
+  "a_calculateTeamForceInZone": {
+   "title": "Count units in zone",
+   "category": "Variables"
+  },
+  "a_callLegionCarrier": {
+   "title": "Legion carrier",
+   "category": "Reinforcements"
+  },
+  "a_callReinforcement": {
+   "title": "Call reinforcement",
+   "category": "Reinforcements"
+  },
+  "a_capturePointAction": {
+   "title": "Faction captures region",
+   "category": "Global map"
+  },
+  "a_captureTeamAction": {
+   "title": "Faction takes all sectors",
+   "category": "Global map"
+  },
+  "a_changePointForceAction": {
+   "title": "Region strength",
+   "category": "Global map"
+  },
+  "a_changePointResourcesAction": {
+   "title": "Region resources",
+   "category": "Global map"
+  },
+  "a_changePointSpawnsAction": {
+   "title": "Region level",
+   "category": "Global map"
+  },
+  "a_changeTeamForUnits": {
+   "title": "Change team",
+   "category": "Units",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_changeTeamsRelation": {
+   "title": "Team relations",
+   "category": "Units"
+  },
+  "a_changeUnitBehaviorAndAiType": {
+   "title": "Set behaviour and AI",
+   "category": "Units",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_changeUnitSysnameParams": {
+   "title": "Group units by type",
+   "category": "Units"
+  },
+  "a_changeUnitTags": {
+   "title": "Change tags",
+   "category": "Units",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "group": "group_name",
+       "sysname": "sysname",
+       "name": "unit_name"
+      }
+     }
+    }
+   }
+  },
+  "a_clearDelayedReinforcement": {
+   "title": "Clear delayed reinforcements",
+   "category": "Reinforcements"
+  },
+  "a_clearGarrison": {
+   "title": "Clear garrison",
+   "category": "Units"
+  },
+  "a_clearReinforcement": {
+   "title": "Clear reinforcement slots",
+   "category": "Reinforcements"
+  },
+  "a_completeAcheivement": {
+   "title": "Complete achievement",
+   "category": "Mission end"
+  },
+  "a_controlPointSound": {
+   "title": "Sound on or off",
+   "category": "Messages and objectives",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_delete": {
+   "title": "Remove units",
+   "category": "Units",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_detachTrailer": {
+   "title": "Detach trailer",
+   "category": "Units"
+  },
+  "a_dropOffUnits": {
+   "title": "Unload vehicle",
+   "category": "Movement",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_dropOffUnitsTo": {
+   "title": "Unload into zone or building",
+   "category": "Movement",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_enableEncyclopediaItem": {
+   "title": "Unlock encyclopedia entry",
+   "category": "Mission end"
+  },
+  "a_endMission": {
+   "title": "End mission",
+   "category": "Mission end"
+  },
+  "a_endScriptScene": {
+   "title": "End scripted scene",
+   "category": "Camera and cut-scenes",
+   "latent": true
+  },
+  "a_endTrigger": {
+   "title": "End",
+   "category": "Hidden",
+   "hidden": true
+  },
+  "a_explosion": {
+   "title": "Explosion",
+   "category": "Zones and map"
+  },
+  "a_fading": {
+   "title": "Screen fade",
+   "category": "Camera and cut-scenes",
+   "latent": true
+  },
+  "a_gamePaused": {
+   "title": "Pause game",
+   "category": "Camera and cut-scenes"
+  },
+  "a_getUserCamera": {
+   "title": "Save camera",
+   "category": "Camera and cut-scenes"
+  },
+  "a_gmActivatePoint": {
+   "title": "Point on or off",
+   "category": "Global map"
+  },
+  "a_gmActivatePointRoads": {
+   "title": "Point roads on or off",
+   "category": "Global map"
+  },
+  "a_gmAddResourceToPoint": {
+   "title": "Add resource to point",
+   "category": "Global map"
+  },
+  "a_gmAddTask": {
+   "title": "Add task",
+   "category": "Global map"
+  },
+  "a_gmAddUnitToCityShop": {
+   "title": "Add unit to shop",
+   "category": "Global map"
+  },
+  "a_gmAddUnitToPool": {
+   "title": "Add unit to garrison",
+   "category": "Global map"
+  },
+  "a_gmChangeActivities": {
+   "title": "Activity on or off",
+   "category": "Global map"
+  },
+  "a_gmChangeUnitTags": {
+   "title": "Garrison unit tags",
+   "category": "Global map"
+  },
+  "a_gmDeleteUnitFromCityShop": {
+   "title": "Remove unit from shop",
+   "category": "Global map"
+  },
+  "a_gmEnableCityShop": {
+   "title": "Shop on or off",
+   "category": "Global map"
+  },
+  "a_gmEnableTraining": {
+   "title": "Training on or off",
+   "category": "Global map"
+  },
+  "a_gmFlushResourceToPoint": {
+   "title": "Clear resource at point",
+   "category": "Global map"
+  },
+  "a_gmMoveUnitFromPools": {
+   "title": "Move unit between pools",
+   "category": "Global map"
+  },
+  "a_gmPausePlayerMarker": {
+   "title": "Pause player marker",
+   "category": "Global map"
+  },
+  "a_gmPlayerItemAction": {
+   "title": "Player item",
+   "category": "Global map"
+  },
+  "a_gmRemoveTask": {
+   "title": "Remove task",
+   "category": "Global map"
+  },
+  "a_gmSetBuyFilterCityShop": {
+   "title": "Shop filter",
+   "category": "Global map"
+  },
+  "a_gmSetCityShop": {
+   "title": "Set shop",
+   "category": "Global map"
+  },
+  "a_gmSetNameBySysname": {
+   "title": "Point name",
+   "category": "Global map"
+  },
+  "a_gmSetPlayerMarkerToPoint": {
+   "title": "Player marker to point",
+   "category": "Global map"
+  },
+  "a_gmShopItemAction": {
+   "title": "Shop item",
+   "category": "Global map"
+  },
+  "a_gmStartMission": {
+   "title": "Start mission",
+   "category": "Global map"
+  },
+  "a_gotoIf": {
+   "title": "If (expression)",
+   "category": "Hidden",
+   "hidden": true,
+   "params": {
+    "0": {
+     "subtype": "expression"
+    }
+   }
+  },
+  "a_gotoIfObjectAlive": {
+   "title": "If object alive",
+   "category": "Hidden",
+   "hidden": true,
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "group": "group_name",
+       "sysname": "sysname",
+       "name": "unit_name"
+      }
+     }
+    }
+   }
+  },
+  "a_gotoIfObjectIn": {
+   "title": "If object in zone or building",
+   "category": "Hidden",
+   "hidden": true,
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "zone": "zone_name",
+       "building": "building_name"
+      }
+     }
+    },
+    "3": {
+     "by": {
+      "select": 2,
+      "types": {
+       "group": "group_name",
+       "sysname": "sysname",
+       "name": "unit_name"
+      }
+     }
+    }
+   }
+  },
+  "a_gotoLabel": {
+   "title": "Go to label",
+   "category": "Hidden",
+   "hidden": true
+  },
+  "a_healSquadAction": {
+   "title": "Restore units",
+   "category": "Units",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "group": "group_name",
+       "unit": "unit_name",
+       "sysname": "sysname"
+      }
+     }
+    }
+   }
+  },
+  "a_killAction": {
+   "title": "Destroy units",
+   "category": "Units",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_label": {
+   "title": "Label",
+   "category": "Hidden",
+   "hidden": true
+  },
+  "a_landHeli": {
+   "title": "Land helicopter",
+   "category": "Movement",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_loadCrewGroupToTechGroup": {
+   "title": "Crew group into vehicles",
+   "category": "Movement"
+  },
+  "a_loadCrewToTransport": {
+   "title": "Crew into vehicle",
+   "category": "Movement"
+  },
+  "a_loadGroupToTransportGroup": {
+   "title": "Load group into transports",
+   "category": "Movement"
+  },
+  "a_makeAirstrike": {
+   "title": "Airstrike",
+   "category": "Reinforcements"
+  },
+  "a_makeSave": {
+   "title": "Autosave",
+   "category": "Mission end"
+  },
+  "a_makeZone": {
+   "title": "Make zone",
+   "category": "Zones and map",
+   "params": {
+    "1": {
+     "subtype": "number"
+    },
+    "3": {
+     "by": {
+      "select": 2,
+      "types": {
+       "group": "group_name",
+       "unit": "unit_name",
+       "building": "building_name"
+      }
+     }
+    },
+    "5": {
+     "subtype": "number"
+    },
+    "6": {
+     "subtype": "number"
+    },
+    "7": {
+     "subtype": "number"
+    },
+    "8": {
+     "subtype": "number"
+    }
+   }
+  },
+  "a_manipulateDecal": {
+   "title": "Decal on or off",
+   "category": "Zones and map"
+  },
+  "a_manipulateSupplyPoint": {
+   "title": "Supply point",
+   "category": "Units",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "group": "group_name",
+       "unit": "unit_name"
+      }
+     }
+    }
+   }
+  },
+  "a_moveUnits": {
+   "title": "Move units",
+   "category": "Movement",
+   "params": {
+    "3": {
+     "by": {
+      "select": 2,
+      "types": {
+       "zone": "zone_name",
+       "building": "building_name",
+       "transport": "unit_name"
+      }
+     }
+    },
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_networkAddDelayedReinforcement": {
+   "title": "Delayed reinforcement (player)",
+   "category": "Network",
+   "twin": "a_addDelayedReinforcement"
+  },
+  "a_networkAddToPool": {
+   "title": "Add to garrison (player)",
+   "category": "Network",
+   "twin": "a_gmAddUnitToPool"
+  },
+  "a_networkCallReinforcement": {
+   "title": "Call reinforcement (player)",
+   "category": "Network",
+   "twin": "a_callReinforcement"
+  },
+  "a_networkClearDelayedReinforcement": {
+   "title": "Clear delayed reinforcements (player)",
+   "category": "Network",
+   "twin": "a_clearDelayedReinforcement"
+  },
+  "a_networkClearReinforcement": {
+   "title": "Clear reinforcement slots (player)",
+   "category": "Network",
+   "twin": "a_clearReinforcement"
+  },
+  "a_playSound": {
+   "title": "Play sound",
+   "category": "Messages and objectives"
+  },
+  "a_removeAnswer": {
+   "title": "Remove from list",
+   "category": "Variables"
+  },
+  "a_repairYourself": {
+   "title": "Self-repair",
+   "category": "Units",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_reservedUnits": {
+   "title": "Units to pool",
+   "category": "Units"
+  },
+  "a_resetExclusiveTrigger": {
+   "title": "End exclusive trigger",
+   "category": "Flow and timing"
+  },
+  "a_resistanceGMAnnexationPoint": {
+   "title": "Faction annexes region",
+   "category": "Global map"
+  },
+  "a_resistanceGMAnnexationTeam": {
+   "title": "Faction annexes faction",
+   "category": "Global map"
+  },
+  "a_resistanceGMDeepRaidPoint": {
+   "title": "Faction raids faction",
+   "category": "Global map"
+  },
+  "a_restartTrigger": {
+   "title": "Restart this trigger",
+   "category": "Flow and timing"
+  },
+  "a_setAirstrikeCount": {
+   "title": "Airstrike count",
+   "category": "Reinforcements"
+  },
+  "a_setAmmoAndSpares": {
+   "title": "Set ammo and spares",
+   "category": "Units"
+  },
+  "a_setCamera": {
+   "title": "Move camera",
+   "category": "Camera and cut-scenes",
+   "latent": true,
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "unit": "unit_name",
+       "zone": "zone_name",
+       "building": "building_name"
+      }
+     }
+    }
+   }
+  },
+  "a_setCameraToDeadUnit": {
+   "title": "Camera to dead unit",
+   "category": "Camera and cut-scenes",
+   "latent": true
+  },
+  "a_setCommunication": {
+   "title": "Talk available",
+   "category": "Messages and objectives",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "sysname": "sysname",
+       "name": "unit_name"
+      }
+     }
+    }
+   }
+  },
+  "a_setExclusiveTrigger": {
+   "title": "Exclusive trigger",
+   "category": "Flow and timing"
+  },
+  "a_setFuelAndAmmo": {
+   "title": "Set fuel and ammo",
+   "category": "Units",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_setGroupName": {
+   "title": "Set group name",
+   "category": "Units",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_setGroupNameByTag": {
+   "title": "Group by tag",
+   "category": "Units"
+  },
+  "a_setHeliDontStopBlades": {
+   "title": "Keep rotors running",
+   "category": "Units"
+  },
+  "a_setIcon": {
+   "title": "Set icon or objective",
+   "category": "Messages and objectives",
+   "params": {
+    "3": {
+     "by": {
+      "select": 2,
+      "types": {
+       "zone": "zone_name",
+       "building": "building_name",
+       "unit": "unit_name",
+       "group": "group_name",
+       "group_member": "group_name",
+       "unit_set": "text"
+      }
+     }
+    }
+   }
+  },
+  "a_setMusicTheme": {
+   "title": "Music theme",
+   "category": "Messages and objectives"
+  },
+  "a_setNetworkCamera": {
+   "title": "Move camera (player)",
+   "category": "Network",
+   "twin": "a_setCamera",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "unit": "unit_name",
+       "zone": "zone_name",
+       "building": "building_name"
+      }
+     }
+    }
+   }
+  },
+  "a_setNetworkIcon": {
+   "title": "Set icon (player)",
+   "category": "Network",
+   "twin": "a_setIcon",
+   "params": {
+    "3": {
+     "by": {
+      "select": 2,
+      "types": {
+       "zone": "zone_name",
+       "building": "building_name",
+       "unit": "unit_name",
+       "group": "group_name",
+       "group_member": "group_name",
+       "unit_set": "text"
+      }
+     }
+    }
+   }
+  },
+  "a_setNetworkVictory": {
+   "title": "Side wins (network)",
+   "category": "Mission end"
+  },
+  "a_setUnitGroupInZone": {
+   "title": "Group units in zone",
+   "category": "Units"
+  },
+  "a_setUnitPatrolZones": {
+   "title": "Patrol zones",
+   "category": "Movement",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_setUserCamera": {
+   "title": "Restore camera",
+   "category": "Camera and cut-scenes",
+   "latent": true
+  },
+  "a_setVariable": {
+   "title": "Set variable",
+   "category": "Variables"
+  },
+  "a_setZonesCapture": {
+   "title": "Set zone owners",
+   "category": "Zones and map"
+  },
+  "a_showAnswers": {
+   "title": "Show dialogue with answers",
+   "category": "Messages and objectives",
+   "latent": true
+  },
+  "a_showIntrotext": {
+   "title": "Intro text",
+   "category": "Messages and objectives",
+   "latent": true,
+   "params": {
+    "0": {
+     "subtype": "key"
+    }
+   }
+  },
+  "a_showLegionReinforcementButton": {
+   "title": "Legion reinforcement button",
+   "category": "Reinforcements"
+  },
+  "a_showMessage": {
+   "title": "Show message",
+   "category": "Messages and objectives"
+  },
+  "a_showNetworkDialog": {
+   "title": "Show dialogue (player)",
+   "category": "Network",
+   "twin": "a_showAnswers"
+  },
+  "a_showNetworkMessage": {
+   "title": "Show message (player)",
+   "category": "Network",
+   "twin": "a_showMessage"
+  },
+  "a_showText": {
+   "title": "Show console text",
+   "category": "Messages and objectives"
+  },
+  "a_showTutorial": {
+   "title": "Show tutorial",
+   "category": "Messages and objectives"
+  },
+  "a_showZoneHighlight": {
+   "title": "Zone highlight",
+   "category": "Zones and map"
+  },
+  "a_sitDownInBuildingOrTransport": {
+   "title": "Enter building or vehicle",
+   "category": "Movement",
+   "params": {
+    "3": {
+     "by": {
+      "select": 2,
+      "types": {
+       "zone": "zone_name",
+       "building": "building_name",
+       "transport": "unit_name"
+      }
+     }
+    },
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_skirmishSetZonesCaptured": {
+   "title": "Set zone owners (skirmish)",
+   "category": "Zones and map"
+  },
+  "a_smartMoveToBuilding": {
+   "title": "Occupy buildings",
+   "category": "Movement",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "group": "group_name",
+       "unit": "unit_name"
+      }
+     }
+    },
+    "2": {
+     "subtype": "number"
+    }
+   }
+  },
+  "a_smoke": {
+   "title": "Smoke screen",
+   "category": "Zones and map"
+  },
+  "a_spawnAllUnitsFromGarrison": {
+   "title": "Spawn garrison",
+   "category": "Units"
+  },
+  "a_spawnAllUnitsFromPoolByTag": {
+   "title": "Spawn pool by tag",
+   "category": "Units"
+  },
+  "a_spawnSpecialWeapon": {
+   "title": "Spawn special weapon",
+   "category": "Units"
+  },
+  "a_spawnUnitGroupToZone": {
+   "title": "Spawn unit",
+   "category": "Units"
+  },
+  "a_startAnimation": {
+   "title": "Start animation",
+   "category": "Units"
+  },
+  "a_startScriptScene": {
+   "title": "Start scripted scene",
+   "category": "Camera and cut-scenes",
+   "latent": true
+  },
+  "a_stop": {
+   "title": "Stop units",
+   "category": "Movement",
+   "params": {
+    "0": {
+     "pair": 1
+    },
+    "1": {
+     "pair": 0
+    }
+   }
+  },
+  "a_switchTriggerState": {
+   "title": "Switch trigger on or off",
+   "category": "Hidden",
+   "hidden": true
+  },
+  "a_switchZoneState": {
+   "title": "Zone on or off",
+   "category": "Zones and map"
+  },
+  "a_waitEndMessage": {
+   "title": "Wait for message to end",
+   "category": "Messages and objectives",
+   "latent": true
+  },
+  "a_waitTime": {
+   "title": "Wait",
+   "category": "Flow and timing",
+   "latent": true
+  },
+  "a_waitTurnAction": {
+   "title": "Wait turns",
+   "category": "Global map"
+  },
+  "a_workingPauseCutScene": {
+   "title": "Pause cut-scene",
+   "category": "Camera and cut-scenes"
+  },
+  "a_workingUnpauseCutScene": {
+   "title": "Resume cut-scene",
+   "category": "Camera and cut-scenes"
+  },
+  "c_GMPlayerMarkerLeftPoint": {
+   "title": "Player marker left point",
+   "category": "Global map",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_GMPlayerMarkerReachPoint": {
+   "title": "Player marker reached point",
+   "category": "Global map",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_GMStartActivity": {
+   "title": "Activity chosen",
+   "category": "Global map",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_attackedCondition": {
+   "title": "Attacked by",
+   "category": "Units",
+   "kind": "event",
+   "not": "refuse",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "team": "team_name",
+       "group": "group_name",
+       "unit": "unit_name"
+      }
+     }
+    },
+    "3": {
+     "by": {
+      "select": 2,
+      "types": {
+       "team": "team_name",
+       "group": "group_name",
+       "unit": "unit_name"
+      }
+     }
+    }
+   }
+  },
+  "c_buildingTeam": {
+   "title": "Building holds",
+   "category": "Zones and map",
+   "kind": "state",
+   "not": "param",
+   "midchain": "object_in",
+   "params": {
+    "2": {
+     "by": {
+      "select": 1,
+      "types": {
+       "team": "team_name",
+       "group": "group_name",
+       "unit": "unit_name",
+       "sysname": "sysname"
+      }
+     }
+    }
+   }
+  },
+  "c_checkLocation": {
+   "title": "Unit type in pool",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_checkLocationByTag": {
+   "title": "Tagged unit in pool",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_destroyObject": {
+   "title": "Object destroyed",
+   "category": "Zones and map",
+   "kind": "event",
+   "not": "refuse"
+  },
+  "c_enemySightedGroup": {
+   "title": "Group spots an enemy",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_enemySightedUnit": {
+   "title": "Unit spots an enemy",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_escortCrash": {
+   "title": "Convoy stuck",
+   "category": "Movement",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_escortLeaveUnit": {
+   "title": "Unit left convoy",
+   "category": "Movement",
+   "kind": "event",
+   "not": "refuse"
+  },
+  "c_escortStop": {
+   "title": "Convoy arrived",
+   "category": "Movement",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_existedUnits": {
+   "title": "Units exist",
+   "category": "Units",
+   "kind": "state",
+   "not": "param",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "team": "team_name",
+       "group": "group_name",
+       "unit": "unit_name"
+      }
+     }
+    }
+   }
+  },
+  "c_gmCheckPlayItem": {
+   "title": "Player has item",
+   "category": "Global map",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_gmHavePoints": {
+   "title": "Faction has sectors",
+   "category": "Global map",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_gmPointTeam": {
+   "title": "Region belongs to faction",
+   "category": "Global map",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_gmTeamDestroyed": {
+   "title": "Faction destroyed",
+   "category": "Global map",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_groupInZone": {
+   "title": "Group in zone",
+   "category": "Zones and map",
+   "kind": "state",
+   "not": "param",
+   "midchain": "object_in"
+  },
+  "c_groupLoadToTransport": {
+   "title": "Group boarded",
+   "category": "Movement",
+   "kind": "event",
+   "not": "refuse"
+  },
+  "c_groupTeam": {
+   "title": "Group belongs to team",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_groupUnderAttack": {
+   "title": "Group under attack",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_killUnitFromTeam": {
+   "title": "A unit of team killed",
+   "category": "Units",
+   "kind": "event",
+   "not": "refuse"
+  },
+  "c_killedAllEnemiesForTeam": {
+   "title": "Team's enemies destroyed",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_killedAllUnitsForTeam": {
+   "title": "Team destroyed",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_killedOneUnitGroup": {
+   "title": "A unit of group destroyed",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_killedUnit": {
+   "title": "Unit destroyed",
+   "category": "Units",
+   "kind": "state",
+   "not": "param",
+   "midchain": "alive",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "unit": "unit_name",
+       "sysname": "sysname"
+      }
+     }
+    }
+   }
+  },
+  "c_killedUnitGroup": {
+   "title": "Group destroyed",
+   "category": "Units",
+   "kind": "state",
+   "not": "param",
+   "midchain": "alive"
+  },
+  "c_onGetDamagedCondition": {
+   "title": "Damaged by",
+   "category": "Units",
+   "kind": "event",
+   "not": "refuse",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "team": "team_name",
+       "group": "group_name",
+       "unit": "unit_name"
+      }
+     }
+    },
+    "3": {
+     "by": {
+      "select": 2,
+      "types": {
+       "team": "team_name",
+       "group": "group_name",
+       "unit": "unit_name"
+      }
+     }
+    }
+   }
+  },
+  "c_showDialogEnd": {
+   "title": "Dialogue ended",
+   "category": "Messages and objectives",
+   "kind": "event",
+   "not": "refuse"
+  },
+  "c_showMessageEnd": {
+   "title": "Message ended",
+   "category": "Messages and objectives",
+   "kind": "event",
+   "not": "refuse"
+  },
+  "c_sightedCondition": {
+   "title": "Spotted",
+   "category": "Units",
+   "kind": "state",
+   "not": "param",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "team": "team_name",
+       "group": "group_name",
+       "unit": "unit_name"
+      }
+     }
+    },
+    "3": {
+     "by": {
+      "select": 2,
+      "types": {
+       "team": "team_name",
+       "group": "group_name",
+       "unit": "unit_name"
+      }
+     }
+    }
+   }
+  },
+  "c_startTalkCondition": {
+   "title": "Talk started",
+   "category": "Messages and objectives",
+   "kind": "event",
+   "not": "refuse",
+   "params": {
+    "1": {
+     "by": {
+      "select": 0,
+      "types": {
+       "sysname": "sysname",
+       "name": "unit_name"
+      }
+     }
+    }
+   }
+  },
+  "c_supplyPercent": {
+   "title": "Fuel or ammo below",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_taskTimeout": {
+   "title": "Objective timer ran out",
+   "category": "Messages and objectives",
+   "kind": "state",
+   "not": "param",
+   "params": {
+    "0": {
+     "subtype": "key"
+    }
+   }
+  },
+  "c_teamInZone": {
+   "title": "Team in zone",
+   "category": "Zones and map",
+   "kind": "state",
+   "not": "param",
+   "midchain": "team_in_zone"
+  },
+  "c_triggerState": {
+   "title": "Trigger listening",
+   "category": "Hidden",
+   "hidden": true,
+   "kind": "state",
+   "not": "flip"
+  },
+  "c_triggerTimeOut": {
+   "title": "Pulse",
+   "category": "Flow and timing",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_unitChassisBreak": {
+   "title": "Unit immobilised",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_unitInZone": {
+   "title": "Unit in zone",
+   "category": "Zones and map",
+   "kind": "state",
+   "not": "param",
+   "midchain": "object_in",
+   "params": {
+    "2": {
+     "by": {
+      "select": 1,
+      "types": {
+       "unit": "unit_name",
+       "sysname": "sysname"
+      }
+     }
+    }
+   }
+  },
+  "c_unitLoadToTransport": {
+   "title": "Unit boarded",
+   "category": "Movement",
+   "kind": "event",
+   "not": "refuse"
+  },
+  "c_unitTeam": {
+   "title": "Unit belongs to team",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_unitUnderAttack": {
+   "title": "Unit under attack",
+   "category": "Units",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_variableOperations": {
+   "title": "Compare variable",
+   "category": "Variables",
+   "kind": "state",
+   "not": "flip",
+   "midchain": "compare"
+  },
+  "c_zonesCaptured": {
+   "title": "Zones owned",
+   "category": "Zones and map",
+   "kind": "state",
+   "not": "param"
+  },
+  "c_zonesSideCaptured": {
+   "title": "Zones owned by side",
+   "category": "Zones and map",
+   "kind": "state",
+   "not": "param"
+  }
+ },
+ "hud_variables": [
+  "force",
+  "team1_points",
+  "team2_points",
+  "force_elimination",
+  "civs_alive",
+  "local_forces"
+ ]
+}

@@ -94,7 +94,7 @@ function render() { const W = cv.width = cv.clientWidth, H = cv.height = cv.clie
       dr.pts.forEach(p => { const s = W2S(p[0], p[1]); ctx.fillStyle = '#ffeb3b'; ctx.fillRect(s[0] - 3, s[1] - 3, 6, 6); }); }
     if (ct === 'stamp') drawBuilding(ghost(), 'ghost', P);
   }
-  if (S.GP && (S.mode === 'gameplay' || S.zShow.size)) drawGP(P);     // outside Gameplay: only the modes ticked in View › Show zones for, read only
+  if (S.GP && (S.mode === 'gameplay' || S.mode === 'script' || S.zShow.size)) drawGP(P);     // outside Gameplay: only the modes ticked in View › Show zones for, read only
   if (S.layers.mark) drawMarkup(P);
   if (S.pulse) { const s = W2S(S.pulse.x, S.pulse.y), f = (performance.now() - S.pulse.t) / 1500; ctx.beginPath(); ctx.arc(s[0], s[1], 10 + 50 * f, 0, 7); ctx.strokeStyle = `rgba(255,235,59,${Math.max(0, 1 - f)})`; ctx.lineWidth = 3; ctx.stroke(); }
   if (S.alignIdx >= 0 && S.SATS[S.alignIdx]) { const s = S.SATS[S.alignIdx], h = satHandles(s); P(h.slice(0, 4).map(x => x.w).concat([h[0].w])); ctx.strokeStyle = '#ffeb3b'; ctx.lineWidth = 2; ctx.stroke();
@@ -128,10 +128,11 @@ function drawGP(P) { const z = S.cam.z, TT = ZT(), cfg = cfgById(S.cfgSel), inCf
     ctx.strokeStyle = '#4fc3f7'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(f[0], f[1]); ctx.lineTo(ks[0], ks[1]); ctx.stroke(); ctx.fillStyle = '#4fc3f7'; ctx.beginPath(); ctx.arc(ks[0], ks[1], 6, 0, 7); ctx.fill();
     if (!B.circle) for (const q of boxCorners(B)) { const s = W2S(q[0], q[1]); ctx.fillStyle = '#fff'; ctx.fillRect(s[0] - 5, s[1] - 5, 10, 10); ctx.strokeStyle = '#4fc3f7'; ctx.strokeRect(s[0] - 5, s[1] - 5, 10, 10); } };
   const ro = S.mode !== 'gameplay'; let shown = null;
-  if (ro) { shown = new Set(); const usedAny = new Set(); for (const c of S.GP.configs) { const u = cfgUsed(c); u.forEach(v => usedAny.add(v)); if (S.zShow.has(c.mode)) u.forEach(v => shown.add(v)); }
+  if (S.mode === 'script') shown = null;
+  else if (ro) { shown = new Set(); const usedAny = new Set(); for (const c of S.GP.configs) { const u = cfgUsed(c); u.forEach(v => usedAny.add(v)); if (S.zShow.has(c.mode)) u.forEach(v => shown.add(v)); }
     if (S.zShow.has('_free')) S.GP.zones.forEach(q => { if (!usedAny.has(q.id)) shown.add(q.id); }); }
   for (const zn of S.GP.zones) { if (shown && !shown.has(zn.id)) continue; const t = TT[zn.type] || {}, B = zBox(zn), col = t.color || '#c9ced5', on = !ro && S.zSel === zn.id;
-    let a = 1; if (pick) a = (!pickType || zn.type === pickType) ? 1 : 0.2; else if (inCfg) a = used.has(zn.id) ? 1 : 0.3;
+    let a = 1; if (pick) a = (!pickType || zn.type === pickType) ? 1 : 0.2; else if (inCfg) a = used.has(zn.id) ? 1 : 0.3; if (S.mode === 'script' && app.scriptZoneLit) a = app.scriptZoneLit(zn);
     ctx.globalAlpha = a;
     if (B.circle) { const c = W2S(B.c[0], B.c[1]); ctx.beginPath(); ctx.arc(c[0], c[1], B.r * z, 0, 7); } else P(boxCorners(B).concat([boxCorners(B)[0]]));
     ctx.fillStyle = col + (on ? '44' : '22'); ctx.fill(); ctx.lineWidth = on ? 3 : 2; ctx.strokeStyle = on ? '#4fc3f7' : col; if (t.kind === 'passive') ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]);
@@ -244,6 +245,7 @@ cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('wheel', e => { e.preventDefault(); const w0 = S2W(e.offsetX, e.offsetY); S.cam.z = Math.max(0.05, Math.min(40, S.cam.z * Math.exp(-e.deltaY * 0.0015))); const w1 = S2W(e.offsetX, e.offsetY); S.cam.x += w0[0] - w1[0]; S.cam.y += w0[1] - w1[1]; render(); app.status(); }, {passive: false});
 function startRot(c) { const b0 = S.sel.find(i => i.k === 'b'); return {c, a0: Math.atan2(S.mouse.wy - c[1], S.mouse.wx - c[0]), applied: 0, yaw0: b0 ? rad(objOf(b0).yaw_deg) : null}; }
 cv.addEventListener('mousedown', e => { app.closeMenus(); const w = S2W(e.offsetX, e.offsetY); S.mouse.wx = w[0]; S.mouse.wy = w[1]; const ct = ctool(), L = S.L;
+  if (S.mode === 'script') { if (e.button === 0 && app.scriptMapClick && app.scriptMapClick(w)) return; S.drag = {mode: 'pan', sx: e.offsetX, sy: e.offsetY, cx: S.cam.x, cy: S.cam.y}; return; }   // the map below the script graph: look and pick only
   if (e.button === 2 && S.draw) { S.draw.pts.pop(); S.draw.snaps.pop(); if (!S.draw.pts.length) S.draw = null; render(); return; }
   if (e.button === 1 || e.button === 2) { S.drag = {mode: 'pan', sx: e.offsetX, sy: e.offsetY, cx: S.cam.x, cy: S.cam.y}; return; }
   if (S.alignIdx >= 0) { const h = satHit(e.offsetX, e.offsetY); if (h) { const s = S.SATS[S.alignIdx]; S.drag = {mode: 'sat', h, w0: w, m0: s.m.slice(), t0: s.t.slice()}; return; } }
@@ -284,7 +286,7 @@ cv.addEventListener('mousedown', e => { app.closeMenus(); const w = S2W(e.offset
   const h = hit(w);
   if (h) { if (e.shiftKey) { if (isSel(h.k, h.id)) S.sel = S.sel.filter(s => !(s.k === h.k && s.id === h.id)); else S.sel.push(h); } else if (!isSel(h.k, h.id)) S.sel = [h]; S.selPt = null; app.panel(); snap_(); S.drag = {mode: 'move', last: w, moved: false}; render(); return; }
   if (!e.shiftKey) { S.sel = []; if (S.SIM) S.SIM = null; } S.selPt = null; S.drag = {mode: 'box', w0: w}; app.panel(); render(); });
-cv.addEventListener('dblclick', e => { if (!S.L || ctool() !== 'select' || S.sel.length !== 1 || S.sel[0].k === 'b') return; const w = S2W(e.offsetX, e.offsetY), o = objOf(S.sel[0]); if (!o) return;
+cv.addEventListener('dblclick', e => { if (S.mode === 'script') return; if (!S.L || ctool() !== 'select' || S.sel.length !== 1 || S.sel[0].k === 'b') return; const w = S2W(e.offsetX, e.offsetY), o = objOf(S.sel[0]); if (!o) return;
   if (S.sel[0].k === 'fl' || S.sel[0].k === 'wr' || S.sel[0].k === 'cl' || S.sel[0].k === 'fn') { const d = polyDist(w, o.pts); if (d[0] < 10 / S.cam.z) { snap_(); if (o.pieces) o.pieces.splice(d[3], 1, null, null); o.pts.splice(d[3] + 1, 0, d[2]); S.selPt = d[3] + 1; render(); } return; }
   if (S.sel[0].k === 'z' || S.sel[0].k === 'f' || S.sel[0].k === 'wl') { const d = polyDist(w, o.pts.concat([o.pts[0]])); if (d[0] < 10 / S.cam.z) { snap_(); o.pts.splice(d[3] + 1, 0, d[2]); S.selPt = d[3] + 1; render(); } return; }
   if (o.kind === 'bridge') return; const c = curveOf(o), d = polyDist(w, c.pts); if (d[0] < Math.max(10 / S.cam.z, o.width_m / 2)) { snap_(); const k = c.seg[d[3]]; spl(o, k + 1, 0, d[2]); S.selPt = k + 1; render(); } });
@@ -347,7 +349,7 @@ function finishDraw() { const dr = S.draw; if (!dr) return; const k = dr.kind, k
   else { const nc = newCls[k], cw = RCLS[nc] ? RCLS[nc].width : (k === 'road' ? 6 : 2.5); L.spines.push({id, kind: k, cls: nc, cls_set: true, name: '', width_m: cw, smooth: S.drawSmooth, pts: keep, src: 'editor'}); sn.forEach(s => joinT(s)); }
   S.sel = [{k: k === 'lot' ? 'z' : 's', id}]; app.panel(); render(); }     // the drawing tool stays on for the next one
 // ---------- keys ----------
-window.addEventListener('keydown', e => { const tg = e.target.tagName; if (tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA') return; const k = e.key.toLowerCase(), L = S.L;
+window.addEventListener('keydown', e => { if (S.mode === 'script') return; const tg = e.target.tagName; if (tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA') return; const k = e.key.toLowerCase(), L = S.L;
   if (k === 'escape' && app.closeOverlays()) return;
   if (e.ctrlKey && k === 'z') { doUndo(); e.preventDefault(); return; } if (e.ctrlKey && (k === 'y' || (e.shiftKey && k === 'z'))) { doRedo(); e.preventDefault(); return; }
   if (e.ctrlKey && k === 's') { saveLayout(true); app.flash('Saved. (The project also saves by itself as you work.)'); e.preventDefault(); return; }

@@ -18,7 +18,8 @@ import http.server, socketserver, json, os, sys, argparse, threading, urllib.par
 mimetypes.add_type("image/webp", ".webp")
 ap = argparse.ArgumentParser(); here = os.path.dirname(os.path.abspath(__file__))
 ap.add_argument("--map", default=None); ap.add_argument("--port", type=int, default=None)   # --port: default Preferences' port (paths.port(), 8780)   # --map: a map folder; default: the last project loaded (editor_last.json), else the first found
-ap.add_argument("--no-browser", action="store_true"); ap.add_argument("--v2", action="store_true"); a = ap.parse_args()   # --v2: open the new editor
+ap.add_argument("--no-browser", action="store_true"); ap.add_argument("--v2", action="store_true"); a, _extra = ap.parse_known_args()   # --v2: open the new editor. Unknown arguments are ignored (12 Dec: a stale shortcut passed powershell's), so the editor still starts
+if _extra: print("Ignored unknown arguments:", " ".join(_extra), flush=True)
 ED2 = os.path.abspath(os.path.join(here, "..", "editor2")); sys.path.insert(0, ED2); sys.dont_write_bytecode = True; import paths; sys.dont_write_bytecode = False
 if a.port is None: a.port = paths.port()
 import socket as _sk                                                   # already running (a second start, the launcher): open the page and stop

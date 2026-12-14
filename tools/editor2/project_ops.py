@@ -209,9 +209,26 @@ def modes(root, P):
     for c in G.get("configs", []):
         M = D["modes"].get(c.get("mode"), {}); need = cfg_needs(G, c)
         if not need and not M.get("export"): need = ["its export comes in the next step"]
-        out.append(dict(key=c["id"], name=c.get("name") or M.get("name"), mode=c.get("mode"), mode_name=M.get("name"), family=M.get("family"), stem=c.get("stem"),
+        fam = M.get("family")
+        if c.get("mode") == "custom": fam = c.get("plays_as") if c.get("plays_as") in ("skirmish", "campaign") else "uprising"     # plays as (📄5.2g §6)
+        out.append(dict(key=c["id"], name=c.get("name") or M.get("name"), mode=c.get("mode"), mode_name=M.get("name"), family=fam, stem=c.get("stem"),
                         ready=not need, needs="; ".join(need), later=not M.get("export")))
     return out
+def stock_origin(root, P):
+    """(stock map name, its folder: base | Resistance | Legion | Canada) for a project made from a stock map, else (None, None)"""
+    s = P.get("stock") or {}
+    if s.get("name"): return s["name"], s.get("source") or "base"
+    L = P.get("lighting") or {}                                       # made before 13 Dec 20:40: the import set the lighting and kept the script
+    if L.get("name") and os.path.exists(os.path.join(root, (P.get("game_name") or "map") + "_stock.swt")): return L["name"], L.get("source") or "base"
+    return None, None
+def stock_role(name, source):
+    """what a stock map is in the game: a skirmish map, an Uprising sector battle, or a campaign mission (user, 13 Dec 20:23)"""
+    if name.startswith("skirmish"): return "skirmish"
+    if source == "Resistance" and re.match(r"dlc2_\d+_", name): return "uprising"
+    return "campaign"
+def is_sector(c):
+    """a configuration that plays as an Uprising sector battle: the Uprising modes, and Custom ones set to play as one"""
+    return c.get("mode") in UP_TEMPLATES or (c.get("mode") == "custom" and (c.get("plays_as") or "uprising") == "uprising")
 UP_TEMPLATES = {"up_capture": "dlc2_3_capture", "up_elimination": "dlc2_2_total_elimination", "up_domination": "dlc2_5_domination", "up_convoy": "dlc2_19_elimination"}
 _STOCK = {"start": lambda i: f"spawn_{i + 1}", "ally": lambda i: f"spawn_{i + 1}_ally", "pullout": lambda i: f"evac_{i + 1}", "escape": lambda i: f"retreat_{i + 1}",
           "gather": lambda i: f"concentrator_{i + 1}", "point": lambda i: "point1", "points": lambda i: f"point{i + 1}", "supply": lambda i: f"supply_{i // 4 + 1}_base_{i % 4 + 1}",
@@ -275,7 +292,7 @@ def dom_v1(G, c):
     for n in (1, 2, 3, 4):
         z = Z.get(S_.get(f"p{n}"))
         if z: sp[f"player{n}_spwn"] = dict(xy=z["xy"], size=z.get("size"), yaw_deg=z.get("yaw_deg"))
-    return {"template": T_, "sizes": G.get("sizes") or dict(SIZES), "sides": SIDES, "display_name": c.get("title") or c.get("name"), "spawns": sp,
+    return {"template": T_, "mode": c["mode"], "sizes": G.get("sizes") or dict(SIZES), "sides": SIDES, "display_name": c.get("title") or c.get("name"), "spawns": sp,
             "points": [{k: v for k, v in dict(xy=z["xy"], size=z.get("size"), yaw_deg=z.get("yaw_deg"), name=f"point_{i + 1}", letter=chr(65 + i), label=z.get("name")).items() if v is not None} for i, z in enumerate(pts)],
             "heli": {sd: [dict(xy=Z[x]["xy"], r=Z[x].get("r")) for x in S_.get(f"heli{sd}") or [] if x in Z] for sd in ("1", "2")},     # empty: the export places 5
             "arty": {sd: [dict(xy=Z[x]["xy"], r=Z[x].get("r")) for x in S_.get(f"arty{sd}") or [] if x in Z] for sd in ("1", "2")}}
@@ -367,17 +384,66 @@ def export_names(G, c):
             else: nm = _STOCK[k](i) if k in _STOCK else None
             if nm and x not in out: out[x] = nm
     return out
+def units_from_stock(upath, G):
+    """a stock map's pre-placed units (its .units.swp) as editor units: each keeps its stock records (a squad with its members),
+    written back unchanged unless moved or edited (📄6.2a 13 Dec 20:20: without them a stock script's groups do not exist)"""
+    import swsio
+    _, R = swsio.read(upath); zid = {}
+    for z in G.get("zones", []): zid.setdefault(z.get("stock_name") or z.get("name"), z["id"])
+    tb_ = lambda r: str(swsio.get(r, "script_id") or "").split("/")[-1].split(".txt")[0]
+    heads = {swsio.get(r, "squad_id") for r in R if tb_(r) == "squads"}
+    mem = {}
+    for i, r in enumerate(R):
+        if tb_(r) == "humans" and swsio.get(r, "squad_id") in heads: mem.setdefault(swsio.get(r, "squad_id"), []).append(i)
+    out = []
+    for i, r in enumerate(R):
+        tb = tb_(r)
+        if tb == "humans" and swsio.get(r, "squad_id") in heads: continue
+        sn = str(swsio.get(r, "script_id")).split("#")[-1]; x, y = swsio.get(r, "position")[:2]; q = swsio.get(r, "orientation") or [0, 0, 0, 1]
+        g = lambda k, d="": swsio.get(r, k) if swsio.get(r, k) is not None else d
+        p = dict(preset=g("upgrade_preset"), name=g("name"), group=g("group_name"), tags=g("tags"), level=g("level", 0), behavior=g("behavior_mode", "normal"),
+                 ai_type=g("ai_type", "script"), patrol_zones=[zid[n] for n in str(g("patrol_zones")).split() if n in zid])
+        if tb != "squads": p.update(crew=g("crew"), fuel=g("fuelQuantity", 100.0), ammo=g("ammoQuantity", 100.0), hull_down=g("hull_down") == "true")
+        u = dict(id="s%d" % (len(out) + 1), key=f"{tb}:{sn}", xy=[round(x, 2), round(y, 2)], yaw_deg=round(math.degrees(-2 * math.atan2(q[0], q[3])) % 360, 2), team=g("team", "player"), p=p, src="stock")
+        idx = [i] + mem.get(swsio.get(r, "squad_id"), [])
+        u["stock"] = dict(records=[[list(f) for f in R[k]] for k in idx], order=idx, xy=list(u["xy"]), yaw_deg=u["yaw_deg"], team=u["team"], p=json.loads(json.dumps(p)), key=u["key"])
+        out.append(u)
+    return out
+def _stock_unit_records(u, stem, zat, names, Zn):
+    """a unit from the stock map: its own records, changed only where the map maker moved or edited it"""
+    import copy as _c, swsio
+    st = u["stock"]; R = _c.deepcopy(st["records"]); p = u.get("p") or {}
+    dx, dy = u["xy"][0] - st["xy"][0], u["xy"][1] - st["xy"][1]; dyaw = math.radians((u.get("yaw_deg") or 0) - st["yaw_deg"])
+    moved = abs(dx) > 0.01 or abs(dy) > 0.01 or abs(dyaw) > 1e-4
+    q_ = lambda deg: [math.sin(-math.radians(deg) / 2), 0.0, 0.0, math.cos(-math.radians(deg) / 2)]
+    for r in R:
+        if swsio.get(r, "spawnName") is not None and swsio.get(r, "spawnName") != stem: swsio.set_(r, "spawnName", stem, 2)   # a record without one stays without
+        if moved:
+            x, y, z = swsio.get(r, "position"); ox, oy = x - st["xy"][0], y - st["xy"][1]; c, s = math.cos(dyaw), math.sin(dyaw)
+            nx, ny = st["xy"][0] + dx + ox * c - oy * s, st["xy"][1] + dy + ox * s + oy * c
+            swsio.set_(r, "position", [nx, ny, zat(nx, ny)], 5)
+            q = swsio.get(r, "orientation") or [0, 0, 0, 1]; swsio.set_(r, "orientation", q_((math.degrees(-2 * math.atan2(q[0], q[3])) + math.degrees(dyaw)) % 360), 7)
+        if u.get("team") != st["team"]: swsio.set_(r, "team", u.get("team") or "player", 2)
+    h = R[0]; sp = st["p"]
+    for k, f, t in (("name", "name", 2), ("group", "group_name", 2), ("tags", "tags", 2), ("behavior", "behavior_mode", 2), ("ai_type", "ai_type", 2)):
+        if p.get(k, "") != sp.get(k, ""): swsio.set_(h, f, p.get(k) or "", t)
+    if p.get("level") != sp.get("level"): swsio.set_(h, "level", int(p.get("level") or 0), 0)
+    if p.get("patrol_zones") != sp.get("patrol_zones"):
+        swsio.set_(h, "patrol_zones", " ".join(names.get(z) or (Zn.get(z) or {}).get("name", "") for z in p.get("patrol_zones") or [] if names.get(z) or Zn.get(z)), 2)
+    return R
 def _uid(*a): return int(hashlib.sha1("|".join(map(str, a)).encode()).hexdigest()[:8], 16) or 1
 def write_units(G, c, build, base, stem):
     """<stem>.units.swp from the configuration's units: vehicles one record each, a squad its record plus one per member
     (standing in rows of three, 2.5 m apart, centred on its point), as the official editor writes them (units.py)"""
     import swsio, landio
-    U = c.get("units") or []; cat = units_catalogue(); CAT = {e["key"]: e for e in cat.get("units", [])}
+    U = c.get("units") or []; cat = units_catalogue(); kept = []; CAT = {e["key"]: e for e in cat.get("units", [])}
     _, hm, H = landio.read_height(open(os.path.join(build, base + ".land"), "rb").read()); N = H.shape[0]
     zat = lambda x, y: float(H[min(max(int(round(y)), 0), N - 1), min(max(int(round(x)), 0), N - 1)])
     q_ = lambda deg: [math.sin(-math.radians(deg) / 2), 0.0, 0.0, math.cos(-math.radians(deg) / 2)]
     names = export_names(G, c); Zn = {z["id"]: z for z in G.get("zones", [])}; recs = []; miss = []
     for n, u in enumerate(U):
+        if u.get("stock") and u.get("key") == u["stock"].get("key") and (u.get("p") or {}).get("preset", "") == u["stock"]["p"].get("preset", ""):
+            kept.extend(zip(u["stock"].get("order") or [10 ** 6] * len(u["stock"]["records"]), _stock_unit_records(u, stem, zat, names, Zn))); continue
         e = CAT.get(u.get("key")); tb, sn = u["key"].split(":", 1)
         if not e: miss.append(sn)
         p = u.get("p") or {}; x, y = u["xy"]; yaw = float(u.get("yaw_deg") or 0); team = u.get("team") or "player"
@@ -414,6 +480,7 @@ def write_units(G, c, build, base, stem):
                           ["position", 5, [float(x), float(y), zat(x, y)]], ["inventory", 2, pre.get("inventory", "")], ["base_upgrade_id", 2, up],
                           ["entity_id", 0, _uid(stem, u["id"], "entity")]] + tail()
             recs.append(r)
+    recs = [r for _, r in sorted(kept, key=lambda k: k[0])] + recs           # the stock map's units first, in their file's order
     swsio.write(os.path.join(build, stem + ".units.swp"), recs)
     src = sorted({(CAT.get(u["key"]) or {}).get("source", "game") for u in U})
     return f"{stem}.units.swp: {len(U)} units, {len(recs)} records" + (f"; not in the unit list (kept as placed): {', '.join(sorted(set(miss)))}" if miss else "") + (f"; from {', '.join(src)}" if len(src) > 1 else "")
@@ -492,12 +559,21 @@ def export_plan(root, layout, P, opts):
         c = CF[cid]
         if c["mode"] in ("domination_1v1", "domination_2v2"):
             gpj = os.path.join(root, "_gp_" + c["stem"] + ".json"); json.dump(dom_v1(G, c), open(gpj, "w"), indent=1)
-            steps.append(["tools/layout/gameplay.py", gpj, layout, out, os.path.join(DATA, "domination"), os.path.join(DATA, "domination"), "--name", c["stem"]] + (["--custom-minimap", cust] if os.path.exists(cust) else []))
+            steps.append(["tools/layout/gameplay.py", gpj, layout, out, os.path.join(DATA, "domination"), os.path.join(DATA, "domination"), "--name", c["stem"]] + (["--custom-minimap", cust] if os.path.exists(cust) else []) + ([] if P.get("minimap_edge", True) else ["--minimap-no-edge"]))
         elif c["mode"] in UP_TEMPLATES:
             ucj = os.path.join(root, "_up_" + c["stem"] + ".json"); U = up_cfg(G, c, P, layout)
             if os.path.exists(cust): U["custom_minimap"] = cust
+            U["minimap_edge"] = P.get("minimap_edge", True)
             json.dump(U, open(ucj, "w"), indent=1)
             steps.append(["tools/layout/uprising.py", ucj, layout, out, os.path.join(DATA, "uprising"), os.path.join(DATA, "domination")])
+        elif c["mode"] == "custom":                                    # its own thing (📄5.2g §6): zones under their own names, its own script
+            import script_ops
+            ccj = os.path.join(root, "_custom_" + c["stem"] + ".json"); CC = script_ops.custom_cfg(G, c, P, gpdefs(), root)
+            if os.path.exists(cust): CC["custom_minimap"] = cust
+            CC["minimap_edge"] = P.get("minimap_edge", True)
+            json.dump(CC, open(ccj, "w"), indent=1)
+            steps.append(["tools/layout/custom.py", ccj, layout, out, DATA])
+            steps.append(lambda c=c: __import__("script_ops").compile_to(root, P, c, out))
         if c.get("units") or c["mode"] in UP_TEMPLATES:                 # the configuration's units (Uprising writes an empty file first)
             steps.append(lambda c=c: write_units(G, c, out, name, c["stem"]))
     def placeholder():
@@ -541,7 +617,7 @@ def export_plan(root, layout, P, opts):
         return f"configurations {', '.join(extra)}: {len(base)} map files each, with their own zones, script and settings"
     steps.append(stems)
     UPR = opts.get("uprising") or G.get("uprising") or {}
-    if kind == "final" and not bare and UPR.get("sector") and any(CF[cid]["mode"] in UP_TEMPLATES for cid in sel):
+    if kind == "final" and not bare and UPR.get("sector") and any(is_sector(CF[cid]) for cid in sel):
         UPR = dict(UPR, attack=[x for x in UPR.get("attack", []) if x in sel], defense=[x for x in UPR.get("defense", []) if x in sel])
         steps.append(lambda: write_global_map(ms, int(UPR["sector"]), [CF[x]["stem"] for x in UPR["attack"]], [CF[x]["stem"] for x in UPR["defense"]], bool(UPR.get("keep_stock"))))
     def minimaps_and_record():
@@ -549,6 +625,8 @@ def export_plan(root, layout, P, opts):
         if os.path.isdir(mm):
             dst = os.path.join(os.path.dirname(ms), "textures", "minimaps"); os.makedirs(dst, exist_ok=True)      # <mod>/basis/textures/minimaps
             for f in os.listdir(mm): shutil.copyfile(os.path.join(mm, f), os.path.join(dst, f))
+            wp = os.path.join(root, WS_FILE)                                # Game › Workshop picture, if made: beside the mod, not in the game's files
+            if kind == "final" and os.path.exists(wp): shutil.copyfile(wp, os.path.join(mod_root(ms), WS_FILE)); msg.append("Workshop picture -> the mod folder")
             msg.append(f"minimaps -> {dst}")
         if os.path.isdir(final): shutil.rmtree(final)
         os.replace(out, final)
@@ -563,6 +641,18 @@ def export_plan(root, layout, P, opts):
         if os.path.isdir(g): shutil.rmtree(g)                          # graded heights: remade by every export
         return "\n".join(msg)
     steps.append(minimaps_and_record)
+    def campaign_dlc():                                               # a DLC's campaign mission sits in that DLC's folders of the mod
+        nm, src = stock_origin(root, _P(root)); moved = []
+        if not nm or src == "base": return "campaign: base game, in basis/spawns"
+        for cid in sel:
+            c = CF[cid]
+            if c.get("mode") != "custom" or c.get("plays_as") != "campaign": continue
+            for a, b in ((ms, os.path.join(mod_root(ms), "dlc", src, "basis", "spawns")), (os.path.join(os.path.dirname(ms), "textures", "minimaps"), os.path.join(mod_root(ms), "dlc", src, "basis", "textures", "minimaps"))):
+                if not os.path.isdir(a): continue
+                for f in os.listdir(a):
+                    if f.split(".")[0] in (c["stem"], c["stem"] + "_b", c["stem"] + "_f"): os.makedirs(b, exist_ok=True); shutil.move(os.path.join(a, f), os.path.join(b, f)); moved.append(f)
+        return f"campaign: {len(moved)} files into dlc/{src} ({', '.join(sorted(moved)[:6])}{'…' if len(moved) > 6 else ''})" if moved else "campaign: nothing to move"
+    if not bare: steps.append(campaign_dlc)
     if kind == "final":
         TT = {d["id"]: d for d in (opts.get("configs") or [])}
         def strres_all():
@@ -585,11 +675,20 @@ def export_plan(root, layout, P, opts):
                 for v in ("", "_b", "_f"):
                     f = os.path.join(src_mm, st + v + ".dds")
                     if os.path.exists(f): os.makedirs(mm, exist_ok=True); shutil.copyfile(f, os.path.join(mm, st + v + ".dds")); n += 1
+            if os.path.exists(os.path.join(root, WS_FILE)): shutil.copyfile(os.path.join(root, WS_FILE), os.path.join(bare_dir, WS_FILE)); n += 1   # the Workshop picture, at the top
             P2 = _P(root); P2["final_output"] = "bare"; P2["bare_dir"] = bare_dir; _save(root, P2)
             return f"bare export: {n} files -> {bare_dir} (spawns, textures/minimaps)"
         if bare: steps.append(bare_copy)
         else:
             steps.append(strres_all); steps.append(tdfmm)
+            for cid in sel:                                          # a Custom configuration's messages, objectives, dialogs and their audio
+                if CF[cid]["mode"] != "custom": continue
+                def text(c=CF[cid]):
+                    import script_ops
+                    log, keys = script_ops.write_text(root, _P(root), ms, c.get("plays_as") or "uprising", prefs_get().get("game_dir"), mod_root(ms), os.path.join(root, "editor_saves"), stock_origin(root, _P(root))[1])
+                    if keys and opts.get("tdfmm"): log += "\n" + script_ops.set_tdfmm_keys(mod_root(ms), keys)
+                    return log
+                steps.append(text); break
         def ready():
             st = status(root, _P(root))["bake"]
             if st in ("baked", "carried"): return "READY: the map is baked and ready to play"
@@ -1396,6 +1495,16 @@ def new_from_existing(work, title, game_name, stock, biome, roads="convert"):
     P_ = json.load(open(os.path.join(root, "project.json"), encoding="utf-8")); P_["lighting"] = dict(name=nm, source=src or "base", env=None)
     json.dump(P_, open(os.path.join(root, "project.json"), "w", encoding="utf-8"), indent=1)
     Gz = zones_from_stock(base + ".zones.swp", nm, P_.get("game_name"))
+    if os.path.exists(base + ".swt"):                                 # the map's own script, for a Custom configuration (📄5.2g §6)
+        shutil.copyfile(base + ".swt", os.path.join(root, (P_.get("game_name") or "map") + "_stock.swt"))
+        if os.path.exists(base + ".set"): shutil.copyfile(base + ".set", os.path.join(root, (P_.get("game_name") or "map") + "_stock.set"))   # its skirmish settings (game type, factions)
+        if Gz is not None and not Gz.get("configs"):                 # no standard mode fits: a Custom configuration that starts from it
+            Gz["configs"].append(dict(id="c1", mode="custom", name="Custom (from " + nm + ")", stem=P_.get("game_name"), slots={}, opt={},
+                                      plays_as=stock_role(nm, src or "base"), start_from="stock",
+                                      units=units_from_stock(base + ".units.swp", Gz) if os.path.exists(base + ".units.swp") else []))   # its pre-placed units, kept as they are
+    P_["stock"] = dict(name=nm, source=src or "base"); json.dump(P_, open(os.path.join(root, "project.json"), "w", encoding="utf-8"), indent=1)
+    for c_ in (Gz or {}).get("configs", []):
+        if c_.get("mode") == "custom" and c_.get("plays_as") == "campaign": c_["stem"] = nm        # it replaces the stock mission: its own name
     if Gz: json.dump(Gz, open(os.path.join(root, (P_.get("game_name") or "map") + "_gameplay.json"), "w", encoding="utf-8"), indent=1)
     if roads == "keep":
         k = rr.keep_original(base + ".land", base + ".sws" if os.path.exists(base + ".sws") else None, os.path.join(root, "original_roads"))
@@ -1456,7 +1565,8 @@ def zones_from_stock(zpath, stock_name, game_name):
         if ztype == "gather" and dom: ztype = "skip"                # Domination's gathering zones are the export's helpers
         if ztype == "skip": continue
         zid = f"z{len(G['zones']) + 1}"
-        z = dict(id=zid, type=ztype, name=nm, xy=[round(x, 1), round(y, 1)], yaw_deg=yaw, stock_name=nm, stock_kind=kind)
+        z = dict(id=zid, type=ztype, name=nm, xy=[round(x, 1), round(y, 1)], yaw_deg=yaw, stock_name=nm, stock_kind=kind, stock_active=str(swsio.get(r, "active") or "deactive"),
+                 stock_record=[list(f) for f in r])                 # the whole stock record: its links to the map's objects and its own radii stay (test 30)
         if (T_.get(ztype, {}).get("shape") == "circle") != circle: z["shape"] = "circle" if circle else "rect"     # the stock map's own shape wins
         if circle: z["r"] = round(float(swsio.get(r, "radius") or 10), 1)
         else: z["size"] = [round(float(swsio.get(r, "size.x") or 10), 1), round(float(swsio.get(r, "size.y") or 10), 1)]
@@ -1479,6 +1589,11 @@ def zones_from_stock(zpath, stock_name, game_name):
         G["configs"].append(dict(id="c1", mode=mode, name=M["name"] + " (from " + stock_name + ")", stem=game_name, slots=slots, opt=opt))
     G["source"] = dict(stock=stock_name, mode=mode, zones=len(recs))
     return G
+def square_crop(A):
+    """the centred square of a heightmap that is not square (user report 13 Dec: an 893 x 891 image was refused); the New map
+    preview draws the same square (Math.floor offsets), so the play area fractions match"""
+    h, w = A.shape[:2]; n = min(h, w); y0, x0 = (h - n) // 2, (w - n) // 2
+    return A[y0:y0 + n, x0:x0 + n]
 def new_from_heightmap(work, title, game_name, data, lo, hi, size, play, biome):
     """data: image bytes; lo/hi: metres for black/white (None for float TIFF); size: 512/1024/2048 m; play: [x0, y0, x1, y1] as
     fractions of the image (0..1, image top = north); returns (folder, steps) - steps make the terrain build and the editor."""
@@ -1493,7 +1608,7 @@ def new_from_heightmap(work, title, game_name, data, lo, hi, size, play, biome):
     im = Image.open(io.BytesIO(data)); A = np.array(im)
     if A.ndim == 3: A = A[..., :3].mean(-1)
     A = A.astype(np.float64)
-    if A.shape[0] != A.shape[1]: raise ValueError(f"The image is {A.shape[1]} x {A.shape[0]}: it must be square.")
+    A = square_crop(A)                                                   # not square: the centred square (the New map preview shows the same)
     if im.mode == "F": Z = A
     else:
         if lo is None or hi is None: raise ValueError("Say what black and white mean in metres.")
@@ -1658,7 +1773,7 @@ def prefs_get():
     if os.path.basename(py).lower() == "pythonw.exe": py = os.path.join(os.path.dirname(py), "python.exe")
     return dict(game_dir=g, mods_dir=mods if mods and os.path.isdir(mods) else None, how=how, saved=P.get("game_dir"),
                 port=paths.port(), default_port=paths.DEFAULT_PORT,
-                mcp=dict(name="tdf-map-editor", command=py, args=[os.path.join(MB, "tools", "mcp", "editor_mcp.py")]))   # any MCP client (user, 10 Dec 15:24: not tied to one)
+                mcp=dict(name="TDFDMapTools", command=py, args=[os.path.join(MB, "tools", "mcp", "maptools_mcp.py")]))   # one server, TDFDMapTools (user, 13 Dec 21:43)   # any MCP client (user, 10 Dec 15:24: not tied to one)
 # ---------- Game › Lighting (📄5.2f): the look of a stock map, read from the user's own game files ----------
 def _gamepak():
     d = os.path.dirname(os.path.abspath(__file__))
@@ -1699,14 +1814,65 @@ def write_lighting(P, out, name):
     b = _gamepak().read_lighting(g, L["name"], L.get("source"))
     open(os.path.join(out, name + ".lighting"), "wb").write(b); return f"lighting: {L['name']} ({L.get('env') or '?'})"
 # ---------- Game › Minimap: the drawn minimap (Final export, gameplay.py) or the user's own picture ----------
+MM_PREVIEW = "minimap_preview"
 def minimap_info(root, P):
     name = P.get("game_name"); d = os.path.join(root, "build_export", "minimaps"); le = P.get("last_export") or {}
     have = [v for v in ("", "_b", "_f") if os.path.exists(os.path.join(d, f"{name}{v}.png"))]
-    return dict(variants=have, when=le.get("when") if have else None, custom=os.path.exists(os.path.join(root, "minimap_custom.png")))
-def minimap_file(root, P, v, custom=False):
+    pv = os.path.join(root, MM_PREVIEW, f"{name}_b.png")
+    return dict(variants=have, when=le.get("when") if have else None, custom=os.path.exists(os.path.join(root, "minimap_custom.png")),
+                edge=P.get("minimap_edge", True), preview=time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(pv))) if os.path.exists(pv) else None)
+def minimap_draw(root, P, layout, cid=None, edge=None, workshop=None):
+    """Game › Minimap › Draw now (user, 13 Dec: not only at Final export): the three pictures as minimap.py draws them at export, from the
+    layout as it is now (buildings, trees, play area, the configuration's spawns and points) on the terrain, roads and lots of the
+    last export (else the terrain build). Written to <project>/minimap_preview; the export's own files are not touched."""
+    import numpy as np, landio, scene, importlib, minimap
+    if getattr(minimap, "_mt", None) != os.path.getmtime(minimap.__file__):     # the editor keeps running across updates of minimap.py: reload it when it changed
+        minimap = importlib.reload(minimap); minimap._mt = os.path.getmtime(minimap.__file__)    # (13 Dec: "make() got an unexpected keyword argument 'workshop'")
+    name = P.get("game_name")
+    if edge is not None and bool(edge) != P.get("minimap_edge", True):         # the "transparent outside the play area" box: kept for exports too
+        P2 = json.load(open(os.path.join(root, "project.json"), encoding="utf-8")) if os.path.exists(os.path.join(root, "project.json")) else {}
+        P2["minimap_edge"] = bool(edge); _save(root, P2); P["minimap_edge"] = bool(edge)
+    cands = [b for b in ("build_export", P.get("terrain_build")) if b and os.path.exists(os.path.join(root, b, f"{name}.land"))]
+    if not cands: raise ValueError("This map has no terrain build yet: make or export the map first.")
+    B = os.path.join(root, cands[0])
+    _, hm, H = landio.read_height(open(os.path.join(B, name + ".land"), "rb").read()); H = H.astype(np.float64)
+    lim = np.frombuffer(open(os.path.join(B, name + ".limits"), "rb").read(), "<f4").copy()
+    L = json.load(open(layout, encoding="utf-8"))
+    if L.get("play"): lim[1:5] = L["play"]
+    sc = scene.load(layout)
+    G = gameplay_get(root, P); doms = [c for c in G.get("configs", []) if c["mode"] in ("domination_1v1", "domination_2v2")]
+    c = next((q for q in doms if q["id"] == cid), doms[0] if doms else None); marks = []; hdr = None
+    if c:
+        V = dom_v1(G, c); hdr = os.path.join(DATA, "domination", V["template"] + ".dds")
+        marks = [(p_["xy"], (228, 228, 228, 255)) for p_ in V["points"]] + [(v["xy"], minimap.spawn_colour(k[6], c["mode"] == "domination_2v2", SIDES["1"]["slots"])) for k, v in V["spawns"].items()]
+    if not hdr or not os.path.exists(hdr): hdr = next(os.path.join(DATA, "domination", f) for f in sorted(os.listdir(os.path.join(DATA, "domination"))) if f.endswith(".dds"))
+    cust = os.path.join(root, "minimap_custom.png"); out = os.path.join(root, MM_PREVIEW); said = []
+    minimap.make(B, name, name, sc, H, lim, hdr, marks, cust if os.path.exists(cust) else None, lambda *a: said.append(" ".join(map(str, a))), out=out, edge=P.get("minimap_edge", True), workshop=workshop)
+    return dict(ok=True, preview=True, config=(c or {}).get("name") or (c or {}).get("mode"), ground=cands[0], note="; ".join(said))
+WS_LAYERS = ("tint", "grid", "cells", "poi", "cull", "name")
+WS_FILE = "workshop_preview.jpg"
+def workshop_picture(root, P, layout, opts, cid=None):
+    """Game › Workshop picture (user, 13 Dec 19:42): a picture for the map's Steam Workshop page, apart from the game's minimaps, with
+    the layers the user ticks: tint (the lobby's colour grading, else the ground's own colours), grid (lines and stars), cells (the
+    grid shading), poi (spawns and capture points of a Domination configuration), cull (outside the play area: the dotted design).
+    -> <project>/workshop_preview.jpg (1024 px); the choice is kept in project.json; Final export (Game ready) copies it to the mod folder."""
+    last = P.get("workshop_layers") or {}                                # layers not given keep the last choice (the AI tools may set only some)
+    o = {k: bool(opts[k]) if k in opts else bool(last.get(k, k != "cull")) for k in WS_LAYERS}
+    title = str(opts["title"] if "title" in opts else (P.get("workshop_title") or P.get("title") or "")).strip()[:60]
+    P2 = json.load(open(os.path.join(root, "project.json"), encoding="utf-8")) if os.path.exists(os.path.join(root, "project.json")) else {}
+    P2["workshop_layers"] = o; P2["workshop_title"] = title; _save(root, P2)
+    r = minimap_draw(root, P, layout, cid, None, dict(o, title=title, path=os.path.join(root, WS_FILE)))
+    return dict(ok=True, layers=o, config=r.get("config"), ground=r.get("ground"))
+def workshop_info(root, P):
+    f = os.path.join(root, WS_FILE)
+    return dict(layers=dict({k: k != "cull" for k in WS_LAYERS}, **(P.get("workshop_layers") or {})),
+                title=P.get("workshop_title") or P.get("title") or (P.get("game_name") or "").replace("tdf_", "").replace("_", " ").title(),
+                when=time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(f))) if os.path.exists(f) else None)
+def minimap_file(root, P, v, custom=False, preview=False):
     if custom: return os.path.join(root, "minimap_custom.png")
+    if v == "_workshop": return os.path.join(root, WS_FILE)
     if v not in ("", "_b", "_f"): raise ValueError("no such minimap")
-    return os.path.join(root, "build_export", "minimaps", f"{P.get('game_name')}{v}.png")
+    return os.path.join(root, MM_PREVIEW if preview else os.path.join("build_export", "minimaps"), f"{P.get('game_name')}{v}.png")
 def minimap_custom_put(root, data):
     import io
     from PIL import Image
@@ -1741,7 +1907,8 @@ def shortcuts_get():
     return dict(supported=bool(D) and bool(_sc_target()), target=_sc_target(), asked=bool(P.get("shortcuts_asked")),
                 **{k: os.path.exists(os.path.join(d, SC_NAME)) for k, d in D.items()})
 def shortcuts_put(body):
-    """body: {start: bool, desktop: bool} (missing keys: left as they are); always remembers that the question was answered"""
+    """Arguments are cleared: CreateShortcut opens an existing .lnk of the same name and keeps its arguments (12 Dec: the old
+    install.bat's powershell arguments ended up passed to Start map editor.bat). body: {start: bool, desktop: bool} (missing keys: left as they are); always remembers that the question was answered"""
     import subprocess
     D = _sc_dirs(); T = _sc_target(); done = []
     for k, d in D.items():
@@ -1750,7 +1917,7 @@ def shortcuts_put(body):
         if body[k]:
             env = dict(os.environ, SC_FILE=f, SC_TARGET=T, SC_DIR=os.path.dirname(T), SC_ICON=os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "imageres.dll") + ",109")
             r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
-                                "$s = New-Object -ComObject WScript.Shell; $l = $s.CreateShortcut($env:SC_FILE); $l.TargetPath = $env:SC_TARGET; "
+                                "$s = New-Object -ComObject WScript.Shell; $l = $s.CreateShortcut($env:SC_FILE); $l.TargetPath = $env:SC_TARGET; $l.Arguments = ''; "
                                 "$l.WorkingDirectory = $env:SC_DIR; $l.Description = 'TDF Map Editor'; $l.IconLocation = $env:SC_ICON; $l.Save()"],
                                env=env, capture_output=True, text=True, timeout=30, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             if r.returncode != 0 or not os.path.exists(f): raise ValueError(f"The {k} shortcut could not be made: {(r.stderr or r.stdout).strip()[:200]}")

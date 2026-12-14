@@ -128,5 +128,5 @@ json.dump({S.get(r, "name"): [round(v, 1) for v in S.get(r, "position")] for r i
 import minimap
 _dds = os.path.join(mm_stock, T + ".dds")
 if not os.path.exists(_dds): _dds = next(os.path.join(mm_stock, f) for f in sorted(os.listdir(mm_stock)) if f.endswith(".dds"))   # same 640x640 header for all
-marks = [(p["xy"], (228, 228, 228, 255)) for p in GP["points"]] + [((x, y), (60, 190, 200, 255) if int(nm[6]) in GP["sides"]["1"]["slots"] else (200, 45, 40, 255)) for nm, (x, y) in sp.items()]
-minimap.make(build, base, name, sc, H, lim, _dds, marks, CUSTOM, say)
+marks = [(p["xy"], (228, 228, 228, 255)) for p in GP["points"]] + [((x, y), minimap.spawn_colour(nm[6], GP.get("mode") == "domination_2v2" or "2vs2" in str(T), GP["sides"]["1"]["slots"])) for nm, (x, y) in sp.items()]
+minimap.make(build, base, name, sc, H, lim, _dds, marks, CUSTOM, say, edge="--minimap-no-edge" not in sys.argv)

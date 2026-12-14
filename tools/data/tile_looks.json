@@ -1,0 +1,2425 @@
+{
+"doc": "make_tile_looks.py: row i = pixels 16*i..16*i+15 of tile_looks.png",
+"rows": {
+"textures/tiles/_snw_cld_asphalt_01": 0,
+"textures/tiles/_snw_cld_asphalt_01a": 1,
+"textures/tiles/_snw_cld_asphalt_01b": 2,
+"textures/tiles/_snw_cld_asphalt_02": 3,
+"textures/tiles/_snw_cld_asphalt_02a": 4,
+"textures/tiles/_snw_cld_asphalt_02b": 5,
+"textures/tiles/_snw_cld_asphalt_03": 6,
+"textures/tiles/_snw_cld_asphalt_03b": 7,
+"textures/tiles/_snw_cld_farm_snow_01": 8,
+"textures/tiles/_snw_cld_farm_snow_01a": 9,
+"textures/tiles/_snw_cld_farm_snow_02": 10,
+"textures/tiles/_snw_cld_farm_snow_02a": 11,
+"textures/tiles/_snw_cld_forest_snow_01": 12,
+"textures/tiles/_snw_cld_forest_snow_02": 13,
+"textures/tiles/_snw_cld_forest_snow_03": 14,
+"textures/tiles/_snw_cld_forest_snow_04": 15,
+"textures/tiles/_snw_cld_ice_01": 16,
+"textures/tiles/_snw_cld_ice_02": 17,
+"textures/tiles/_snw_cld_ice_03": 18,
+"textures/tiles/_snw_cld_rubble_01": 19,
+"textures/tiles/_snw_cld_rubble_01a": 20,
+"textures/tiles/_snw_cld_rubble_red_01": 21,
+"textures/tiles/_snw_cld_rubble_red_01a": 22,
+"textures/tiles/_snw_cld_snow_01": 23,
+"textures/tiles/_snw_cld_snow_02": 24,
+"textures/tiles/_snw_cld_snow_03": 25,
+"textures/tiles/_snw_cld_snow_04": 26,
+"textures/tiles/_snw_cld_soil_01": 27,
+"textures/tiles/_snw_cld_soil_01_snow": 28,
+"textures/tiles/_snw_cld_soil_02_snow": 29,
+"textures/tiles/_snw_cld_soil_03_snow": 30,
+"textures/tiles/_snw_cld_soil_04_snow": 31,
+"textures/tiles/_snw_cld_tiles_01": 32,
+"textures/tiles/_snw_cld_tiles_01_lightsnow": 33,
+"textures/tiles/_snw_cld_tiles_02": 34,
+"textures/tiles/_snw_cld_tiles_02_lightsnow": 35,
+"textures/tiles/_snw_hill_01_snow": 36,
+"textures/tiles/_snw_wrm_asphalt_01": 37,
+"textures/tiles/_snw_wrm_asphalt_01a": 38,
+"textures/tiles/_snw_wrm_asphalt_01b": 39,
+"textures/tiles/_snw_wrm_asphalt_02": 40,
+"textures/tiles/_snw_wrm_asphalt_02a": 41,
+"textures/tiles/_snw_wrm_asphalt_02b": 42,
+"textures/tiles/_snw_wrm_asphalt_03": 43,
+"textures/tiles/_snw_wrm_asphalt_03a": 44,
+"textures/tiles/_snw_wrm_farm_01": 45,
+"textures/tiles/_snw_wrm_farm_01_lightsnow": 46,
+"textures/tiles/_snw_wrm_farm_02": 47,
+"textures/tiles/_snw_wrm_farm_02a": 48,
+"textures/tiles/_snw_wrm_forest_01": 49,
+"textures/tiles/_snw_wrm_forest_02": 50,
+"textures/tiles/_snw_wrm_forest_02a": 51,
+"textures/tiles/_snw_wrm_forest_02a_lightsnow": 52,
+"textures/tiles/_snw_wrm_rubble_01": 53,
+"textures/tiles/_snw_wrm_rubble_01a": 54,
+"textures/tiles/_snw_wrm_rubble_01b": 55,
+"textures/tiles/_snw_wrm_rubble_red_01": 56,
+"textures/tiles/_snw_wrm_rubble_red_01a": 57,
+"textures/tiles/_snw_wrm_snow_02": 58,
+"textures/tiles/_snw_wrm_soil_01": 59,
+"textures/tiles/_snw_wrm_soil_01_lightsnow": 60,
+"textures/tiles/_snw_wrm_soil_01_wet": 61,
+"textures/tiles/_snw_wrm_soil_01_wet_lightsnow": 62,
+"textures/tiles/_snw_wrm_soil_02": 63,
+"textures/tiles/_snw_wrm_soil_02_lightsnow": 64,
+"textures/tiles/_snw_wrm_soil_02_snow": 65,
+"textures/tiles/_snw_wrm_soil_02_wet": 66,
+"textures/tiles/_snw_wrm_soil_03": 67,
+"textures/tiles/_snw_wrm_soil_04": 68,
+"textures/tiles/_snw_wrm_soil_05": 69,
+"textures/tiles/_snw_wrm_soil_05_wet": 70,
+"textures/tiles/_snw_wrm_tiles_01": 71,
+"textures/tiles/_snw_wrm_tiles_01a": 72,
+"textures/tiles/_tiles1": 73,
+"textures/tiles/_tiles1b": 74,
+"textures/tiles/_tiles1c": 75,
+"textures/tiles/_tiles1c_mesh": 76,
+"textures/tiles/alltrash": 77,
+"textures/tiles/arrival_lab": 78,
+"textures/tiles/asphalt_1": 79,
+"textures/tiles/asphalt_1_2_damaged_wet": 80,
+"textures/tiles/asphalt_1_bright": 81,
+"textures/tiles/asphalt_1_damage_wet": 82,
+"textures/tiles/asphalt_1_damaged": 83,
+"textures/tiles/asphalt_1_damaged_bright": 84,
+"textures/tiles/asphalt_1_damaged_dark": 85,
+"textures/tiles/asphalt_1_damaged_wet": 86,
+"textures/tiles/asphalt_1_damaged_wet_2": 87,
+"textures/tiles/asphalt_1_dark": 88,
+"textures/tiles/asphalt_1_dirt_2_wet": 89,
+"textures/tiles/asphalt_1_dirt_wet": 90,
+"textures/tiles/asphalt_1_light_damaged": 91,
+"textures/tiles/asphalt_1_wet": 92,
+"textures/tiles/asphalt_1_wet_2": 93,
+"textures/tiles/asphalt_1a_wet": 94,
+"textures/tiles/asphalt_4": 95,
+"textures/tiles/asphalt_4_bright": 96,
+"textures/tiles/asphalt_4_bright_wet": 97,
+"textures/tiles/asphalt_5": 98,
+"textures/tiles/asphalt_5_bright": 99,
+"textures/tiles/asphalt_alt_1": 100,
+"textures/tiles/asphalt_alt_damaged_1": 101,
+"textures/tiles/asphalt_alt_damaged_1a": 102,
+"textures/tiles/asphalt_sandy_1": 103,
+"textures/tiles/asphalt_sandy_2": 104,
+"textures/tiles/asphalt_sandy_2_damaged": 105,
+"textures/tiles/asphalt_sandy_3": 106,
+"textures/tiles/benzin": 107,
+"textures/tiles/big_brick_8lvl_1": 108,
+"textures/tiles/big_brick_8lvl_1_2": 109,
+"textures/tiles/big_brick_8lvl_2": 110,
+"textures/tiles/big_brick_8lvl_3": 111,
+"textures/tiles/brick2_damage_3": 112,
+"textures/tiles/brick_8lvl_1": 113,
+"textures/tiles/brick_8lvl_3": 114,
+"textures/tiles/bricklight_8lvl_1": 115,
+"textures/tiles/burnt_debrish_wooden": 116,
+"textures/tiles/burnt_ground1": 117,
+"textures/tiles/burnt_groundforest_1": 118,
+"textures/tiles/burnt_groundforest_10": 119,
+"textures/tiles/burnt_groundforest_2": 120,
+"textures/tiles/burnt_groundforest_9": 121,
+"textures/tiles/burntforest_3": 122,
+"textures/tiles/burntforest_4": 123,
+"textures/tiles/burntforest_6": 124,
+"textures/tiles/burntforest_7": 125,
+"textures/tiles/burntforest_8": 126,
+"textures/tiles/church_rubble_1": 127,
+"textures/tiles/church_rubble_1a": 128,
+"textures/tiles/church_rubble_2": 129,
+"textures/tiles/church_rubble_3": 130,
+"textures/tiles/cigarette_butts": 131,
+"textures/tiles/clearstonehill": 132,
+"textures/tiles/cliff_1": 133,
+"textures/tiles/cliff_10": 134,
+"textures/tiles/cliff_2": 135,
+"textures/tiles/cliff_3": 136,
+"textures/tiles/cliff_4": 137,
+"textures/tiles/cliff_6": 138,
+"textures/tiles/cliff_8": 139,
+"textures/tiles/debrish_wooden": 140,
+"textures/tiles/debrish_wooden_1": 141,
+"textures/tiles/debrish_wooden_2": 142,
+"textures/tiles/debrish_wooden_3": 143,
+"textures/tiles/debrish_wooden_wet": 144,
+"textures/tiles/decorative_stone_4_6lvl": 145,
+"textures/tiles/decorative_stone_4a_6lvl": 146,
+"textures/tiles/decorative_stone_4a_6lvl_wet": 147,
+"textures/tiles/decorative_stone_4b_6lvl": 148,
+"textures/tiles/decorative_stone_4b_6lvl_wet": 149,
+"textures/tiles/dlc3_gravi": 150,
+"textures/tiles/dlc3_soil_city_2": 151,
+"textures/tiles/dlc_lgn_leaves_01": 152,
+"textures/tiles/dlc_lgn_leaves_01_dark": 153,
+"textures/tiles/dlc_lgn_leaves_02": 154,
+"textures/tiles/dlc_lgn_leaves_02_dark": 155,
+"textures/tiles/drymoss": 156,
+"textures/tiles/farm_burnt_1": 157,
+"textures/tiles/fe_road_5": 158,
+"textures/tiles/fe_trash_02": 159,
+"textures/tiles/floor_tile_6lvl_1": 160,
+"textures/tiles/floor_tile_6lvl_2": 161,
+"textures/tiles/footprints_dark": 162,
+"textures/tiles/footprints_dark_tile": 163,
+"textures/tiles/footprints_tile": 164,
+"textures/tiles/grass_1": 165,
+"textures/tiles/grass_1_2": 166,
+"textures/tiles/grass_4": 167,
+"textures/tiles/grass_6": 168,
+"textures/tiles/grass_rocks_4": 169,
+"textures/tiles/grass_soil_14": 170,
+"textures/tiles/grass_soil_15": 171,
+"textures/tiles/grass_soil_2": 172,
+"textures/tiles/grass_soil_3": 173,
+"textures/tiles/gravel2_8lvl": 174,
+"textures/tiles/gravel8lvl": 175,
+"textures/tiles/gravel_1": 176,
+"textures/tiles/gravel_2": 177,
+"textures/tiles/gravel_3": 178,
+"textures/tiles/gravel_3_mesh": 179,
+"textures/tiles/gravel_5": 180,
+"textures/tiles/gravel_6": 181,
+"textures/tiles/gravel_6a": 182,
+"textures/tiles/gravel_ground": 183,
+"textures/tiles/gravi": 184,
+"textures/tiles/graviasphalt": 185,
+"textures/tiles/green": 186,
+"textures/tiles/hill_soil": 187,
+"textures/tiles/hill_soil_2": 188,
+"textures/tiles/hill_soil_4": 189,
+"textures/tiles/hill_soil_5": 190,
+"textures/tiles/hill_soil_5_10th": 191,
+"textures/tiles/hill_soil_5_2": 192,
+"textures/tiles/hill_soil_6": 193,
+"textures/tiles/hill_soil_7": 194,
+"textures/tiles/hill_soil_stone": 195,
+"textures/tiles/industrial_rubble_1": 196,
+"textures/tiles/industrial_rubble_2": 197,
+"textures/tiles/industrial_rubble_3": 198,
+"textures/tiles/lgnbs_concrete_1": 199,
+"textures/tiles/mossgroundblend": 200,
+"textures/tiles/parking_2": 201,
+"textures/tiles/parking_2_wet": 202,
+"textures/tiles/parking_2a": 203,
+"textures/tiles/pebbles_3": 204,
+"textures/tiles/planks_1": 205,
+"textures/tiles/planks_1a": 206,
+"textures/tiles/purple_surface_1": 207,
+"textures/tiles/red": 208,
+"textures/tiles/road_gravel_1": 209,
+"textures/tiles/road_gravel_2": 210,
+"textures/tiles/road_tile_6lvl": 211,
+"textures/tiles/rocks_2": 212,
+"textures/tiles/rocks_3": 213,
+"textures/tiles/rocks_3_10th": 214,
+"textures/tiles/rocks_3_10th_v2": 215,
+"textures/tiles/rocks_3_3": 216,
+"textures/tiles/rocks_4": 217,
+"textures/tiles/rocks_4_cliff": 218,
+"textures/tiles/rocks_5": 219,
+"textures/tiles/rocks_5_cliff": 220,
+"textures/tiles/rocks_6": 221,
+"textures/tiles/rocks_6_wet": 222,
+"textures/tiles/rubble_1": 223,
+"textures/tiles/rubble_1a": 224,
+"textures/tiles/rubble_2": 225,
+"textures/tiles/rubble_2_a": 226,
+"textures/tiles/rubble_3": 227,
+"textures/tiles/rubble_3_wet": 228,
+"textures/tiles/rubble_4": 229,
+"textures/tiles/rubble_5": 230,
+"textures/tiles/rubble_6": 231,
+"textures/tiles/rubble_6_dirt": 232,
+"textures/tiles/rubble_6_red": 233,
+"textures/tiles/rubble_6_wet": 234,
+"textures/tiles/rubble_7": 235,
+"textures/tiles/rubble_7_red": 236,
+"textures/tiles/sand_1": 237,
+"textures/tiles/sand_1_wet": 238,
+"textures/tiles/santa_fe_soil_1": 239,
+"textures/tiles/santa_fe_soil_2": 240,
+"textures/tiles/santa_fe_soil_3": 241,
+"textures/tiles/santa_fe_soil_3a": 242,
+"textures/tiles/santa_fe_soil_4": 243,
+"textures/tiles/santa_fe_soil_4_wet": 244,
+"textures/tiles/santa_fe_soil_5": 245,
+"textures/tiles/santa_fe_soil_5a": 246,
+"textures/tiles/santa_fe_soil_farm_10_dark": 247,
+"textures/tiles/santa_fe_soil_farm_10_wet": 248,
+"textures/tiles/santa_fe_soil_farm_10a": 249,
+"textures/tiles/santa_fe_soil_farm_10b": 250,
+"textures/tiles/santa_fe_soil_farm_10c_dark": 251,
+"textures/tiles/santa_fe_soil_farm_10c_wet": 252,
+"textures/tiles/santa_fe_soil_farm_10\u00df": 253,
+"textures/tiles/santa_fe_soil_farm_6c": 254,
+"textures/tiles/santa_fe_soil_farm_7a": 255,
+"textures/tiles/santa_fe_soil_farm_7a_wet": 256,
+"textures/tiles/santa_fe_soil_farm_7b": 257,
+"textures/tiles/santa_fe_soil_farm_7b_wet": 258,
+"textures/tiles/santa_fe_soil_farm_7c": 259,
+"textures/tiles/santa_fe_soil_farm_7c_wet": 260,
+"textures/tiles/santa_fe_soil_farm_9": 261,
+"textures/tiles/santa_fe_soil_farm_9_wet": 262,
+"textures/tiles/santa_fe_soil_farm_9a": 263,
+"textures/tiles/santa_fe_soil_farm_9a_wet": 264,
+"textures/tiles/santa_fe_soil_farm_9b": 265,
+"textures/tiles/santa_fe_soil_farm_9b_wet": 266,
+"textures/tiles/santa_fe_soil_farm_9c_dark": 267,
+"textures/tiles/santa_fe_soil_farm_9c_wet": 268,
+"textures/tiles/santa_fe_soil_farm_9d": 269,
+"textures/tiles/santa_fe_soil_grass_1": 270,
+"textures/tiles/santa_fe_soil_grass_10": 271,
+"textures/tiles/santa_fe_soil_grass_1_wet": 272,
+"textures/tiles/santa_fe_soil_grass_2": 273,
+"textures/tiles/santa_fe_soil_grass_3": 274,
+"textures/tiles/santa_fe_soil_grass_4": 275,
+"textures/tiles/santa_fe_soil_grass_4_dark": 276,
+"textures/tiles/santa_fe_soil_grass_4_wet": 277,
+"textures/tiles/santa_fe_soil_grass_5": 278,
+"textures/tiles/santa_fe_soil_grass_5_alt": 279,
+"textures/tiles/santa_fe_soil_grass_6": 280,
+"textures/tiles/santa_fe_soil_grass_6_alt": 281,
+"textures/tiles/santa_fe_soil_grass_8": 282,
+"textures/tiles/santa_fe_soil_rocks_1": 283,
+"textures/tiles/santa_fe_soil_rocks_2": 284,
+"textures/tiles/santa_fe_soil_rocks_3": 285,
+"textures/tiles/snw_wrm_soil_02": 286,
+"textures/tiles/soil_1": 287,
+"textures/tiles/soil_11": 288,
+"textures/tiles/soil_11_10th": 289,
+"textures/tiles/soil_2": 290,
+"textures/tiles/soil_2_dark": 291,
+"textures/tiles/soil_2_wet": 292,
+"textures/tiles/soil_3": 293,
+"textures/tiles/soil_3_10th": 294,
+"textures/tiles/soil_3_wet": 295,
+"textures/tiles/soil_4": 296,
+"textures/tiles/soil_6": 297,
+"textures/tiles/soil_9": 298,
+"textures/tiles/soil_city_1": 299,
+"textures/tiles/soil_city_2": 300,
+"textures/tiles/soil_city_2_wet": 301,
+"textures/tiles/soil_forest_01": 302,
+"textures/tiles/soil_forest_01_fall": 303,
+"textures/tiles/soil_forest_01_fall_wet": 304,
+"textures/tiles/soil_forest_02": 305,
+"textures/tiles/soil_forest_02_fall": 306,
+"textures/tiles/soil_forest_02_fall_wet": 307,
+"textures/tiles/soil_grass_1": 308,
+"textures/tiles/soil_grass_1_wet": 309,
+"textures/tiles/soil_grass_1a": 310,
+"textures/tiles/soil_grass_1a_wet": 311,
+"textures/tiles/soil_grass_2": 312,
+"textures/tiles/soil_grass_2a": 313,
+"textures/tiles/soil_grass_2a_fall": 314,
+"textures/tiles/soil_grass_2a_fall_wet": 315,
+"textures/tiles/soil_grass_2a_wet": 316,
+"textures/tiles/soil_grass_3a": 317,
+"textures/tiles/soil_grass_3b": 318,
+"textures/tiles/soil_grass_3b_fall": 319,
+"textures/tiles/soil_grass_3b_fall_wet": 320,
+"textures/tiles/soil_grass_3b_wet": 321,
+"textures/tiles/soil_grass_4": 322,
+"textures/tiles/soil_gravel_1": 323,
+"textures/tiles/soil_gravel_1_wet": 324,
+"textures/tiles/soil_rocks_1": 325,
+"textures/tiles/soil_rocks_1a": 326,
+"textures/tiles/soil_rocks_1a_wet": 327,
+"textures/tiles/soil_scorched_1": 328,
+"textures/tiles/soil_scorched_2": 329,
+"textures/tiles/soil_scorched_3": 330,
+"textures/tiles/soil_trash_1": 331,
+"textures/tiles/soil_trash_1a_wet": 332,
+"textures/tiles/soil_trash_2": 333,
+"textures/tiles/soil_trash_2_wet": 334,
+"textures/tiles/soil_trash_2a": 335,
+"textures/tiles/stone_1st": 336,
+"textures/tiles/stone_1st_2": 337,
+"textures/tiles/stonehill_3lvl": 338,
+"textures/tiles/stonemossblend1": 339,
+"textures/tiles/tile_legion_2": 340,
+"textures/tiles/tile_legion_2a": 341,
+"textures/tiles/tile_legion_3": 342,
+"textures/tiles/tile_legion_4": 343,
+"textures/tiles/tile_legion_5": 344,
+"textures/tiles/tile_legion_5_mesh": 345,
+"textures/tiles/tiles3": 346,
+"textures/tiles/tiles3a": 347,
+"textures/tiles/tiles_city_1": 348,
+"textures/tiles/tiles_city_1a": 349,
+"textures/tiles/tiles_city_1b": 350,
+"textures/tiles/tiles_city_2": 351,
+"textures/tiles/tiles_city_2_dirty": 352,
+"textures/tiles/tiles_city_2_wet": 353,
+"textures/tiles/tiles_city_2a": 354,
+"textures/tiles/tiles_city_2a_wet": 355,
+"textures/tiles/tiles_city_2b_dirty": 356,
+"textures/tiles/tiles_city_3_dirty": 357,
+"textures/tiles/tiles_city_3a": 358,
+"textures/tiles/tiles_city_3a_burn": 359,
+"textures/tiles/tiles_legion_1": 360,
+"textures/tiles/tiles_legion_1m": 361,
+"textures/tiles/tiles_legion_2": 362,
+"textures/tiles/tiles_legion_2m": 363,
+"textures/tiles/tiles_legion_3": 364,
+"textures/tiles/tiles_legion_3m": 365,
+"textures/tiles/tiles_legion_orange_1": 366,
+"textures/tiles/tiles_legion_orange_stripes_1": 367,
+"textures/tiles/tiles_legion_trash_1": 368,
+"textures/tiles/tiles_legion_trash_1a": 369,
+"textures/tiles/tiles_legion_trash_2": 370,
+"textures/tiles/tiles_legion_trash_3": 371,
+"textures/tiles/tiles_main_dirt_1": 372,
+"textures/tiles/tiles_v2": 373,
+"textures/tiles/tiles_v2_mesh": 374,
+"textures/tiles/tiles_v3": 375,
+"textures/tiles/tiles_v4": 376,
+"textures/tiles/tiles_v4_lgnbase_1": 377,
+"textures/tiles/tiles_v4a": 378,
+"textures/tiles/tiles_v4a_lgnbase_1": 379,
+"textures/tiles/tiles_v4a_lgnbase_2": 380,
+"textures/tiles/tiles_v4a_orange": 381,
+"textures/tiles/tiles_west_1": 382,
+"textures/tiles/tiles_west_1a": 383,
+"textures/tiles/tiles_west_1b": 384,
+"textures/tiles/tiles_west_big_5": 385,
+"textures/tiles/tiles_west_big_5_wet": 386,
+"textures/tiles/tiles_west_big_5a": 387,
+"textures/tiles/tiles_west_plaza_1": 388,
+"textures/tiles/tiles_west_plaza_1a": 389,
+"textures/tiles/tiles_west_street_1": 390,
+"textures/tiles/tiles_west_street_1a": 391,
+"textures/tiles/tiles_west_street_1b": 392,
+"textures/tiles/tiles_west_street_2": 393,
+"textures/tiles/tiles_west_street_2a": 394,
+"textures/tiles/tilesholes": 395,
+"textures/tiles/vfmjadufa_4k": 396,
+"textures/tiles/water": 397,
+"textures/tiles/water2": 398,
+"textures/tiles/water_soil": 399,
+"textures/tiles/waterground": 400,
+"textures/tiles/waterground2": 401,
+"textures/tiles/yellow": 402
+},
+"avg": {
+"textures/tiles/_snw_cld_asphalt_01": [
+134,
+133,
+133
+],
+"textures/tiles/_snw_cld_asphalt_01a": [
+124,
+122,
+121
+],
+"textures/tiles/_snw_cld_asphalt_01b": [
+150,
+151,
+151
+],
+"textures/tiles/_snw_cld_asphalt_02": [
+115,
+115,
+117
+],
+"textures/tiles/_snw_cld_asphalt_02a": [
+80,
+80,
+80
+],
+"textures/tiles/_snw_cld_asphalt_02b": [
+143,
+145,
+147
+],
+"textures/tiles/_snw_cld_asphalt_03": [
+137,
+130,
+123
+],
+"textures/tiles/_snw_cld_asphalt_03b": [
+145,
+141,
+137
+],
+"textures/tiles/_snw_cld_farm_snow_01": [
+163,
+164,
+165
+],
+"textures/tiles/_snw_cld_farm_snow_01a": [
+187,
+189,
+192
+],
+"textures/tiles/_snw_cld_farm_snow_02": [
+165,
+166,
+167
+],
+"textures/tiles/_snw_cld_farm_snow_02a": [
+190,
+192,
+195
+],
+"textures/tiles/_snw_cld_forest_snow_01": [
+188,
+191,
+194
+],
+"textures/tiles/_snw_cld_forest_snow_02": [
+192,
+195,
+199
+],
+"textures/tiles/_snw_cld_forest_snow_03": [
+187,
+189,
+191
+],
+"textures/tiles/_snw_cld_forest_snow_04": [
+180,
+181,
+181
+],
+"textures/tiles/_snw_cld_ice_01": [
+86,
+87,
+89
+],
+"textures/tiles/_snw_cld_ice_02": [
+105,
+107,
+109
+],
+"textures/tiles/_snw_cld_ice_03": [
+165,
+168,
+170
+],
+"textures/tiles/_snw_cld_rubble_01": [
+147,
+143,
+140
+],
+"textures/tiles/_snw_cld_rubble_01a": [
+192,
+194,
+198
+],
+"textures/tiles/_snw_cld_rubble_red_01": [
+166,
+157,
+158
+],
+"textures/tiles/_snw_cld_rubble_red_01a": [
+206,
+208,
+212
+],
+"textures/tiles/_snw_cld_snow_01": [
+197,
+200,
+205
+],
+"textures/tiles/_snw_cld_snow_02": [
+197,
+200,
+204
+],
+"textures/tiles/_snw_cld_snow_03": [
+197,
+201,
+205
+],
+"textures/tiles/_snw_cld_snow_04": [
+192,
+194,
+198
+],
+"textures/tiles/_snw_cld_soil_01": [
+112,
+102,
+88
+],
+"textures/tiles/_snw_cld_soil_01_snow": [
+178,
+178,
+179
+],
+"textures/tiles/_snw_cld_soil_02_snow": [
+189,
+192,
+195
+],
+"textures/tiles/_snw_cld_soil_03_snow": [
+165,
+166,
+168
+],
+"textures/tiles/_snw_cld_soil_04_snow": [
+172,
+173,
+175
+],
+"textures/tiles/_snw_cld_tiles_01": [
+133,
+124,
+117
+],
+"textures/tiles/_snw_cld_tiles_01_lightsnow": [
+139,
+133,
+129
+],
+"textures/tiles/_snw_cld_tiles_02": [
+120,
+118,
+117
+],
+"textures/tiles/_snw_cld_tiles_02_lightsnow": [
+132,
+132,
+131
+],
+"textures/tiles/_snw_hill_01_snow": [
+115,
+111,
+106
+],
+"textures/tiles/_snw_wrm_asphalt_01": [
+96,
+93,
+90
+],
+"textures/tiles/_snw_wrm_asphalt_01a": [
+85,
+83,
+81
+],
+"textures/tiles/_snw_wrm_asphalt_01b": [
+106,
+104,
+102
+],
+"textures/tiles/_snw_wrm_asphalt_02": [
+75,
+73,
+71
+],
+"textures/tiles/_snw_wrm_asphalt_02a": [
+65,
+63,
+62
+],
+"textures/tiles/_snw_wrm_asphalt_02b": [
+91,
+90,
+90
+],
+"textures/tiles/_snw_wrm_asphalt_03": [
+120,
+110,
+100
+],
+"textures/tiles/_snw_wrm_asphalt_03a": [
+127,
+121,
+115
+],
+"textures/tiles/_snw_wrm_farm_01": [
+92,
+80,
+64
+],
+"textures/tiles/_snw_wrm_farm_01_lightsnow": [
+95,
+87,
+75
+],
+"textures/tiles/_snw_wrm_farm_02": [
+119,
+113,
+107
+],
+"textures/tiles/_snw_wrm_farm_02a": [
+136,
+132,
+128
+],
+"textures/tiles/_snw_wrm_forest_01": [
+101,
+92,
+78
+],
+"textures/tiles/_snw_wrm_forest_02": [
+101,
+91,
+76
+],
+"textures/tiles/_snw_wrm_forest_02a": [
+106,
+90,
+71
+],
+"textures/tiles/_snw_wrm_forest_02a_lightsnow": [
+119,
+109,
+98
+],
+"textures/tiles/_snw_wrm_rubble_01": [
+114,
+107,
+97
+],
+"textures/tiles/_snw_wrm_rubble_01a": [
+113,
+109,
+104
+],
+"textures/tiles/_snw_wrm_rubble_01b": [
+129,
+126,
+124
+],
+"textures/tiles/_snw_wrm_rubble_red_01": [
+99,
+83,
+79
+],
+"textures/tiles/_snw_wrm_rubble_red_01a": [
+133,
+123,
+122
+],
+"textures/tiles/_snw_wrm_snow_02": [
+197,
+200,
+204
+],
+"textures/tiles/_snw_wrm_soil_01": [
+101,
+89,
+74
+],
+"textures/tiles/_snw_wrm_soil_01_lightsnow": [
+109,
+101,
+92
+],
+"textures/tiles/_snw_wrm_soil_01_wet": [
+94,
+83,
+70
+],
+"textures/tiles/_snw_wrm_soil_01_wet_lightsnow": [
+109,
+100,
+91
+],
+"textures/tiles/_snw_wrm_soil_02": [
+98,
+88,
+70
+],
+"textures/tiles/_snw_wrm_soil_02_lightsnow": [
+103,
+96,
+85
+],
+"textures/tiles/_snw_wrm_soil_02_snow": [
+163,
+163,
+161
+],
+"textures/tiles/_snw_wrm_soil_02_wet": [
+98,
+88,
+69
+],
+"textures/tiles/_snw_wrm_soil_03": [
+102,
+91,
+77
+],
+"textures/tiles/_snw_wrm_soil_04": [
+101,
+91,
+79
+],
+"textures/tiles/_snw_wrm_soil_05": [
+98,
+88,
+75
+],
+"textures/tiles/_snw_wrm_soil_05_wet": [
+98,
+88,
+74
+],
+"textures/tiles/_snw_wrm_tiles_01": [
+126,
+115,
+107
+],
+"textures/tiles/_snw_wrm_tiles_01a": [
+131,
+123,
+118
+],
+"textures/tiles/_tiles1": [
+83,
+82,
+80
+],
+"textures/tiles/_tiles1b": [
+82,
+81,
+79
+],
+"textures/tiles/_tiles1c": [
+82,
+81,
+79
+],
+"textures/tiles/_tiles1c_mesh": [
+83,
+82,
+80
+],
+"textures/tiles/alltrash": [
+112,
+106,
+100
+],
+"textures/tiles/arrival_lab": [
+117,
+123,
+124
+],
+"textures/tiles/asphalt_1": [
+91,
+88,
+82
+],
+"textures/tiles/asphalt_1_2_damaged_wet": [
+114,
+105,
+97
+],
+"textures/tiles/asphalt_1_bright": [
+115,
+106,
+98
+],
+"textures/tiles/asphalt_1_damage_wet": [
+117,
+108,
+98
+],
+"textures/tiles/asphalt_1_damaged": [
+94,
+90,
+84
+],
+"textures/tiles/asphalt_1_damaged_bright": [
+112,
+103,
+95
+],
+"textures/tiles/asphalt_1_damaged_dark": [
+85,
+82,
+76
+],
+"textures/tiles/asphalt_1_damaged_wet": [
+112,
+103,
+94
+],
+"textures/tiles/asphalt_1_damaged_wet_2": [
+94,
+90,
+84
+],
+"textures/tiles/asphalt_1_dark": [
+82,
+78,
+73
+],
+"textures/tiles/asphalt_1_dirt_2_wet": [
+109,
+97,
+86
+],
+"textures/tiles/asphalt_1_dirt_wet": [
+106,
+97,
+88
+],
+"textures/tiles/asphalt_1_light_damaged": [
+103,
+99,
+93
+],
+"textures/tiles/asphalt_1_wet": [
+115,
+106,
+98
+],
+"textures/tiles/asphalt_1_wet_2": [
+91,
+88,
+82
+],
+"textures/tiles/asphalt_1a_wet": [
+115,
+105,
+97
+],
+"textures/tiles/asphalt_4": [
+72,
+71,
+66
+],
+"textures/tiles/asphalt_4_bright": [
+117,
+109,
+101
+],
+"textures/tiles/asphalt_4_bright_wet": [
+117,
+109,
+101
+],
+"textures/tiles/asphalt_5": [
+72,
+70,
+65
+],
+"textures/tiles/asphalt_5_bright": [
+117,
+107,
+99
+],
+"textures/tiles/asphalt_alt_1": [
+120,
+109,
+97
+],
+"textures/tiles/asphalt_alt_damaged_1": [
+120,
+108,
+97
+],
+"textures/tiles/asphalt_alt_damaged_1a": [
+125,
+112,
+101
+],
+"textures/tiles/asphalt_sandy_1": [
+120,
+109,
+97
+],
+"textures/tiles/asphalt_sandy_2": [
+122,
+111,
+99
+],
+"textures/tiles/asphalt_sandy_2_damaged": [
+121,
+109,
+98
+],
+"textures/tiles/asphalt_sandy_3": [
+119,
+109,
+98
+],
+"textures/tiles/benzin": [
+111,
+110,
+111
+],
+"textures/tiles/big_brick_8lvl_1": [
+128,
+120,
+110
+],
+"textures/tiles/big_brick_8lvl_1_2": [
+121,
+113,
+103
+],
+"textures/tiles/big_brick_8lvl_2": [
+128,
+119,
+109
+],
+"textures/tiles/big_brick_8lvl_3": [
+128,
+116,
+105
+],
+"textures/tiles/brick2_damage_3": [
+129,
+107,
+92
+],
+"textures/tiles/brick_8lvl_1": [
+106,
+98,
+92
+],
+"textures/tiles/brick_8lvl_3": [
+118,
+99,
+90
+],
+"textures/tiles/bricklight_8lvl_1": [
+129,
+120,
+112
+],
+"textures/tiles/burnt_debrish_wooden": [
+67,
+66,
+65
+],
+"textures/tiles/burnt_ground1": [
+55,
+52,
+49
+],
+"textures/tiles/burnt_groundforest_1": [
+82,
+77,
+77
+],
+"textures/tiles/burnt_groundforest_10": [
+101,
+97,
+92
+],
+"textures/tiles/burnt_groundforest_2": [
+83,
+78,
+78
+],
+"textures/tiles/burnt_groundforest_9": [
+64,
+62,
+60
+],
+"textures/tiles/burntforest_3": [
+73,
+69,
+69
+],
+"textures/tiles/burntforest_4": [
+92,
+90,
+92
+],
+"textures/tiles/burntforest_6": [
+74,
+72,
+73
+],
+"textures/tiles/burntforest_7": [
+70,
+68,
+71
+],
+"textures/tiles/burntforest_8": [
+71,
+69,
+72
+],
+"textures/tiles/church_rubble_1": [
+158,
+134,
+114
+],
+"textures/tiles/church_rubble_1a": [
+170,
+142,
+122
+],
+"textures/tiles/church_rubble_2": [
+113,
+101,
+85
+],
+"textures/tiles/church_rubble_3": [
+108,
+102,
+97
+],
+"textures/tiles/cigarette_butts": [
+175,
+154,
+123
+],
+"textures/tiles/clearstonehill": [
+84,
+74,
+54
+],
+"textures/tiles/cliff_1": [
+123,
+118,
+110
+],
+"textures/tiles/cliff_10": [
+125,
+121,
+110
+],
+"textures/tiles/cliff_2": [
+87,
+84,
+78
+],
+"textures/tiles/cliff_3": [
+106,
+97,
+82
+],
+"textures/tiles/cliff_4": [
+77,
+75,
+73
+],
+"textures/tiles/cliff_6": [
+89,
+84,
+78
+],
+"textures/tiles/cliff_8": [
+95,
+91,
+82
+],
+"textures/tiles/debrish_wooden": [
+144,
+131,
+114
+],
+"textures/tiles/debrish_wooden_1": [
+137,
+126,
+112
+],
+"textures/tiles/debrish_wooden_2": [
+140,
+127,
+110
+],
+"textures/tiles/debrish_wooden_3": [
+144,
+131,
+114
+],
+"textures/tiles/debrish_wooden_wet": [
+141,
+128,
+111
+],
+"textures/tiles/decorative_stone_4_6lvl": [
+124,
+119,
+109
+],
+"textures/tiles/decorative_stone_4a_6lvl": [
+122,
+113,
+103
+],
+"textures/tiles/decorative_stone_4a_6lvl_wet": [
+122,
+112,
+103
+],
+"textures/tiles/decorative_stone_4b_6lvl": [
+116,
+103,
+88
+],
+"textures/tiles/decorative_stone_4b_6lvl_wet": [
+121,
+111,
+103
+],
+"textures/tiles/dlc3_gravi": [
+107,
+97,
+89
+],
+"textures/tiles/dlc3_soil_city_2": [
+117,
+104,
+93
+],
+"textures/tiles/dlc_lgn_leaves_01": [
+106,
+80,
+62
+],
+"textures/tiles/dlc_lgn_leaves_01_dark": [
+80,
+67,
+58
+],
+"textures/tiles/dlc_lgn_leaves_02": [
+105,
+81,
+61
+],
+"textures/tiles/dlc_lgn_leaves_02_dark": [
+79,
+67,
+57
+],
+"textures/tiles/drymoss": [
+110,
+87,
+58
+],
+"textures/tiles/farm_burnt_1": [
+64,
+62,
+60
+],
+"textures/tiles/fe_road_5": [
+121,
+114,
+107
+],
+"textures/tiles/fe_trash_02": [
+83,
+79,
+75
+],
+"textures/tiles/floor_tile_6lvl_1": [
+143,
+132,
+121
+],
+"textures/tiles/floor_tile_6lvl_2": [
+142,
+132,
+122
+],
+"textures/tiles/footprints_dark": [
+132,
+129,
+128
+],
+"textures/tiles/footprints_dark_tile": [
+61,
+57,
+55
+],
+"textures/tiles/footprints_tile": [
+84,
+80,
+77
+],
+"textures/tiles/grass_1": [
+80,
+65,
+40
+],
+"textures/tiles/grass_1_2": [
+80,
+65,
+41
+],
+"textures/tiles/grass_4": [
+115,
+108,
+66
+],
+"textures/tiles/grass_6": [
+118,
+106,
+89
+],
+"textures/tiles/grass_rocks_4": [
+106,
+97,
+81
+],
+"textures/tiles/grass_soil_14": [
+74,
+62,
+37
+],
+"textures/tiles/grass_soil_15": [
+94,
+80,
+58
+],
+"textures/tiles/grass_soil_2": [
+96,
+69,
+53
+],
+"textures/tiles/grass_soil_3": [
+94,
+66,
+50
+],
+"textures/tiles/gravel2_8lvl": [
+114,
+112,
+104
+],
+"textures/tiles/gravel8lvl": [
+125,
+123,
+115
+],
+"textures/tiles/gravel_1": [
+133,
+119,
+102
+],
+"textures/tiles/gravel_2": [
+135,
+121,
+103
+],
+"textures/tiles/gravel_3": [
+132,
+121,
+105
+],
+"textures/tiles/gravel_3_mesh": [
+124,
+114,
+97
+],
+"textures/tiles/gravel_5": [
+127,
+119,
+109
+],
+"textures/tiles/gravel_6": [
+135,
+127,
+116
+],
+"textures/tiles/gravel_6a": [
+135,
+126,
+114
+],
+"textures/tiles/gravel_ground": [
+109,
+97,
+78
+],
+"textures/tiles/gravi": [
+114,
+98,
+83
+],
+"textures/tiles/graviasphalt": [
+115,
+101,
+87
+],
+"textures/tiles/green": [
+82,
+202,
+82
+],
+"textures/tiles/hill_soil": [
+131,
+111,
+85
+],
+"textures/tiles/hill_soil_2": [
+133,
+113,
+87
+],
+"textures/tiles/hill_soil_4": [
+133,
+113,
+86
+],
+"textures/tiles/hill_soil_5": [
+124,
+107,
+82
+],
+"textures/tiles/hill_soil_5_10th": [
+95,
+88,
+81
+],
+"textures/tiles/hill_soil_5_2": [
+153,
+137,
+115
+],
+"textures/tiles/hill_soil_6": [
+133,
+115,
+91
+],
+"textures/tiles/hill_soil_7": [
+134,
+116,
+92
+],
+"textures/tiles/hill_soil_stone": [
+132,
+115,
+92
+],
+"textures/tiles/industrial_rubble_1": [
+79,
+71,
+61
+],
+"textures/tiles/industrial_rubble_2": [
+112,
+103,
+91
+],
+"textures/tiles/industrial_rubble_3": [
+120,
+109,
+93
+],
+"textures/tiles/lgnbs_concrete_1": [
+63,
+61,
+59
+],
+"textures/tiles/mossgroundblend": [
+62,
+54,
+29
+],
+"textures/tiles/parking_2": [
+110,
+101,
+93
+],
+"textures/tiles/parking_2_wet": [
+107,
+98,
+90
+],
+"textures/tiles/parking_2a": [
+81,
+79,
+76
+],
+"textures/tiles/pebbles_3": [
+120,
+102,
+92
+],
+"textures/tiles/planks_1": [
+128,
+108,
+85
+],
+"textures/tiles/planks_1a": [
+120,
+102,
+81
+],
+"textures/tiles/purple_surface_1": [
+126,
+97,
+96
+],
+"textures/tiles/red": [
+173,
+53,
+33
+],
+"textures/tiles/road_gravel_1": [
+119,
+107,
+92
+],
+"textures/tiles/road_gravel_2": [
+144,
+130,
+111
+],
+"textures/tiles/road_tile_6lvl": [
+131,
+121,
+109
+],
+"textures/tiles/rocks_2": [
+103,
+97,
+89
+],
+"textures/tiles/rocks_3": [
+111,
+100,
+86
+],
+"textures/tiles/rocks_3_10th": [
+83,
+77,
+73
+],
+"textures/tiles/rocks_3_10th_v2": [
+59,
+56,
+55
+],
+"textures/tiles/rocks_3_3": [
+107,
+96,
+83
+],
+"textures/tiles/rocks_4": [
+111,
+103,
+90
+],
+"textures/tiles/rocks_4_cliff": [
+109,
+103,
+94
+],
+"textures/tiles/rocks_5": [
+112,
+104,
+92
+],
+"textures/tiles/rocks_5_cliff": [
+102,
+98,
+91
+],
+"textures/tiles/rocks_6": [
+107,
+102,
+95
+],
+"textures/tiles/rocks_6_wet": [
+105,
+100,
+93
+],
+"textures/tiles/rubble_1": [
+143,
+136,
+129
+],
+"textures/tiles/rubble_1a": [
+155,
+148,
+141
+],
+"textures/tiles/rubble_2": [
+124,
+112,
+110
+],
+"textures/tiles/rubble_2_a": [
+124,
+112,
+110
+],
+"textures/tiles/rubble_3": [
+141,
+131,
+118
+],
+"textures/tiles/rubble_3_wet": [
+138,
+128,
+115
+],
+"textures/tiles/rubble_4": [
+124,
+118,
+112
+],
+"textures/tiles/rubble_5": [
+136,
+129,
+120
+],
+"textures/tiles/rubble_6": [
+128,
+122,
+116
+],
+"textures/tiles/rubble_6_dirt": [
+123,
+114,
+104
+],
+"textures/tiles/rubble_6_red": [
+121,
+99,
+90
+],
+"textures/tiles/rubble_6_wet": [
+128,
+121,
+115
+],
+"textures/tiles/rubble_7": [
+117,
+109,
+102
+],
+"textures/tiles/rubble_7_red": [
+130,
+102,
+94
+],
+"textures/tiles/sand_1": [
+107,
+97,
+83
+],
+"textures/tiles/sand_1_wet": [
+79,
+79,
+79
+],
+"textures/tiles/santa_fe_soil_1": [
+133,
+119,
+101
+],
+"textures/tiles/santa_fe_soil_2": [
+135,
+120,
+101
+],
+"textures/tiles/santa_fe_soil_3": [
+129,
+115,
+97
+],
+"textures/tiles/santa_fe_soil_3a": [
+134,
+119,
+100
+],
+"textures/tiles/santa_fe_soil_4": [
+129,
+112,
+90
+],
+"textures/tiles/santa_fe_soil_4_wet": [
+102,
+88,
+70
+],
+"textures/tiles/santa_fe_soil_5": [
+129,
+112,
+90
+],
+"textures/tiles/santa_fe_soil_5a": [
+131,
+114,
+92
+],
+"textures/tiles/santa_fe_soil_farm_10_dark": [
+107,
+94,
+78
+],
+"textures/tiles/santa_fe_soil_farm_10_wet": [
+107,
+94,
+78
+],
+"textures/tiles/santa_fe_soil_farm_10a": [
+106,
+95,
+74
+],
+"textures/tiles/santa_fe_soil_farm_10b": [
+96,
+88,
+65
+],
+"textures/tiles/santa_fe_soil_farm_10c_dark": [
+107,
+95,
+78
+],
+"textures/tiles/santa_fe_soil_farm_10c_wet": [
+107,
+95,
+78
+],
+"textures/tiles/santa_fe_soil_farm_10\u00df": [
+115,
+104,
+84
+],
+"textures/tiles/santa_fe_soil_farm_6c": [
+111,
+100,
+79
+],
+"textures/tiles/santa_fe_soil_farm_7a": [
+110,
+97,
+74
+],
+"textures/tiles/santa_fe_soil_farm_7a_wet": [
+109,
+95,
+80
+],
+"textures/tiles/santa_fe_soil_farm_7b": [
+111,
+99,
+76
+],
+"textures/tiles/santa_fe_soil_farm_7b_wet": [
+107,
+94,
+78
+],
+"textures/tiles/santa_fe_soil_farm_7c": [
+104,
+93,
+69
+],
+"textures/tiles/santa_fe_soil_farm_7c_wet": [
+109,
+96,
+80
+],
+"textures/tiles/santa_fe_soil_farm_9": [
+117,
+102,
+80
+],
+"textures/tiles/santa_fe_soil_farm_9_wet": [
+109,
+95,
+79
+],
+"textures/tiles/santa_fe_soil_farm_9a": [
+123,
+107,
+87
+],
+"textures/tiles/santa_fe_soil_farm_9a_wet": [
+110,
+96,
+79
+],
+"textures/tiles/santa_fe_soil_farm_9b": [
+113,
+98,
+75
+],
+"textures/tiles/santa_fe_soil_farm_9b_wet": [
+109,
+95,
+78
+],
+"textures/tiles/santa_fe_soil_farm_9c_dark": [
+109,
+95,
+79
+],
+"textures/tiles/santa_fe_soil_farm_9c_wet": [
+109,
+95,
+79
+],
+"textures/tiles/santa_fe_soil_farm_9d": [
+124,
+109,
+89
+],
+"textures/tiles/santa_fe_soil_grass_1": [
+114,
+101,
+79
+],
+"textures/tiles/santa_fe_soil_grass_10": [
+111,
+97,
+76
+],
+"textures/tiles/santa_fe_soil_grass_1_wet": [
+102,
+90,
+70
+],
+"textures/tiles/santa_fe_soil_grass_2": [
+90,
+83,
+58
+],
+"textures/tiles/santa_fe_soil_grass_3": [
+97,
+90,
+66
+],
+"textures/tiles/santa_fe_soil_grass_4": [
+109,
+99,
+77
+],
+"textures/tiles/santa_fe_soil_grass_4_dark": [
+99,
+89,
+69
+],
+"textures/tiles/santa_fe_soil_grass_4_wet": [
+99,
+89,
+69
+],
+"textures/tiles/santa_fe_soil_grass_5": [
+109,
+99,
+78
+],
+"textures/tiles/santa_fe_soil_grass_5_alt": [
+131,
+115,
+92
+],
+"textures/tiles/santa_fe_soil_grass_6": [
+89,
+82,
+58
+],
+"textures/tiles/santa_fe_soil_grass_6_alt": [
+130,
+112,
+90
+],
+"textures/tiles/santa_fe_soil_grass_8": [
+131,
+114,
+89
+],
+"textures/tiles/santa_fe_soil_rocks_1": [
+138,
+126,
+108
+],
+"textures/tiles/santa_fe_soil_rocks_2": [
+138,
+126,
+108
+],
+"textures/tiles/santa_fe_soil_rocks_3": [
+127,
+118,
+106
+],
+"textures/tiles/snw_wrm_soil_02": [
+97,
+90,
+76
+],
+"textures/tiles/soil_1": [
+106,
+96,
+84
+],
+"textures/tiles/soil_11": [
+107,
+98,
+84
+],
+"textures/tiles/soil_11_10th": [
+85,
+80,
+73
+],
+"textures/tiles/soil_2": [
+109,
+100,
+87
+],
+"textures/tiles/soil_2_dark": [
+100,
+90,
+79
+],
+"textures/tiles/soil_2_wet": [
+100,
+90,
+79
+],
+"textures/tiles/soil_3": [
+106,
+97,
+84
+],
+"textures/tiles/soil_3_10th": [
+83,
+79,
+75
+],
+"textures/tiles/soil_3_wet": [
+97,
+88,
+76
+],
+"textures/tiles/soil_4": [
+119,
+110,
+95
+],
+"textures/tiles/soil_6": [
+107,
+99,
+85
+],
+"textures/tiles/soil_9": [
+105,
+98,
+86
+],
+"textures/tiles/soil_city_1": [
+128,
+118,
+110
+],
+"textures/tiles/soil_city_2": [
+117,
+104,
+93
+],
+"textures/tiles/soil_city_2_wet": [
+117,
+104,
+93
+],
+"textures/tiles/soil_forest_01": [
+108,
+98,
+78
+],
+"textures/tiles/soil_forest_01_fall": [
+110,
+94,
+72
+],
+"textures/tiles/soil_forest_01_fall_wet": [
+110,
+94,
+72
+],
+"textures/tiles/soil_forest_02": [
+107,
+97,
+78
+],
+"textures/tiles/soil_forest_02_fall": [
+108,
+93,
+70
+],
+"textures/tiles/soil_forest_02_fall_wet": [
+108,
+93,
+69
+],
+"textures/tiles/soil_grass_1": [
+110,
+97,
+80
+],
+"textures/tiles/soil_grass_1_wet": [
+111,
+96,
+80
+],
+"textures/tiles/soil_grass_1a": [
+109,
+96,
+80
+],
+"textures/tiles/soil_grass_1a_wet": [
+109,
+96,
+80
+],
+"textures/tiles/soil_grass_2": [
+101,
+92,
+73
+],
+"textures/tiles/soil_grass_2a": [
+101,
+92,
+72
+],
+"textures/tiles/soil_grass_2a_fall": [
+105,
+90,
+67
+],
+"textures/tiles/soil_grass_2a_fall_wet": [
+105,
+90,
+67
+],
+"textures/tiles/soil_grass_2a_wet": [
+104,
+93,
+75
+],
+"textures/tiles/soil_grass_3a": [
+89,
+85,
+66
+],
+"textures/tiles/soil_grass_3b": [
+89,
+85,
+63
+],
+"textures/tiles/soil_grass_3b_fall": [
+92,
+80,
+55
+],
+"textures/tiles/soil_grass_3b_fall_wet": [
+92,
+80,
+55
+],
+"textures/tiles/soil_grass_3b_wet": [
+89,
+84,
+62
+],
+"textures/tiles/soil_grass_4": [
+134,
+119,
+101
+],
+"textures/tiles/soil_gravel_1": [
+112,
+98,
+81
+],
+"textures/tiles/soil_gravel_1_wet": [
+110,
+97,
+80
+],
+"textures/tiles/soil_rocks_1": [
+116,
+103,
+88
+],
+"textures/tiles/soil_rocks_1a": [
+114,
+102,
+87
+],
+"textures/tiles/soil_rocks_1a_wet": [
+114,
+102,
+87
+],
+"textures/tiles/soil_scorched_1": [
+82,
+72,
+61
+],
+"textures/tiles/soil_scorched_2": [
+81,
+73,
+66
+],
+"textures/tiles/soil_scorched_3": [
+81,
+69,
+59
+],
+"textures/tiles/soil_trash_1": [
+118,
+105,
+89
+],
+"textures/tiles/soil_trash_1a_wet": [
+116,
+104,
+87
+],
+"textures/tiles/soil_trash_2": [
+126,
+114,
+99
+],
+"textures/tiles/soil_trash_2_wet": [
+139,
+129,
+115
+],
+"textures/tiles/soil_trash_2a": [
+139,
+129,
+115
+],
+"textures/tiles/stone_1st": [
+103,
+89,
+67
+],
+"textures/tiles/stone_1st_2": [
+115,
+101,
+75
+],
+"textures/tiles/stonehill_3lvl": [
+114,
+97,
+72
+],
+"textures/tiles/stonemossblend1": [
+72,
+57,
+40
+],
+"textures/tiles/tile_legion_2": [
+113,
+110,
+108
+],
+"textures/tiles/tile_legion_2a": [
+80,
+73,
+68
+],
+"textures/tiles/tile_legion_3": [
+94,
+92,
+94
+],
+"textures/tiles/tile_legion_4": [
+91,
+87,
+86
+],
+"textures/tiles/tile_legion_5": [
+94,
+92,
+94
+],
+"textures/tiles/tile_legion_5_mesh": [
+94,
+92,
+94
+],
+"textures/tiles/tiles3": [
+84,
+82,
+79
+],
+"textures/tiles/tiles3a": [
+84,
+82,
+80
+],
+"textures/tiles/tiles_city_1": [
+120,
+110,
+102
+],
+"textures/tiles/tiles_city_1a": [
+121,
+111,
+103
+],
+"textures/tiles/tiles_city_1b": [
+120,
+110,
+102
+],
+"textures/tiles/tiles_city_2": [
+125,
+114,
+106
+],
+"textures/tiles/tiles_city_2_dirty": [
+123,
+112,
+104
+],
+"textures/tiles/tiles_city_2_wet": [
+122,
+111,
+103
+],
+"textures/tiles/tiles_city_2a": [
+124,
+114,
+106
+],
+"textures/tiles/tiles_city_2a_wet": [
+122,
+112,
+103
+],
+"textures/tiles/tiles_city_2b_dirty": [
+125,
+115,
+107
+],
+"textures/tiles/tiles_city_3_dirty": [
+126,
+114,
+106
+],
+"textures/tiles/tiles_city_3a": [
+125,
+113,
+106
+],
+"textures/tiles/tiles_city_3a_burn": [
+95,
+88,
+83
+],
+"textures/tiles/tiles_legion_1": [
+80,
+77,
+75
+],
+"textures/tiles/tiles_legion_1m": [
+112,
+111,
+109
+],
+"textures/tiles/tiles_legion_2": [
+79,
+75,
+71
+],
+"textures/tiles/tiles_legion_2m": [
+102,
+100,
+98
+],
+"textures/tiles/tiles_legion_3": [
+75,
+70,
+65
+],
+"textures/tiles/tiles_legion_3m": [
+102,
+100,
+98
+],
+"textures/tiles/tiles_legion_orange_1": [
+114,
+87,
+47
+],
+"textures/tiles/tiles_legion_orange_stripes_1": [
+83,
+69,
+49
+],
+"textures/tiles/tiles_legion_trash_1": [
+83,
+80,
+76
+],
+"textures/tiles/tiles_legion_trash_1a": [
+84,
+80,
+78
+],
+"textures/tiles/tiles_legion_trash_2": [
+82,
+76,
+70
+],
+"textures/tiles/tiles_legion_trash_3": [
+82,
+77,
+73
+],
+"textures/tiles/tiles_main_dirt_1": [
+65,
+60,
+54
+],
+"textures/tiles/tiles_v2": [
+83,
+82,
+79
+],
+"textures/tiles/tiles_v2_mesh": [
+84,
+82,
+80
+],
+"textures/tiles/tiles_v3": [
+85,
+84,
+82
+],
+"textures/tiles/tiles_v4": [
+67,
+65,
+63
+],
+"textures/tiles/tiles_v4_lgnbase_1": [
+59,
+50,
+44
+],
+"textures/tiles/tiles_v4a": [
+61,
+58,
+56
+],
+"textures/tiles/tiles_v4a_lgnbase_1": [
+53,
+43,
+38
+],
+"textures/tiles/tiles_v4a_lgnbase_2": [
+52,
+38,
+29
+],
+"textures/tiles/tiles_v4a_orange": [
+57,
+51,
+43
+],
+"textures/tiles/tiles_west_1": [
+120,
+93,
+84
+],
+"textures/tiles/tiles_west_1a": [
+124,
+94,
+86
+],
+"textures/tiles/tiles_west_1b": [
+124,
+100,
+89
+],
+"textures/tiles/tiles_west_big_5": [
+109,
+102,
+93
+],
+"textures/tiles/tiles_west_big_5_wet": [
+109,
+102,
+93
+],
+"textures/tiles/tiles_west_big_5a": [
+115,
+106,
+95
+],
+"textures/tiles/tiles_west_plaza_1": [
+104,
+83,
+69
+],
+"textures/tiles/tiles_west_plaza_1a": [
+100,
+79,
+66
+],
+"textures/tiles/tiles_west_street_1": [
+115,
+104,
+92
+],
+"textures/tiles/tiles_west_street_1a": [
+117,
+106,
+92
+],
+"textures/tiles/tiles_west_street_1b": [
+124,
+111,
+96
+],
+"textures/tiles/tiles_west_street_2": [
+118,
+97,
+84
+],
+"textures/tiles/tiles_west_street_2a": [
+117,
+97,
+84
+],
+"textures/tiles/tilesholes": [
+86,
+83,
+81
+],
+"textures/tiles/vfmjadufa_4k": [
+93,
+85,
+73
+],
+"textures/tiles/water": [
+49,
+49,
+41
+],
+"textures/tiles/water2": [
+49,
+45,
+41
+],
+"textures/tiles/water_soil": [
+90,
+73,
+49
+],
+"textures/tiles/waterground": [
+65,
+55,
+46
+],
+"textures/tiles/waterground2": [
+94,
+79,
+69
+],
+"textures/tiles/yellow": [
+231,
+219,
+74
+]
+}
+}

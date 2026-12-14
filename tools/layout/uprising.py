@@ -217,4 +217,4 @@ say(f"script: {T}, {n1 - n0} triggers or actions cut for {len(miss)} names not o
 # --- minimaps ---
 _dds = next(os.path.join(dom, f) for f in sorted(os.listdir(dom)) if f.endswith(".dds"))
 marks = [(z["xy"], (228, 228, 228, 255)) for z in C["zones"] if re.fullmatch(r"point\d+", z["name"])] + [(z["xy"], (60, 190, 200, 255)) for z in C["zones"] if re.fullmatch(r"spawn_\d", z["name"])]
-minimap.make(build, base, name, sc, H, lim, _dds, marks, C.get("custom_minimap"), say)
+minimap.make(build, base, name, sc, H, lim, _dds, marks, C.get("custom_minimap"), say, edge=C.get("minimap_edge", True))
