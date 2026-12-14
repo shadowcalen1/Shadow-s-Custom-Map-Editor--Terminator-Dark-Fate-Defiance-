@@ -1,6 +1,6 @@
 # TDF Map Editor
 
-A map editor for **Terminator: Dark Fate - Defiance**. Make a map from a real place, a heightmap or one of the game's own maps:
+A map editor for **Terminator: Dark Fate - Defiance**. Make a map from a real place, a heightmap, one of the game's own maps or a map made with the official editor:
 roads and bridges, buildings, foliage, water and cliffs; game modes (skirmish Domination 1v1 and 2v2, and Uprising Capture,
 Domination, Total elimination and Convoy escort) with their starts, capture points and other zones; and units, including units
 from mods you have installed; and your own mission scripts, edited as graphs. Then export it as a mod the game loads, bake it

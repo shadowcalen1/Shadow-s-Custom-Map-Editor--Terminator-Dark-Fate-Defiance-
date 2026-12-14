@@ -1,6 +1,6 @@
 {
  "name": "TDF Map Editor",
- "version": "2.1.0",
+ "version": "0.3.1",
  "game_app_id": 1839950,
  "start": "Start map editor.bat",
  "note": "Marks a folder as the map editor, so the Steam launcher (launcher.ps1) can find it wherever Steam keeps it."

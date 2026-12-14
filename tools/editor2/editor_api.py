@@ -132,6 +132,19 @@ def pick_folder(start, title):
     if not p: return {"cancelled": True}
     return {"path": os.path.normpath(p)}
 
+def pick_file(start, title, kinds):
+    """the Windows file dialog (New map › An existing map › Browse: a map made in the official editor, user 14 Dec)"""
+    try:
+        import tkinter as tk
+        from tkinter import filedialog
+    except Exception: return {"error": "This Python has no file dialog (tkinter): type the path instead."}
+    try:
+        r = tk.Tk(); r.withdraw(); r.attributes("-topmost", True); r.update()
+        p = filedialog.askopenfilename(parent=r, initialdir=start if start and os.path.isdir(start) else None, title=title, filetypes=kinds); r.destroy()
+    except Exception as e: return {"error": f"The file dialog could not open ({e}): type the path instead."}
+    if not p: return {"cancelled": True}
+    return {"path": os.path.normpath(p)}
+
 _ops_mt = {}
 def handle(h, method, u, ctx):
     """h: the request handler (send, body); ctx: dict(root, ed)."""
@@ -142,6 +155,13 @@ def handle(h, method, u, ctx):
             try: sp, note = O2.spawns_dir(q.get("path", ""), project(root)[0].get("game_name"))
             except ValueError as e: return h.send(200, {"error": str(e)})
             mr = O2.mod_root(sp); return h.send(200, {"spawns": sp, "mod": os.path.basename(mr), "note": note, "mod_json": os.path.exists(os.path.join(mr, "mod.json")), "parent_ok": os.path.isdir(os.path.dirname(mr))})
+        if p == "/pickmap" and method == "POST":                      # a .land anywhere: the map's other files must sit beside it
+            import project_ops as O2; g = O2.prefs_get().get("game_dir") or ""
+            r = pick_file(q.get("start") or (os.path.join(g, "mods") if g else ""), "Choose a map's .land file", [("Map terrain", "*.land")])
+            if r.get("path"):
+                b = r["path"][:-5] if r["path"].lower().endswith(".land") else r["path"]
+                r.update(name=os.path.basename(b), size=O2.land_size(b + ".land") or 0, records=os.path.exists(b + ".sws"))
+            return h.send(200, r)
         if p == "/pickfolder" and method == "POST":
             return h.send(200, pick_folder(q.get("start", ""), q.get("title", "Choose a folder")))
         if p == "/project" and method == "GET":

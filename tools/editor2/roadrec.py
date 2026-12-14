@@ -296,6 +296,7 @@ def centrelines(M, G=None):
             e = [q[0] + dx / L * w / 2, q[1] + dy / L * w / 2]
             if end == 0: pts.insert(0, e)
             else: pts.append(e)
+        if len(pts) < 2: continue                    # a one-pixel stub (a map made in the official editor, 14 Dec): no line
         ls = LineString(pts).simplify(max(0.75, w / 8))
         if ls.length < MIN_LEN_M: continue
         g = 0.0

@@ -1038,7 +1038,39 @@ def stock_maps():
     g = prefs_get().get("game_dir")
     if not g: return []
     sys.path.insert(0, HERE); import gamepak
-    return [dict(m, key=m["source"] + "/" + m["name"], size=m["size_m"] or 0) for m in gamepak.maps(g)]
+    return [dict(m, key=m["source"] + "/" + m["name"], size=m["size_m"] or 0) for m in gamepak.maps(g)] + mod_maps(g)
+def mod_roots(g):
+    """where loose mod maps are: the game's mods folder, Steam's Workshop downloads for the game, the My Games mods folder"""
+    R = [("mod", os.path.join(g, "mods"))]
+    ws = os.path.normpath(os.path.join(g, "..", "..", "workshop", "content", "1839950"))
+    if os.path.isdir(ws): R.append(("Workshop", ws))
+    mg = os.path.join(os.path.expanduser("~"), "Documents", "My Games", "Terminator Dark Fate", "mods")
+    if os.path.isdir(mg): R.append(("mod", mg))
+    return R
+def land_size(f):
+    try: h = open(f, "rb").read(64); return struct.unpack_from("<I", h, h.find(b"HEAD") + 4)[0]
+    except Exception: return None
+def mod_maps(g):
+    """maps kept as loose files in mod folders: the official editor's own maps, other people's mods, Workshop items
+    (<mod>/[dlc/<x>/]basis/spawns/<name>.land; user 14 Dec: a map made in the official editor could not be imported). Read in place."""
+    out = []; seen = set()
+    for kind, r in mod_roots(g):
+        try: mods_ = sorted(os.listdir(r))
+        except OSError: continue
+        for m in mods_:
+            md = os.path.join(r, m)
+            if not os.path.isdir(md) or os.path.exists(os.path.join(md, "tdf_map_editor.json")): continue
+            label = m
+            if kind == "Workshop":                                    # Workshop folders are numbers: the mod's own name
+                try: label = json.load(open(os.path.join(md, "mod.json"), encoding="utf-8-sig")).get("name") or m
+                except Exception: pass
+            for sp in [os.path.join(md, "basis", "spawns")] + sorted(glob.glob(os.path.join(md, "dlc", "*", "basis", "spawns"))):
+                for f in sorted(glob.glob(os.path.join(sp, "*.land"))):
+                    b = f[:-5]; k = os.path.normcase(os.path.realpath(b))
+                    if k in seen: continue
+                    seen.add(k)
+                    out.append(dict(name=os.path.basename(b), source=f"{kind}: {label}", mod=True, key="file:" + b, size=land_size(f) or 0, records=os.path.exists(b + ".sws")))
+    return out
 def _fence_links(sws):
     """a map's $fence links (id1, id2, kind, pieces, mode) and its spline point positions"""
     import swsio
@@ -1466,16 +1498,26 @@ def new_from_existing(work, title, game_name, stock, biome, roads="convert"):
     """a stock map's terrain, building records and roads as a new project. roads: "convert" = recognised as editor roads
     (roadrec.py, experimental), "keep" = its road paint and decals kept as they are (export.py fixed_roads), "none" """
     import numpy as np, landio, swsio
-    g = prefs_get().get("game_dir")
-    if not g: raise ValueError("The game was not found: set its folder in File › Preferences.")
-    sys.path.insert(0, HERE); import gamepak
-    src, _, nm = stock.rpartition("/")                  # "base/8th_mission" or "Legion/<map>"
-    base = gamepak.extract_map(g, nm, src or "base", paths.CACHE)
+    g = prefs_get().get("game_dir"); from_file = stock.startswith("file:")
+    if from_file:                                       # a loose map: a mod's, the official editor's, or a .land chosen with Browse (user 14 Dec)
+        base = stock[5:]
+        if base.lower().endswith(".land"): base = base[:-5]
+        if not os.path.exists(base + ".land"): raise ValueError(f"No map at {base}.land")
+        m_ = re.search(r"[\\/]dlc[\\/]([^\\/]+)[\\/]basis[\\/]spawns$", os.path.dirname(base))
+        src, nm = (m_.group(1) if m_ else ""), os.path.basename(base)     # a mod's DLC map (dlc/Canada/basis/spawns): that DLC's mission
+    else:
+        if not g: raise ValueError("The game was not found: set its folder in File › Preferences.")
+        sys.path.insert(0, HERE); import gamepak
+        src, _, nm = stock.rpartition("/")                  # "base/8th_mission" or "Legion/<map>"
+        base = gamepak.extract_map(g, nm, src or "base", paths.CACHE)
     stock = nm
     size, hm, H = landio.read_height(open(base + ".land", "rb").read())
     lim = struct.unpack_from("<10f", open(base + ".limits", "rb").read(), 0) if os.path.exists(base + ".limits") else None
-    if lim: px0, py0, px1, py1 = lim[1:5]; play = [px0 / size, 1 - py1 / size, px1 / size, 1 - py0 / size]
-    else: play = [0.15, 0.15, 0.85, 0.85]
+    play = [0.15, 0.15, 0.85, 0.85]
+    for r_ in ([lim[1:5], lim[6:10]] if lim else []):                  # the play area; a map whose play area is unset (some made in the
+        px0, py0, px1, py1 = r_                                        # official editor: all zero) takes the other rectangle, else a default
+        if 0 <= px0 and 0 <= py0 and px1 <= size and py1 <= size and px1 - px0 >= 200 and py1 - py0 >= 200:
+            play = [px0 / size, 1 - py1 / size, px1 / size, 1 - py0 / size]; break
     blds = []
     if os.path.exists(base + ".sws"):
         for i, r in enumerate(swsio.read(base + ".sws")[1]):
@@ -1493,6 +1535,14 @@ def new_from_existing(work, title, game_name, stock, biome, roads="convert"):
     C_ = json.load(open(cfgp_, encoding="utf-8")); C_["ground_original"] = paths.rel(os.path.join(root, "original_ground.npz")); C_["_why_ground"] = f"the original map's ground painting ({len(g_['tiles'])} tiles), kept as it was"
     json.dump(C_, open(cfgp_, "w", encoding="utf-8"), indent=1)
     P_ = json.load(open(os.path.join(root, "project.json"), encoding="utf-8")); P_["lighting"] = dict(name=nm, source=src or "base", env=None)
+    if from_file:                                                     # its own lighting file, copied into the project (not in the game's files)
+        P_.pop("lighting")
+        if os.path.exists(base + ".lighting"):
+            lf = os.path.join(root, "original.lighting"); shutil.copyfile(base + ".lighting", lf)
+            try: env = _gamepak().parse_lighting(open(lf, "rb").read()) or {}
+            except Exception: env = {}
+            P_["lighting"] = dict(env.items(), name=nm + " (its own)", source="file", file=paths.rel(lf))
+        P_["imported_from"] = base.replace("\\", "/") + ".land"
     json.dump(P_, open(os.path.join(root, "project.json"), "w", encoding="utf-8"), indent=1)
     Gz = zones_from_stock(base + ".zones.swp", nm, P_.get("game_name"))
     if os.path.exists(base + ".swt"):                                 # the map's own script, for a Custom configuration (📄5.2g §6)
@@ -1809,6 +1859,10 @@ def write_lighting(P, out, name):
     """export step: the chosen stock lighting into the export (else the biome's, already there)"""
     L = P.get("lighting")
     if not L: return "lighting: the biome's"
+    if L.get("file"):                                                # an imported mod map's own lighting, kept in the project
+        f = os.path.join(MB, L["file"])
+        if not os.path.exists(f): raise RuntimeError(f"STOP: the map's own lighting file is missing ({f}): choose a lighting in Map › Lighting.")
+        shutil.copyfile(f, os.path.join(out, name + ".lighting")); return f"lighting: {L['name']}"
     g = prefs_get().get("game_dir")
     if not g: raise RuntimeError("STOP: the game was not found, so the chosen lighting cannot be read: set its folder in File › Preferences.")
     b = _gamepak().read_lighting(g, L["name"], L.get("source"))
