@@ -12,7 +12,45 @@ x0, rS = cfg["terrain_centre_crop"][0] - half, cfg["terrain_centre_crop"][1] + h
 # hillshade, north up, 1 px per metre
 _, hm, H = landio.read_height(open(os.path.join(bd, name + ".land"), "rb").read()); Z = H[:S, :S].astype(float)
 gy, gx = np.gradient(Z); sh = np.clip(0.6 + 1.2 * (-gx - gy) / np.sqrt(1 + gx * gx + gy * gy), 0, 1)
-Image.fromarray(np.flipud(np.stack([sh * 205, sh * 190, sh * 160], -1)).astype(np.uint8)).save(os.path.join(out, "hillshade.png"))
+def _ground():
+    """the ground's own colours (the build's paint through the tile looks, as the minimap; user 15 Dec: the background showed
+    every biome brown), (S, S, 3) 0..1, rows = game y; None if it cannot be read"""
+    try:
+        import minimap
+        st = 2 if S > 1024 else 1; g = np.arange(0, S, st) + st / 2; gyw, gxw = np.meshgrid(g, g, indexing="ij")
+        col, _, _ = minimap.land_paint(os.path.join(bd, name + ".land"), gxw, gyw)
+        if col is None: return None
+        if st > 1: col = np.repeat(np.repeat(col, st, 0), st, 1)[:S, :S]
+        lum = col.mean(-1, keepdims=True); col = np.clip(lum + (col - lum) * 1.4, 0, 1)   # the looks are duller than the lit, graded game ground
+        gw = _grass_share() if cfg.get("grass") is not False else None                  # in game the 3D grass makes grass ground read green
+        if gw is not None: gw, gc = gw; col = col * (1 - 0.6 * gw[..., None]) + gc * 0.6 * gw[..., None]
+        return col
+    except Exception as e: print("ground colours: none (" + str(e)[:120] + "), plain hillshade", flush=True); return None
+def _grass_share():
+    """(share of grass ground per metre (the tiles grass.py plants on), its grass colour), rows = game y: autumn grass russet,
+    the desert's (santa_fe) dry green-gold, the rest green"""
+    import struct, zlib
+    d = open(os.path.join(bd, name + ".land"), "rb").read(); l = d.find(b"LAYR"); t = d.find(b"TMSK")
+    if l < 0 or t < 0: return None
+    n = struct.unpack_from("<I", d, l + 5)[0]; q = l + 9; names = []
+    for _ in range(n): e = d.index(b"\0", q); names.append(d[q:e].decode("latin-1").split("/")[-1].lower()); q = e + 1 + 13
+    gi = {i for i, nm in enumerate(names) if nm.startswith(("santa_fe_soil_grass", "soil_grass", "grass_1_", "grass_soil_"))}
+    if not gi: return None
+    tint = lambda nm: (0.52, 0.38, 0.18) if "fall" in nm else (0.47, 0.47, 0.25) if nm.startswith("santa_fe") else (0.34, 0.44, 0.2)
+    ms, gl = struct.unpack_from("<II", d, t + 4); p = t + 13; W = np.zeros((ms, ms), np.float32); WC = np.zeros((ms, ms, 3), np.float32)
+    for g in range(gl >> 8):
+        cl = struct.unpack_from("<I", d, p)[0]
+        if any(g * 4 + j in gi for j in range(4)):
+            a = np.frombuffer(zlib.decompress(d[p + 4:p + 4 + cl]), np.uint8).reshape(ms, ms, 4)
+            for j in range(4):
+                if g * 4 + j in gi: w_ = a[:, :, j] / 255.0; W += w_; WC += w_[..., None] * np.array(tint(names[g * 4 + j]), np.float32)
+        p += 4 + cl
+    k = ms // S; dn = lambda A: A[:S * k, :S * k].reshape(S, k, S, k, *A.shape[2:]).mean((1, 3))
+    Wd = dn(W); return np.clip(Wd, 0, 1), dn(WC) / np.maximum(Wd, 1e-4)[..., None]
+G_ = _ground()
+if G_ is None: rgb = np.stack([sh * 205, sh * 190, sh * 160], -1)
+else: rgb = np.clip(G_ * 255 * (0.45 + 0.9 * sh)[..., None], 0, 255)     # flat ground (sh ~0.6) keeps its colour; slopes lit and shaded
+Image.fromarray(np.flipud(rgb).astype(np.uint8)).save(os.path.join(out, "hillshade.png"))
 # satellite: pixel -> crop (affine) -> game
 sat = None
 if name == "tdf_losalamos" and os.path.exists(os.path.join(R, "work/los_alamos/lab_floors_user.png")):   # Los Alamos only (21 Nov: it was copied into Chattanooga)

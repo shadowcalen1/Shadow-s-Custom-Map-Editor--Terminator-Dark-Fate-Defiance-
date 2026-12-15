@@ -154,6 +154,7 @@ a{color:#7db7ff}
 .llist{max-height:340px;overflow:auto;border:1px solid #333;border-radius:4px;padding:4px}.lgrp{margin:6px 0 2px}.lrow{padding:3px 6px;cursor:pointer;border-radius:3px}.lrow:hover{background:#ffffff10}.lrow.on{background:#4fc3f733;outline:1px solid #4fc3f7}
 .mmrow{display:flex;gap:8px;margin:6px 0}.mmf{margin:0;flex:1;text-align:center}.mmf img{width:100%;max-width:200px;aspect-ratio:1;object-fit:contain;background:#111;border:1px solid #333}.mmf figcaption{font-size:11px;color:var(--mut)}
 .nmcorner{background:#e0a040;border:2px solid #fff;border-radius:2px}
+.nmrot{background:#4fc3f7;border:2px solid #fff;border-radius:50%;cursor:grab}
 #nm .leaflet-container{font:12px system-ui}
 .nmchk{display:flex;flex-direction:column;gap:3px;font-size:12px}.nmchk span{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .rsgrid{display:grid;grid-template-columns:repeat(3,32px);gap:3px}

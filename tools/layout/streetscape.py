@@ -43,6 +43,8 @@ for h in houses:
     sid = street_ids[int(j)]
     if cur[sid].distance(g) < 40: serves.setdefault(sid, []).append(h)
 for s in roads:
+    if s["id"] in serves and s.get("street"): serves.pop(s["id"])        # a road with its own street settings (street.py) is left alone
+for s in roads:
     if s["id"] in serves: s["kerbs"] = True
 say(f"{len(houses)} houses on {len(serves)} streets")
 blds = unary_union(list(BP.values())); zones = unary_union([Polygon(z["pts"]).buffer(0) for z in L["zones"] if len(z["pts"]) >= 3]) if L["zones"] else Polygon()

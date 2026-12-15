@@ -258,7 +258,7 @@ def apply_ops(M, ops, dry_run=False):
       add_spine {kind road|path, pts, cls?, name?, width_m?, lanes?, smooth?, surface?, material?, snap_m? (2), id?}
       add_zone  {kind lot|plaza|pad, pts, rules?, id?}
       place     {type, x, y, yaw_deg?, decor? (kind: tree, bush, ...), id?}
-      set       {id, fields {...}}   (any stored field: cls, width_m, lanes, name, material, smooth, kerbs, type, yaw_deg ...)
+      set       {id, fields {...}}   (any stored field: cls, width_m, lanes, name, material, smooth, kerbs, type, yaw_deg ...; a road's street = {kerbs, sidewalks none|left|right|both, sidewalk_material, sidewalk_width_m, sidewalk_gap_m, lights none|left|right|both|staggered} makes its kerbs, sidewalks and lights at export, left/right from its first point; null = automatic)
       set_pts   {id, pts}            move  {ids, dx, dy}       rotate {ids, deg, about? [x, y]}       delete {ids}
     Placed buildings are checked against roads (their width) and other buildings; problems come back as warnings."""
     sc = load_layout(M); res = []; warn = []

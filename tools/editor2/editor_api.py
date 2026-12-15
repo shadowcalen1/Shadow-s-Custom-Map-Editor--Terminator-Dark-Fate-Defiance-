@@ -119,31 +119,51 @@ def import_heights_array(root, ed, Z, label):
     return {"ok": True, "build": P["terrain_build"], "previous": old, "zmin": round(float(back.min()), 2), "zmax": round(float(back.max()), 2),
             "moved_cells": moved, "max_change_m": round(float(abs(dz).max()), 2), "note": note.strip("; ")}
 
-def pick_folder(start, title):
-    """the Windows folder dialog, opened by this server on the user's PC (a web page cannot see full paths)"""
+_PS_DLG = r"""
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+Add-Type -AssemblyName System.Windows.Forms
+$own = New-Object System.Windows.Forms.Form -Property @{TopMost = $true; ShowInTaskbar = $false}
+if ($env:TDF_DLG_KIND -eq 'folder') {
+  $d = New-Object System.Windows.Forms.FolderBrowserDialog; $d.Description = $env:TDF_DLG_TITLE; $d.ShowNewFolderButton = $false
+  if ($env:TDF_DLG_START) { $d.SelectedPath = $env:TDF_DLG_START }
+  if ($d.ShowDialog($own) -eq 'OK') { [Console]::Out.Write($d.SelectedPath) }
+} else {
+  $d = New-Object System.Windows.Forms.OpenFileDialog; $d.Title = $env:TDF_DLG_TITLE; $d.Filter = $env:TDF_DLG_FILTER
+  if ($env:TDF_DLG_START) { $d.InitialDirectory = $env:TDF_DLG_START }
+  if ($d.ShowDialog($own) -eq 'OK') { [Console]::Out.Write($d.FileName) }
+}
+"""
+def _dialog(kind, start, title, kinds=()):
+    """a Windows open-file or folder dialog, opened by this server on the user's PC (a web page cannot see full paths).
+    Windows' own dialog through PowerShell first: the editor's embedded Python has no tkinter (user, 15 Dec: "This Python has
+    no file dialog"); tkinter elsewhere."""
+    start = start if start and os.path.isdir(start) else ""
+    if os.name == "nt":
+        import subprocess
+        env = dict(os.environ, TDF_DLG_KIND=kind, TDF_DLG_TITLE=title, TDF_DLG_START=start,
+                   TDF_DLG_FILTER="|".join(f"{n} ({p})|{p}" for n, p in kinds) or "All files (*.*)|*.*")
+        try:
+            r = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-STA", "-ExecutionPolicy", "Bypass", "-Command", _PS_DLG],
+                               env=env, capture_output=True, timeout=900, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            p = r.stdout.decode("utf-8", "replace").strip().lstrip("\ufeff")
+            if p: return {"path": os.path.normpath(p)}
+            if r.returncode == 0: return {"cancelled": True}
+            err = r.stderr.decode("utf-8", "replace").strip()[:200]
+        except Exception as e: err = str(e)
+    else: err = "not Windows"
     try:
         import tkinter as tk
         from tkinter import filedialog
-    except Exception: return {"error": "This Python has no folder dialog (tkinter): type the path instead."}
+    except Exception: return {"error": f"The {'folder' if kind == 'folder' else 'file'} dialog could not open ({err}): type the path instead."}
     try:
         r = tk.Tk(); r.withdraw(); r.attributes("-topmost", True); r.update()
-        p = filedialog.askdirectory(parent=r, initialdir=start if start and os.path.isdir(start) else None, title=title, mustexist=True); r.destroy()
-    except Exception as e: return {"error": f"The folder dialog could not open ({e}): type the path instead."}
-    if not p: return {"cancelled": True}
-    return {"path": os.path.normpath(p)}
-
-def pick_file(start, title, kinds):
-    """the Windows file dialog (New map › An existing map › Browse: a map made in the official editor, user 14 Dec)"""
-    try:
-        import tkinter as tk
-        from tkinter import filedialog
-    except Exception: return {"error": "This Python has no file dialog (tkinter): type the path instead."}
-    try:
-        r = tk.Tk(); r.withdraw(); r.attributes("-topmost", True); r.update()
-        p = filedialog.askopenfilename(parent=r, initialdir=start if start and os.path.isdir(start) else None, title=title, filetypes=kinds); r.destroy()
-    except Exception as e: return {"error": f"The file dialog could not open ({e}): type the path instead."}
-    if not p: return {"cancelled": True}
-    return {"path": os.path.normpath(p)}
+        if kind == "folder": p = filedialog.askdirectory(parent=r, initialdir=start or None, title=title, mustexist=True)
+        else: p = filedialog.askopenfilename(parent=r, initialdir=start or None, title=title, filetypes=list(kinds))
+        r.destroy()
+    except Exception as e: return {"error": f"The dialog could not open ({e}): type the path instead."}
+    return {"path": os.path.normpath(p)} if p else {"cancelled": True}
+def pick_folder(start, title): return _dialog("folder", start, title)
+def pick_file(start, title, kinds): return _dialog("file", start, title, kinds)
 
 _ops_mt = {}
 def handle(h, method, u, ctx):
@@ -157,7 +177,10 @@ def handle(h, method, u, ctx):
             mr = O2.mod_root(sp); return h.send(200, {"spawns": sp, "mod": os.path.basename(mr), "note": note, "mod_json": os.path.exists(os.path.join(mr, "mod.json")), "parent_ok": os.path.isdir(os.path.dirname(mr))})
         if p == "/pickmap" and method == "POST":                      # a .land anywhere: the map's other files must sit beside it
             import project_ops as O2; g = O2.prefs_get().get("game_dir") or ""
-            r = pick_file(q.get("start") or (os.path.join(g, "mods") if g else ""), "Choose a map's .land file", [("Map terrain", "*.land")])
+            if q.get("path"):                                          # typed or pasted in the dialog
+                t = os.path.normpath(q["path"].strip().strip('"'))
+                r = {"path": t} if os.path.isfile(t if t.lower().endswith(".land") else t + ".land") else {"error": f"No .land file at {t}"}
+            else: r = pick_file(q.get("start") or (os.path.join(g, "mods") if g else ""), "Choose a map's .land file", [("Map terrain", "*.land")])
             if r.get("path"):
                 b = r["path"][:-5] if r["path"].lower().endswith(".land") else r["path"]
                 r.update(name=os.path.basename(b), size=O2.land_size(b + ".land") or 0, records=os.path.exists(b + ".sws"))
@@ -284,7 +307,7 @@ def handle(h, method, u, ctx):
                 elif src == "place":
                     folder, steps = O.new_from_place(work, q.get("title", ""), q.get("game_name", ""), float(q["lat"]), float(q["lon"]), int(q.get("size", 1024)), float(q.get("scale", 0.85)),
                                                      [float(v) for v in q.get("play", "0.2,0.2,0.8,0.8").split(",")], q.get("biome", "temperate"),
-                                                     roads=q.get("roads") == "1", buildings=q.get("buildings") == "1", photos=q.get("photos") == "1")
+                                                     roads=q.get("roads") == "1", buildings=q.get("buildings") == "1", photos=q.get("photos") == "1", rot=float(q.get("rot") or 0))
                 elif src == "existing": folder, steps = O.new_from_existing(work, q.get("title", ""), q.get("game_name", ""), q.get("map", ""), q.get("biome", "temperate"), q.get("roads", "convert"))
                 else: return h.send(400, {"error": "That source is not built yet."})
             except ValueError as e: return h.send(400, {"error": str(e)})

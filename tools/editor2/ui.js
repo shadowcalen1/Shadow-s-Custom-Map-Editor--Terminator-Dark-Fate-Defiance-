@@ -220,18 +220,21 @@ function nmExisting() { dlgKind = 'newmap';
     <div class="mut">The map keeps its own ground textures and lighting. Roads, lots and anything you draw are painted over them on export.</div>
     <label style="display:flex;flex-direction:column;gap:4px"><span>Roads <span class="xp">Experimental</span></span><select class="fld" id="nmR"><option value="convert" selected>Turn them into editor roads (rougher than drawn ones)</option><option value="keep">Keep the original road paint and markings as they are</option><option value="none">Leave them out</option></select></label>
     <div class="mut" id="nmRh">The roads are recognised from the map's road paint and markings: you can edit and regrade them, and Export paints them again. Check junctions and road ends afterwards.</div>
-    <div class="mut">Maps in mod folders (made with the official editor, or from other mods and the Workshop) are listed with their mod and only read: the mod is left as it is. Not listed? Browse for its .land file; its other files (.sws, .limits, .lighting…) must sit beside it.</div>
+    <div class="mut">Maps in mod folders (made with the official editor, or from other mods and the Workshop) are listed with their mod and only read: the mod is left as it is. Not listed? Browse for its .land file, or paste its path below; its other files (.sws, .limits, .lighting…) must sit beside it.</div>
+    <div style="display:flex;gap:6px"><input class="fld" id="nmPath" placeholder="Path of a .land file, e.g. C:\\…\\mods\\my_mod\\basis\\spawns\\my_map.land" style="flex:1"><button class="btn" id="nmPathGo">Use</button></div>
     <div id="nmRes"></div><div class="foot"><button class="btn" id="nmBack">‹ Back</button><button class="btn" id="nmBr">Browse for a .land file…</button><span class="grow"></span><button class="btn go" id="nmGo" disabled>Import map</button></div>`,
     d => { let pick = null; const draw = () => { const q = d.querySelector('#nmQ').value.toLowerCase();
         d.querySelector('#nmL').innerHTML = (NM.picked || []).concat(NM.info.stock).filter(m => !q || m.name.toLowerCase().includes(q) || m.source.toLowerCase().includes(q)).map(m => `<div class="it" data-m="${esc(m.key)}" style="${m.key === pick ? 'background:#2a3036' : ''}"><div class="tx">${esc(m.name)} <span class="mut">· ${m.size.toLocaleString()} m${m.source !== 'base' ? ' · ' + esc(m.source) : ''}</span></div></div>`).join('') || '<div class="it mut">No maps found.</div>';
         d.querySelectorAll('[data-m]').forEach(it => it.onclick = () => { pick = it.dataset.m; d.querySelector('#nmGo').disabled = false; draw(); }); };
       d.querySelector('#nmQ').oninput = draw; draw(); d.querySelector('#nmBack').onclick = openNewMap;
       if (!NM.info.stock.length && !(NM.picked || []).length) d.querySelector('#nmL').innerHTML = '<div class="it mut">The game was not found, so its maps cannot be listed: set the game folder in File › Preferences, or browse for a .land file.</div>';
-      d.querySelector('#nmBr').onclick = async () => { const b = d.querySelector('#nmBr'); b.disabled = true; const r = await req('/api/v2/pickmap', {method: 'POST'}); b.disabled = false;
-        if (r.error) { d.querySelector('#nmRes').innerHTML = `<div class="err">${esc(r.error)}</div>`; return; } if (!r.path) return;
+      const usePick = r => { if (r.error) { d.querySelector('#nmRes').innerHTML = `<div class="err">${esc(r.error)}</div>`; return; } if (!r.path) return;
         const key = 'file:' + r.path.replace(/\.land$/i, ''); NM.picked = (NM.picked || []).filter(m => m.key !== key); NM.picked.unshift({key, name: r.name, size: r.size, source: 'chosen file', mod: true});
         d.querySelector('#nmRes').innerHTML = r.records ? '' : '<div class="mut">No .sws beside that file: the terrain comes across without buildings.</div>';
         pick = key; d.querySelector('#nmQ').value = ''; d.querySelector('#nmGo').disabled = false; draw(); };
+      d.querySelector('#nmBr').onclick = async () => { const b = d.querySelector('#nmBr'); b.disabled = true; const r = await req('/api/v2/pickmap', {method: 'POST'}); b.disabled = false; usePick(r); };
+      d.querySelector('#nmPathGo').onclick = async () => { const v = d.querySelector('#nmPath').value.trim(); if (v) usePick(await req('/api/v2/pickmap?' + new URLSearchParams({path: v}), {method: 'POST'})); };
+      d.querySelector('#nmPath').onkeydown = e => { if (e.key === 'Enter') d.querySelector('#nmPathGo').click(); };
       d.querySelector('#nmGo').onclick = () => nmCreate('?' + new URLSearchParams({source: 'existing', title: NM.title, map: pick, biome: 'temperate', roads: d.querySelector('#nmR').value}), null, d.querySelector('#nmRes'));
       const RH = {convert: 'The roads are recognised from the map\'s road paint and markings: you can edit and regrade them, and Export paints them again. Check junctions and road ends afterwards.', keep: 'The map\'s own road paint and markings go back on every export exactly as they were. They are not editor roads: you cannot edit them here, and buildings placed by the tools do not know about them.', none: 'No roads: draw your own.'};
       d.querySelector('#nmR').onchange = e => { d.querySelector('#nmRh').textContent = RH[e.target.value]; }; }); }
@@ -261,18 +264,24 @@ function nmHeight() { closeDlg(); const el = document.createElement('div'); el.i
 function leaflet() { if (window.L && L.map) return Promise.resolve(true);
   return new Promise(res => { const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(c);
     const s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); }); }
-function placeFrame(lat, lon, C) {          // the same frame as place.py: Web Mercator, one ground metre east-west per pixel
+function placeFrame(lat, lon, C, rot = 0) {  // the same frame as place.py: Web Mercator, one ground metre east-west per pixel; rot: the bearing the map's top faces
   const R = 6378137, sl = Math.sin(lat * Math.PI / 180), Nr = R / Math.sqrt(1 - 0.00669438 * sl * sl), k = R / (Nr * Math.cos(lat * Math.PI / 180));
   const mx = R * lon * Math.PI / 180, my = R * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)), un = (x, y) => [(2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180 / Math.PI, x / R * 180 / Math.PI];
-  const w = mx - C / 2 * k, n = my + C / 2 * k; return {C, k, ll: (fx, fy) => un(w + fx * C * k, n - fy * C * k)}; }
+  const t = rot * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
+  const ll = (fx, fy) => { const xm = (fx - 0.5) * C, ym = (0.5 - fy) * C; return un(mx + (c * xm + s * ym) * k, my + (-s * xm + c * ym) * k); };
+  const frac = (la, lo) => { const dx = (R * lo * Math.PI / 180 - mx) / k, dy = (R * Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)) - my) / k;   // lat, lon -> map fractions
+    return [(dx * c - dy * s) / C + 0.5, 0.5 - (dx * s + dy * c) / C]; };
+  const bearing = (la, lo) => { const dx = R * lo * Math.PI / 180 - mx, dy = R * Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)) - my; return ((Math.atan2(dx, dy) * 180 / Math.PI) + 360) % 360; };
+  return {C, k, ll, frac, bearing}; }
 async function nmPlace() { closeDlg(); const el = document.createElement('div'); el.id = 'nm'; document.body.appendChild(el);
-  const st = {lat: null, lon: null, play: [0.2, 0.2, 0.8, 0.8], check: null};
+  const st = {lat: null, lon: null, play: [0.2, 0.2, 0.8, 0.8], check: null, rot: 0};
   el.innerHTML = `<div class="hd"><h2>New map project</h2><span class="mut">${esc(NM.title)} · from a real place</span><span class="grow"></span><a href="#" id="nmX">Cancel</a></div>
-    <div class="area" style="position:relative"><div id="nmMap" style="width:100%;height:100%;min-height:500px;background:#2b3035"></div><div class="ovl" style="left:56px;top:12px;max-width:520px;z-index:1000" id="nmHint">Find a place: a town, an address, coordinates or a Google Maps link. The map square stays in the middle of the view: pan the map to move it. Drag the orange corners to set the play area.</div></div>
+    <div class="area" style="position:relative"><div id="nmMap" style="width:100%;height:100%;min-height:500px;background:#2b3035"></div><div class="ovl" style="left:56px;top:12px;max-width:520px;z-index:1000" id="nmHint">Find a place: a town, an address, coordinates or a Google Maps link. The map square stays in the middle of the view: pan the map to move it. Drag the orange corners to set the play area, and the blue handle (or Rotation) to turn the square.</div></div>
     <div class="bar"><button class="btn" id="nmBk">‹ Back</button><div class="fields">
       <label>Find a place<span style="display:flex;gap:4px"><input class="fld" id="nmQ" style="width:240px" placeholder="Chattanooga, TN · 35.05, -85.31 · a maps link"><button class="btn" id="nmGoQ">Go</button></span></label>
       <label>Terrain size<select class="fld" id="nmS"><option value="2048">2,048 m</option><option value="1024" selected>1,024 m</option><option value="512">512 m</option></select></label>
       <label title="Lower fits more real ground into the map, packed tighter: buildings keep their game size, streets get closer. 0.85 = Los Alamos and Chattanooga.">Scale <span id="nmScV">0.85</span><input type="range" id="nmSc" min="0.5" max="1" step="0.05" value="0.85" style="width:110px"></label>
+      <label title="The compass direction the top of the map faces: 0 = north. Drag the blue handle above the square, or type it.">Rotation<span style="display:flex;gap:4px;align-items:center"><input type="range" id="nmRot" min="-180" max="180" step="1" value="0" style="width:100px"><input class="fld" id="nmRotN" type="number" min="-180" max="180" step="1" value="0" style="width:58px">°</span></label>
       <label>Biome${biomeSel('nmB')}</label>
       <div class="nmchk"><span><input type="checkbox" id="nmR" checked> Import roads</span><span><input type="checkbox" id="nmBu" checked> Place buildings automatically</span><span><input type="checkbox" id="nmPh" checked disabled> Download aerial photos</span></div>
       <span class="mut" id="nmInfo" style="max-width:300px;font-size:12px">Heights download for any place; where the US lidar exists they are 1 m.</span></div>
@@ -280,19 +289,26 @@ async function nmPlace() { closeDlg(); const el = document.createElement('div');
   const close = () => el.remove(); el.querySelector('#nmX').onclick = e => { e.preventDefault(); close(); }; el.querySelector('#nmBk').onclick = () => { close(); openNewMap(); };
   const ok = await leaflet(); const info = el.querySelector('#nmInfo'), res = el.querySelector('#nmRes'), go = el.querySelector('#nmGo');
   const size = () => +el.querySelector('#nmS').value, scale = () => +el.querySelector('#nmSc').value;
-  let map = null, sq = null, pl = null, cA = null, cB = null;
-  const draw = () => { if (!map) return; const c = map.getCenter(); st.lat = c.lat; st.lon = c.lng; const f = placeFrame(c.lat, c.lng, Math.ceil(size() / scale()));
+  let map = null, sq = null, pl = null, cA = null, cB = null, hR = null, hL = null;
+  const setRot = v => { v = Math.round(((+v % 360) + 540) % 360 - 180); st.rot = v; el.querySelector('#nmRot').value = v; el.querySelector('#nmRotN').value = v; };
+  const draw = () => { if (!map) return; const c = map.getCenter(); st.lat = c.lat; st.lon = c.lng; const f = placeFrame(c.lat, c.lng, Math.ceil(size() / scale()), st.rot);
     const ring = (a, b, c_, d) => [f.ll(a, b), f.ll(c_, b), f.ll(c_, d), f.ll(a, d)];
     if (sq) sq.remove(); if (pl) pl.remove(); sq = L.polygon(ring(0, 0, 1, 1), {color: '#4fc3f7', weight: 2, fill: false, dashArray: '6 4', interactive: false}).addTo(map);
+    if (hR) hR.remove(); if (hL) hL.remove();                             // the turn handle: above the middle of the map's top edge
+    hL = L.polyline([f.ll(0.5, 0), f.ll(0.5, -0.08)], {color: '#4fc3f7', weight: 2, interactive: false}).addTo(map);
+    hR = L.marker(f.ll(0.5, -0.08), {draggable: true, title: 'Drag to turn the map square', icon: L.divIcon({className: 'nmrot', iconSize: [14, 14]})}).addTo(map);
+    hR.on('drag', e => { const ll = e.target.getLatLng(); setRot(f.bearing(ll.lat, ll.lng)); const f2 = placeFrame(st.lat, st.lon, f.C, st.rot);
+      sq.setLatLngs([f2.ll(0, 0), f2.ll(1, 0), f2.ll(1, 1), f2.ll(0, 1)]); const pp = st.play; pl.setLatLngs([f2.ll(pp[0], pp[1]), f2.ll(pp[2], pp[1]), f2.ll(pp[2], pp[3]), f2.ll(pp[0], pp[3])]); hL.setLatLngs([f2.ll(0.5, 0), ll]);
+      cA.setLatLng(f2.ll(pp[0], pp[1])); cB.setLatLng(f2.ll(pp[2], pp[3])); hint(); });
+    hR.on('dragend', draw);
     const p = st.play; pl = L.polygon(ring(p[0], p[1], p[2], p[3]), {color: '#e0a040', weight: 2, fillOpacity: 0.08, interactive: false}).addTo(map);
     const mk = (fx, fy, which) => { const m = L.marker(f.ll(fx, fy), {draggable: true, icon: L.divIcon({className: 'nmcorner', iconSize: [12, 12]})}).addTo(map);
-      m.on('drag', e => { const ll = e.target.getLatLng(), R = 6378137, sl = Math.sin(st.lat * Math.PI / 180), Nr = R / Math.sqrt(1 - 0.00669438 * sl * sl), k = R / (Nr * Math.cos(st.lat * Math.PI / 180));
-        const mx = R * ll.lng * Math.PI / 180, my = R * Math.log(Math.tan(Math.PI / 4 + ll.lat * Math.PI / 360)), cx = R * st.lon * Math.PI / 180, cy = R * Math.log(Math.tan(Math.PI / 4 + st.lat * Math.PI / 360)), C = f.C;
-        const fx_ = Math.max(0, Math.min(1, (mx - cx) / (C * k) + 0.5)), fy_ = Math.max(0, Math.min(1, 0.5 - (my - cy) / (C * k)));
+      m.on('drag', e => { const ll = e.target.getLatLng(), q_ = f.frac(ll.lat, ll.lng);
+        const fx_ = Math.max(0, Math.min(1, q_[0])), fy_ = Math.max(0, Math.min(1, q_[1]));
         if (which === 'a') { st.play[0] = Math.min(fx_, st.play[2] - 0.05); st.play[1] = Math.min(fy_, st.play[3] - 0.05); } else { st.play[2] = Math.max(fx_, st.play[0] + 0.05); st.play[3] = Math.max(fy_, st.play[1] + 0.05); }
         const pp = st.play; pl.setLatLngs(ring(pp[0], pp[1], pp[2], pp[3])); hint(); }); return m; };
     if (cA) cA.remove(); if (cB) cB.remove(); cA = mk(p[0], p[1], 'a'); cB = mk(p[2], p[3], 'b'); hint(); };
-  const hint = () => { const S_ = size(), C = Math.ceil(S_ / scale()); el.querySelector('#nmHint').textContent = `Map square (blue): ${S_.toLocaleString()} m in the game = ${C.toLocaleString()} m of real ground. Play area (orange): ${Math.round((st.play[2] - st.play[0]) * S_)} × ${Math.round((st.play[3] - st.play[1]) * S_)} m. Pan the map to move the square; drag the orange corners.`; };
+  const hint = () => { const S_ = size(), C = Math.ceil(S_ / scale()); el.querySelector('#nmHint').textContent = `Map square (blue): ${S_.toLocaleString()} m in the game = ${C.toLocaleString()} m of real ground. Play area (orange): ${Math.round((st.play[2] - st.play[0]) * S_)} × ${Math.round((st.play[3] - st.play[1]) * S_)} m. Rotation ${st.rot}° (the map's top faces ${st.rot === 0 ? 'north' : st.rot + '° from north'}). Pan the map to move the square; drag the orange corners, or the blue handle to turn it.`; };
   if (ok) { map = L.map(el.querySelector('#nmMap'), {zoomControl: true}).setView([35.0456, -85.3097], 15);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
     map.on('moveend', () => { draw(); st.check = null; go.disabled = true; info.textContent = 'Moved: press Go (or Check this place) to see what can be downloaded here.'; checkSoon(); }); }
@@ -306,9 +322,10 @@ async function nmPlace() { closeDlg(); const el = document.createElement('div');
     const j = await req('/api/v2/place/find?' + new URLSearchParams({q})); if (j.error || !j.results.length) { info.innerHTML = `<span class="err">${esc(j.error || 'Nothing found: try a town name or coordinates.')}</span>`; return; }
     const r = j.results[0]; if (map) { const f = placeFrame(r.lat, r.lon, Math.ceil(size() / scale()) * 1.4); map.fitBounds([f.ll(0, 0), f.ll(1, 1)]); } else { st.lat = r.lat; st.lon = r.lon; doCheck(); } info.textContent = r.name; };
   el.querySelector('#nmGoQ').onclick = find; el.querySelector('#nmQ').addEventListener('keydown', e => { if (e.key === 'Enter') find(); });
+  el.querySelector('#nmRot').oninput = e => { setRot(e.target.value); draw(); }; el.querySelector('#nmRotN').onchange = e => { setRot(e.target.value); draw(); };
   el.querySelector('#nmS').onchange = draw; el.querySelector('#nmSc').oninput = e => { el.querySelector('#nmScV').textContent = (+e.target.value).toFixed(2); draw(); };
   go.onclick = () => nmCreate('?' + new URLSearchParams({source: 'place', title: NM.title, lat: st.lat.toFixed(6), lon: st.lon.toFixed(6), size: size(), scale: scale(), biome: el.querySelector('#nmB').value,
-    play: st.play.map(v => v.toFixed(4)).join(','), roads: el.querySelector('#nmR').checked ? 1 : 0, buildings: el.querySelector('#nmBu').checked ? 1 : 0, photos: el.querySelector('#nmPh').checked ? 1 : 0}), null, res);
+    play: st.play.map(v => v.toFixed(4)).join(','), rot: st.rot, roads: el.querySelector('#nmR').checked ? 1 : 0, buildings: el.querySelector('#nmBu').checked ? 1 : 0, photos: el.querySelector('#nmPh').checked ? 1 : 0}), null, res);
   if (map) { draw(); checkSoon(); } }
 async function nmCreate(q, body, res) { res.innerHTML = '<div class="mut">Creating…</div>';
   const j = await req('/api/v2/newmap' + q, {method: 'POST', body: body || ''});
@@ -1024,6 +1041,7 @@ function selProps(light) { const el = $('selProps'); if (!el) return; if (!S.L |
         : `<div class="hint">${o.kind === 'road' ? (o.lanes || c.lanes || 2) + ' lanes · ' : ''}${o.width_m} m wide, from the class${o.carriageway ? ' · one side of a divided road' : ''}</div>`}
       <label class="chk"><input type="checkbox" id="pOwn" ${own ? 'checked' : ''}> Set ${o.kind === 'road' ? 'lanes and ' : ''}width for this ${o.kind}</label>
       <label class="f">Surface<select class="fld" id="pMat"><option value="" ${o.material ? '' : 'selected'}>from the class (${esc(c.material || matOf(o))})</option>${RCD.materials.map(m => `<option ${o.material === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
+      ${o.kind === 'road' ? streetBlock(o) : ''}
       ${o.kind === 'road' ? `<label class="f">Meets parking lots by<select class="fld" id="pLot">${LOTMODE.map(([v, n]) => `<option value="${v}" ${(o.lot_mode || 'auto') === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}
       <label class="chk"><input type="checkbox" id="pSmooth" ${o.smooth !== false ? 'checked' : ''}> Curved through its points</label>
       ${S.selPt !== null && o.smooth !== false ? `<div class="rowb"><span class="mut">Point ${S.selPt + 1}:</span><button class="btn sm${!(o.hd && o.hd[S.selPt]) ? ' on' : ''}" id="pAuto">smooth</button><button class="btn sm${isCorner(o.hd && o.hd[S.selPt]) ? ' on' : ''}" id="pCorner">corner (C)</button></div>` : ''}
@@ -1042,20 +1060,37 @@ function selProps(light) { const el = $('selProps'); if (!el) return; if (!S.L |
   bind('pOwn', i => { if (i.checked) { o.lanes_set = true; o.lanes = o.lanes || (RCLS[o.cls] || {}).lanes || 2; } else { delete o.lanes_set; delete o.lanes; if (RCLS[o.cls]) o.width_m = RCLS[o.cls].width; } });
   bind('pLot', i => { if (i.value === 'auto') delete o.lot_mode; else o.lot_mode = i.value; }); bind('pMat', i => { if (i.value) o.material = i.value; else delete o.material; });
   bind('pName', i => o.name = i.value); bind('pSmooth', i => o.smooth = i.checked);
+  const stv = (id, k, num) => bind(id, i => { if (i.value === 'auto') { delete o.street; return; }      // any choice gives the road its own settings (street.py); Automatic hands it back
+    if (!o.street) o.street = {kerbs: !!o.kerbs, sidewalks: o.kerbs || k === 'sidewalk_material' ? 'both' : 'none', lights: 'none'};   // from automatic: keep what Streetscape gave it; a material means sidewalks
+    o.street[k] = num ? Math.max(0, +i.value) : i.type === 'checkbox' ? i.checked : i.value; });
+  stv('pKerb', 'kerbs'); stv('pSw', 'sidewalks'); stv('pSwM', 'sidewalk_material'); stv('pSwW', 'sidewalk_width_m', true); stv('pSwG', 'sidewalk_gap_m', true); stv('pLt', 'lights');
   bind('pDeck', i => { const v = i.value; if (v.startsWith('model:')) { const m = v.slice(6); o.model = m; delete o.piece; o.foot = false; o.width_m = BRIDGE_MODELS[m].width; } else if (v === 'foot') { delete o.model; o.piece = 'bridge_8lvl_detail_16'; o.foot = true; } else { delete o.model; delete o.piece; o.foot = false; } });
   bind('pPitch', i => o.pitch_m = +i.value); bind('pTop', i => { if (i.value === '') delete o.top_m; else o.top_m = +i.value; });
   bind('pIns', i => { o.rules = o.rules || {}; o.rules.inset_from_road_m = +i.value; }); bind('pZMat', i => { if (i.value) o.material = i.value; else delete o.material; });
   const btn = (id, fn) => { const b = $(id); if (b) b.onclick = () => { snap_(); fn(); render(); selProps(); }; };
   btn('pAuto', () => setHd(o, S.selPt, null)); btn('pCorner', () => setHd(o, S.selPt, {i: [0, 0], o: [0, 0]})); btn('pResetH', () => delete o.hd); }
+// ---------- a road's street settings (user, 15 Dec 11:43): kerbs, sidewalks with their surface, lights; made at export (tools/layout/street.py) ----------
+const STREET_SIDES = [['none', 'None'], ['left', 'Left side'], ['right', 'Right side'], ['both', 'Both sides']];
+const LIGHT_SIDES = STREET_SIDES.concat([['staggered', 'Staggered (alternating sides)']]);
+const SIDEWALK_MATS = [['asphalt_sandy_1', 'Sandy asphalt (the game\'s own)'], ['tiles_city_1', 'Concrete slabs'], ['tiles_city_2a', 'Paving tiles'], ['tiles_city_3_dirty', 'Worn paving'], ['lgnbs_concrete_1', 'Concrete'], ['asphalt_1', 'Asphalt']];
+function streetBlock(o) { const st = o.street || {}, opt = (L_, v) => L_.map(([k, n]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  const SIDES_A = (o.street ? [] : [['auto', 'Automatic']]).concat(STREET_SIDES), sw = o.street ? st.sidewalks || 'none' : 'auto';
+  return `<div style="border-top:1px solid #3a4046;margin-top:6px;padding-top:6px"><b>Street</b></div>
+    <label class="chk"><input type="checkbox" id="pKerb" ${(o.street ? st.kerbs : o.kerbs) ? 'checked' : ''}> Kerbs along both edges</label>
+    <div class="two"><label class="f">Sidewalks<select class="fld" id="pSw">${opt(SIDES_A, sw)}</select></label><label class="f">Sidewalk material<select class="fld" id="pSwM">${opt(SIDEWALK_MATS, st.sidewalk_material || 'asphalt_sandy_1')}</select></label></div>
+    ${sw !== 'none' && sw !== 'auto' ? `<div class="two"><label class="f">Sidewalk width m<input class="fld" id="pSwW" type="number" min="0.8" step="0.25" value="${st.sidewalk_width_m ?? 1.5}"></label><label class="f">Verge m<input class="fld" id="pSwG" type="number" min="0" step="0.25" value="${st.sidewalk_gap_m ?? 2}"></label></div>` : ''}
+    <label class="f">Street lights<select class="fld" id="pLt">${opt((o.street ? [] : [['auto', 'Automatic']]).concat(LIGHT_SIDES), o.street ? st.lights || 'none' : 'auto')}</select></label>`; }
 function multiProps(el) { const objs = S.sel.map(objOf).filter(Boolean), ks = new Set(S.sel.map(s => s.k));
   const n = {b: 0, s: 0, z: 0}; S.sel.forEach(s => n[s.k]++); let h = `<div><b>${S.sel.length} selected</b> <span class="mut">${[n.b ? n.b + ' objects' : '', n.s ? n.s + ' roads, paths or bridges' : '', n.z ? n.z + ' lots' : ''].filter(Boolean).join(', ')}</span></div>`;
   if (ks.size !== 1) { el.innerHTML = h + '<div class="hint">Select one kind of thing to edit them together. Moving, turning, duplicating and deleting work on everything.</div>'; return; }
   const k = [...ks][0], F = {b: [['type', 'Type', 'text'], ['yaw_deg', 'Turn °', 'number'], ['hand', 'Placed by hand', 'check']],
-    s: [['kind', 'Kind', ['road', 'path']], ['cls', 'Class', RCD.classes.map(c => c.cls)], ['material', 'Surface', ['(from the class)'].concat(RCD.materials)], ['name', 'Name', 'text'], ['lanes', 'Lanes', 'number'], ['lot_mode', 'Meets parking lots by', LOTMODE.map(x => x[0])], ['width_m', 'Width m', 'number'], ['smooth', 'Curved', 'check']],
+    s: [['kind', 'Kind', ['road', 'path']], ['cls', 'Class', RCD.classes.map(c => c.cls)], ['material', 'Surface', ['(from the class)'].concat(RCD.materials)], ['name', 'Name', 'text'], ['lanes', 'Lanes', 'number'], ['lot_mode', 'Meets parking lots by', LOTMODE.map(x => x[0])], ['width_m', 'Width m', 'number'], ['smooth', 'Curved', 'check'], ['st_kerbs', 'Kerbs (roads)', 'check'], ['st_sw', 'Sidewalks (roads)', ['auto'].concat(STREET_SIDES.map(x => x[0]))], ['st_swm', 'Sidewalk type', SIDEWALK_MATS.map(x => x[0])], ['st_lt', 'Street lights (roads)', ['auto'].concat(LIGHT_SIDES.map(x => x[0]))]],
     z: [['kind', 'Use', ZKIND.map(x => x[0])], ['inset', 'Set back from the road (m)', 'number'], ['zmat', 'Surface', ['(none)'].concat(RCD.zone_materials || [])]]}[k];
-  const lbl = (f, x) => f === 'cls' ? clsText(x) : f === 'kind' && k === 'z' ? (ZKIND.find(z => z[0] === x) || [0, x])[1] : f === 'lot_mode' ? (LOTMODE.find(z => z[0] === x) || [0, x])[1] : x;
-  const get = (o, f) => f === 'lot_mode' ? (o.lot_mode || 'auto') : f === 'lanes' ? (o.lanes || (RCLS[o.cls] || {}).lanes || 2) : f === 'zmat' ? (o.material || '(none)') : f === 'material' ? (o.material || '(from the class)') : f === 'inset' ? ((o.rules || {}).inset_from_road_m || 0) : f === 'smooth' ? o.smooth !== false : f === 'hand' ? !!o.hand : o[f];
-  const set = (o, f, v) => { if (f === 'lot_mode') { if (v === 'auto') delete o.lot_mode; else o.lot_mode = v; return; } if (f === 'lanes') { setLanes(o, Math.max(1, Math.round(v))); return; } if (f === 'zmat') { if (v === '(none)') delete o.material; else o.material = v; return; }
+  const lbl = (f, x) => (f === 'st_sw' || f === 'st_lt') ? (x === 'auto' ? 'automatic' : (LIGHT_SIDES.find(z => z[0] === x) || [0, x])[1]) : f === 'st_swm' ? (SIDEWALK_MATS.find(z => z[0] === x) || [0, x])[1] : f === 'cls' ? clsText(x) : f === 'kind' && k === 'z' ? (ZKIND.find(z => z[0] === x) || [0, x])[1] : f === 'lot_mode' ? (LOTMODE.find(z => z[0] === x) || [0, x])[1] : x;
+  const get = (o, f) => f === 'st_kerbs' ? !!(o.street ? o.street.kerbs : o.kerbs) : f === 'st_sw' ? (o.street ? o.street.sidewalks || 'none' : 'auto') : f === 'st_lt' ? (o.street ? o.street.lights || 'none' : 'auto') : f === 'st_swm' ? ((o.street || {}).sidewalk_material || 'asphalt_sandy_1') : f === 'lot_mode' ? (o.lot_mode || 'auto') : f === 'lanes' ? (o.lanes || (RCLS[o.cls] || {}).lanes || 2) : f === 'zmat' ? (o.material || '(none)') : f === 'material' ? (o.material || '(from the class)') : f === 'inset' ? ((o.rules || {}).inset_from_road_m || 0) : f === 'smooth' ? o.smooth !== false : f === 'hand' ? !!o.hand : o[f];
+  const set = (o, f, v) => { if (f.startsWith('st_')) { if (o.kind !== 'road') return; const key = {st_kerbs: 'kerbs', st_sw: 'sidewalks', st_lt: 'lights', st_swm: 'sidewalk_material'}[f];
+      if (v === 'auto') { delete o.street; return; } o.street = o.street || {kerbs: !!o.kerbs, sidewalks: 'none', lights: 'none'}; o.street[key] = v; return; }
+    if (f === 'lot_mode') { if (v === 'auto') delete o.lot_mode; else o.lot_mode = v; return; } if (f === 'lanes') { setLanes(o, Math.max(1, Math.round(v))); return; } if (f === 'zmat') { if (v === '(none)') delete o.material; else o.material = v; return; }
     if (f === 'cls') { setCls(o, v); return; } if (f === 'material') { if (v === '(from the class)') delete o.material; else o.material = v; return; } if (f === 'inset') { o.rules = o.rules || {}; o.rules.inset_from_road_m = v; } else { o[f] = v; if (k === 'b' && f !== 'hand') o.hand = true; } };
   h += F.map(([f, lab, t]) => { const vals = objs.map(o => get(o, f)), same = vals.every(v => v === vals[0]), v = same ? vals[0] : ''; let inp;
     if (t === 'check') return `<label class="chk"><input type="checkbox" id="m_${f}" ${same && v ? 'checked' : ''}> ${lab}${same ? '' : ' <span class="mut">(mixed)</span>'}</label>`;

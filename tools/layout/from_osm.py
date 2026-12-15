@@ -23,7 +23,9 @@ sc = scene.new(name, S, [round(min(a[0], b_[0])), round(min(a[1], b_[1])), round
 d = open(os.path.join(bd, name + ".land"), "rb").read(); _, hm, Hg = landio.read_height(d); Hg = Hg.astype(float)
 zat = lambda x, y: float(Hg[min(S, max(0, int(round(y)))), min(S, max(0, int(round(x))))])
 _wm = (cfg.get("river") or {}).get("water_mask") or cfg.get("osm_water_mask")       # a map without a river config: the OSM water (New map › real place)
-Wm = np.load(os.path.join(R, _wm)) if _wm else np.zeros((1, 1), bool)
+try: Wm = np.load(os.path.join(R, _wm)) if _wm else np.zeros((1, 1), bool)
+except ValueError: Wm = np.zeros((1, 1), bool)                              # a mask saved as None by an older editor (a place with no OSM features): no water
+if Wm.ndim != 2: Wm = np.zeros((1, 1), bool)
 RAW = np.load(os.path.join(R, (cfg.get("river") or {}).get("raw_dem", cfg["dem"]))); ZMIN = json.load(open(os.path.join(bd, name + ".build.json")))["zmin_real"]; BASE = cfg["base_height_m"]
 FOOT_PIECE = cfg.get("bridge", {}).get("foot_piece")
 def in_water(x, r): xi, ri = int(round(x)), int(round(r)); return 0 <= ri < Wm.shape[0] and 0 <= xi < Wm.shape[1] and bool(Wm[ri, xi])

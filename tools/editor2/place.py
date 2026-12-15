@@ -20,7 +20,7 @@ R_EARTH = 6378137.0
 DEP = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage"
 NAIP = "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage"
 TERRARIUM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
-OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"]   # public Overpass servers, tried in turn
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
 
 def _get(url, params=None, data=None, timeout=120, tries=2):
@@ -56,15 +56,36 @@ def merc(lat, lon):
     return R_EARTH * math.radians(lon), R_EARTH * math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
 def unmerc(mx, my):
     return math.degrees(2 * math.atan(math.exp(my / R_EARTH)) - math.pi / 2), math.degrees(mx / R_EARTH)
-def frame(lat, lon, C):
-    """C real metres square around (lat, lon)"""
+def frame(lat, lon, C, rot=0.0):
+    """C real metres square around (lat, lon). rot: the compass bearing the map's top faces, degrees clockwise (user, 15 Dec:
+    turn the square on the web map). A turned frame downloads its north-up bounding square (F["box"]) and its results are
+    turned into the map's frame (to_crop, turn_grid, naip)."""
+    rot = float(rot or 0) % 360
+    if abs(rot) > 1e-6 and abs(rot - 360) > 1e-6:
+        t = math.radians(rot); Cb = int(math.ceil(C * (abs(math.cos(t)) + abs(math.sin(t))))) + 4
+        Fb = frame(lat, lon, Cb); mx, my = merc(lat, lon)
+        return dict(Fb, size=int(C), rot=rot, cx_m=mx, cy_m=my, box=Fb)
     sl = math.sin(math.radians(lat)); Nr = R_EARTH / math.sqrt(1 - 0.00669438 * sl * sl)          # WGS84 prime-vertical radius:
     k = R_EARTH / (Nr * math.cos(math.radians(lat))); mx, my = merc(lat, lon)                        # one ground metre east-west, exactly
     w, n = mx - C / 2 * k, my + C / 2 * k
     s_, w_ = unmerc(w, n - C * k); n_, e_ = unmerc(w + C * k, n)
     return dict(lat=lat, lon=lon, size=int(C), k=k, west_m=w, north_m=n, bbox_merc=[w, n - C * k, w + C * k, n], south=s_, west=w_, north=n_, east=e_)
 def to_crop(F, lat, lon):
-    mx, my = merc(lat, lon); return (mx - F["west_m"]) / F["k"], (F["north_m"] - my) / F["k"]
+    mx, my = merc(lat, lon)
+    if not F.get("rot"): return (mx - F["west_m"]) / F["k"], (F["north_m"] - my) / F["k"]
+    t = math.radians(F["rot"]); c, s = math.cos(t), math.sin(t)
+    dx, dy = (mx - F["cx_m"]) / F["k"], (my - F["cy_m"]) / F["k"]            # ground metres east and north of the centre
+    return F["size"] / 2 + dx * c - dy * s, F["size"] / 2 - (dx * s + dy * c)
+def turn_grid(Ab, F, order=1):
+    """a grid of the north-up box (F["box"], 1 m cells) as the turned map's C x C grid (row 0 = the map's top)"""
+    from scipy import ndimage
+    C, Cb = F["size"], Ab.shape[0]; t = math.radians(F["rot"]); c, s = math.cos(t), math.sin(t)
+    out = np.empty((C, C), np.float32); xm = np.arange(C) + 0.5 - C / 2
+    for r0 in range(0, C, 256):                                              # in bands: a 5,000 m frame would need GBs at once
+        ym = C / 2 - (np.arange(r0, min(C, r0 + 256)) + 0.5); X, Y = np.meshgrid(xm, ym)
+        dx = c * X + s * Y; dy = -s * X + c * Y
+        out[r0:r0 + len(ym)] = ndimage.map_coordinates(Ab, [Cb / 2 - dy - 0.5, Cb / 2 + dx - 0.5], order=order, mode="nearest")
+    return out
 
 # ---------- heights ----------
 def _tiff(b):
@@ -115,6 +136,9 @@ def terrarium_heights(F, say=print, z=13):
     return ndimage.gaussian_filter(a, 8.0)            # the source is 10-30 m cells: smoothed so its facets do not show as steps
 def heights(F, say=print):
     """(array C x C metres, source text)"""
+    if F.get("rot"):
+        A, src = heights(F["box"], say); say(f"heights: turned {F['rot']:g} degrees")
+        return turn_grid(A, F), src
     if dep_check(F["lat"], F["lon"]):
         A = dep_heights(F, say)
         if np.isfinite(A).mean() > 0.95: return A, "USGS 3DEP (US elevation, 1 m lidar where available)"
@@ -126,14 +150,22 @@ KEEP = ("building", "highway", "amenity", "landuse", "natural", "leisure", "rail
 TAGS = ("name", "lanes", "width", "building:levels", "height", "layer", "bridge", "tunnel", "surface", "service")
 def osm(F, margin=0.08, say=print):
     """OSM XML of the frame (and a margin), from Overpass"""
+    F = F.get("box") or F
     dy, dx = (F["north"] - F["south"]) * margin, (F["east"] - F["west"]) * margin
     bb = f"{F['south'] - dy:.6f},{F['west'] - dx:.6f},{F['north'] + dy:.6f},{F['east'] + dx:.6f}"
     q = f'[out:xml][timeout:240];(way({bb});relation["type"="multipolygon"]({bb}););(._;>;);out body;'
     err = None
     for u in OVERPASS:
-        try: say(f"OpenStreetMap: asking {urllib.parse.urlsplit(u).netloc}"); return _get(u, data=urllib.parse.urlencode(dict(data=q)).encode(), timeout=300)
-        except Exception as e: err = e
-    raise RuntimeError(f"OpenStreetMap could not be reached: {err}")
+        try:
+            say(f"OpenStreetMap: asking {urllib.parse.urlsplit(u).netloc}"); x = _get(u, data=urllib.parse.urlencode(dict(data=q)).encode(), timeout=300)
+        except Exception as e: err = e; continue
+        bad = None                                                           # a server in trouble answers "OK" with no data (15 Dec):
+        if not re.search(rb"<osm[\s>]", x[:2000]): bad = "not OpenStreetMap data"          # an HTML error page ("OSM3S Response")
+        m = re.search(rb"(?:<remark>|</strong>:)\s*(runtime error.*?)\s*(?:</remark>|</p>)", x, re.S | re.I)   # or an error remark
+        if m: bad = re.sub(r"\s+", " ", m.group(1).decode("utf-8", "replace"))[:160]
+        if bad: err = f"{urllib.parse.urlsplit(u).netloc}: {bad}"; say(f"OpenStreetMap: {err}; trying the next server"); continue
+        return x
+    raise RuntimeError(f"OpenStreetMap did not send the map data ({err}). Its servers are often busy: try again in a few minutes.")
 def osm_features(xml, F, scale):
     """OSM XML -> features in the map's frame (crop metres x scale: game metres from the west and north edges), the same
     layout as tools/osm_features.py writes, so from_osm.py and osm_buildings.py read it unchanged"""
@@ -166,9 +198,14 @@ def naip_check(lat, lon):
     except Exception: return False
 def naip(F, say=print, max_px=4000):
     """the frame's NAIP photo (JPEG bytes, up to max_px square)"""
-    px = min(max_px, F["size"]); say(f"aerial photo: USGS NAIP, {px} x {px} px")
-    b = _arcgis(NAIP, F, (px, px), fmt="jpg", extra=dict(compressionQuality=85))
-    im = Image.open(io.BytesIO(b)).convert("RGB"); a = np.asarray(im, np.float32)
+    B = F.get("box") or F; px = min(max_px, B["size"]); say(f"aerial photo: USGS NAIP, {px} x {px} px")
+    b = _arcgis(NAIP, B, (px, px), fmt="jpg", extra=dict(compressionQuality=85))
+    im = Image.open(io.BytesIO(b)).convert("RGB")
+    if F.get("rot"):                                                         # turned into the map's frame: output pixel -> box pixel
+        C, Cb = F["size"], B["size"]; po = min(max_px, C); sb, so = px / Cb, po / C; t = math.radians(F["rot"]); c, s = math.cos(t), math.sin(t)
+        A_ = (sb * c / so, -sb * s / so, sb * (Cb / 2 - c * C / 2 + s * C / 2), sb * s / so, sb * c / so, sb * (Cb / 2 - s * C / 2 - c * C / 2))
+        im = im.transform((po, po), Image.AFFINE, A_, resample=Image.BILINEAR); say(f"aerial photo: turned {F['rot']:g} degrees")
+    a = np.asarray(im, np.float32)
     if a.std() < 4: raise RuntimeError("NAIP has no photo here")
     out = io.BytesIO(); im.save(out, "JPEG", quality=88); return out.getvalue(), im.size
 

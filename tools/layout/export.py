@@ -46,6 +46,7 @@ def raster(geoms):
             for h in p.interiors: dr.polygon([(x * SS, y * SS) for x, y in h.coords], fill=0)
     a = np.asarray(im, np.float32) / 255; del im
     return a.reshape(S * 2, SS // 2, S * 2, SS // 2).mean((1, 3))   # -> 2 cells per metre, rows = game y (south first)
+import street; street.apply(sc, say)                                  # roads with their own street settings: sidewalks, lights, kerbs (street.py)
 for p in sc["spines"]:                                                 # curves: the same Catmull-Rom the editor draws
     if p["kind"] in ("road", "path") and len(p["pts"]) >= 2: p["pts"] = scene.sample(p["pts"], p.get("smooth", True), hd=p.get("hd"))
 road_g = [LineString(p["pts"]).buffer(p["width_m"] / 2, cap_style=1, join_style=1) for p in sc["spines"] if p["kind"] == "road" and len(p["pts"]) >= 2]
@@ -66,7 +67,9 @@ for lid_, lst_ in LR.items():
         if m in ("through", "driveway"): NOMARK.setdefault(sc["spines"][i]["id"], []).append(LOTPOLY[lid_])
 from collections import Counter as _C
 say("lots and roads:", dict(_C(m + ("/" + sb if sb else "") for v in LR.values() for _, m, sb in v)), f"over {len(LR)} lots")
-def material(p):
+RMAT = cfg.get("road_materials") or {}                                     # the biome's surfaces (snow, wet, damaged asphalt; 15 Dec)
+def material(p): return RMAT.get(_material(p), _material(p))
+def _material(p):
     if p.get("material"): return p["material"]
     c = CLS.get(p.get("cls"))
     if c: return c["material"]
@@ -236,7 +239,7 @@ for j in range(len(src)):
 _inv = 1 - cover                                                      # in place, one layer at a time (memory)
 for i_ in range(len(Wl)): Wl[i_] = (Wl[i_] * _inv).astype(np.float16)
 Wl = Wl + vec; del _inv
-layers = cfg["layers"] + ["textures/tiles/" + k[1] for k in order] + ["textures/tiles/" + m for m in zorder] + [cfg.get("lot_layer", "textures/tiles/" + RC.get("parking", {}).get("lot_material", "parking_2"))] + ([cfg.get("guide_layer", "textures/tiles/rubble_6_red")] if HAS_GUIDE else [])
+layers = cfg["layers"] + ["textures/tiles/" + k[1] for k in order] + ["textures/tiles/" + m for m in zorder] + [cfg.get("lot_layer", "textures/tiles/" + RMAT.get(RC.get("parking", {}).get("lot_material", "parking_2"), RC.get("parking", {}).get("lot_material", "parking_2")))] + ([cfg.get("guide_layer", "textures/tiles/rubble_6_red")] if HAS_GUIDE else [])
 del vec, src, a; gc.collect()                                     # normalise layer by layer (a float stack of 15 layers ran out of memory)
 tot = np.zeros(Wl[0].shape, np.float32)
 for w in Wl: tot += w

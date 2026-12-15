@@ -76,6 +76,7 @@ function render() { const W = cv.width = cv.clientWidth, H = cv.height = cv.clie
     for (const s of L.spines.filter(s => s.pts.length >= 2 && s.kind !== 'bridge').sort((a, b) => rk(a) - rk(b))) { P(curveOf(s).pts); ctx.lineWidth = Math.max(1, s.width_m * z);
       ctx.strokeStyle = isSel('s', s.id) ? '#4fc3f7cc' : (MATCOL[matOf(s)] || '#505459') + 'e6'; ctx.stroke(); }
     for (const s of L.spines) { if (s.kind !== 'bridge' || s.pts.length < 2) continue; drawBridge(s, P); }
+    drawStreets(L, P, z);
     if (S.roadPreview) drawRoadPreview(S.roadPreview, P);
     if (S.layers.guide) { ctx.strokeStyle = '#ff4040'; ctx.lineWidth = 1; for (const g of D.guide) { P(g); ctx.closePath(); ctx.stroke(); } }
     const vb = [S.cam.x - W / 2 / z - 30, S.cam.y - H / 2 / z - 30, S.cam.x + W / 2 / z + 30, S.cam.y + H / 2 / z + 30], inView = b => b.x > vb[0] && b.x < vb[2] && b.y > vb[1] && b.y < vb[3];
@@ -393,3 +394,25 @@ window.addEventListener('keydown', e => { if (e.key === 'Shift') S.shiftHeld = t
 window.addEventListener('blur', () => panKeys.clear());
 window.addEventListener('resize', render);
 window.addEventListener('beforeunload', e => { if (S.dirty) { saveLayout(true); e.preventDefault(); e.returnValue = ''; } });
+
+// ---------- a road's street settings drawn (tools/layout/street.py makes them at export): sidewalks, kerbs, lights; the selected road's direction ----------
+function drawStreets(L, P, z) { const SD = {left: [1], right: [-1], both: [1, -1]};
+  for (const s of L.spines) { if (s.kind !== 'road' || s.pts.length < 2) continue; const sel = isSel('s', s.id), st = s.street; if (!st && !sel) continue;
+    const c = curveOf(s).pts, hw = s.width_m / 2;
+    const off = d => c.map((p, i) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(c.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [p[0] - dy / l * d, p[1] + dx / l * d]; });
+    if (st) { const w = st.sidewalk_width_m ?? 1.5, g = st.sidewalk_gap_m ?? 2, sw = SD[st.sidewalks] || [];
+      for (const sd of sw) { P(off(sd * (hw + g + w / 2))); ctx.lineWidth = Math.max(1, w * z); ctx.strokeStyle = '#c9c2adcc'; ctx.stroke(); }
+      if (st.kerbs) for (const sd of [1, -1]) { P(off(sd * hw)); ctx.lineWidth = Math.max(1, 0.3 * z); ctx.strokeStyle = '#f0f0f0cc'; ctx.stroke(); }
+      const step = Math.max(10, st.light_step_m || 35), cum = [0]; for (let i = 1; i < c.length; i++) cum.push(cum[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]));
+      const len = cum[cum.length - 1];
+      const runs = st.lights === 'staggered' ? [[1, 0, 2 * step], [-1, step, 2 * step]] : (SD[st.lights] || []).map(sd => [sd, 0, step]);   // [side, start, every]
+      for (const [sd, start, every] of runs) { const lo = sw.includes(sd) ? hw + (g >= 1.2 ? g / 2 : g + w + 0.6) : hw + 1.5;
+        for (let d = Math.min(step / 2, Math.max(3, len / 2)) + start, i = 1; d < len - 2; d += every) { while (i < c.length - 1 && cum[i] < d) i++;
+          const a = c[i - 1], b = c[i], t = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+          const x = a[0] + dx * t - dy / l * sd * lo, y = a[1] + dy * t + dx / l * sd * lo, q = W2S(x, y);
+          ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(2.5, 1.2 * z), 0, 7); ctx.fillStyle = '#ffd54f'; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = '#5d4a00'; ctx.stroke(); } } }
+    if (sel && c.length > 1) { const cum = [0]; for (let i = 1; i < c.length; i++) cum.push(cum[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]));   // which way is left: an arrow along the road
+      const half = cum[cum.length - 1] / 2; let i = 1; while (i < c.length - 1 && cum[i] < half) i++;
+      const a = c[i - 1], b = c[i], t = (half - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1), m = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+      const k = Math.max(4, hw * 0.8), tip = W2S(m[0] + u[0] * k, m[1] + u[1] * k), l1 = W2S(m[0] - u[0] * k - u[1] * k * 0.7, m[1] - u[1] * k + u[0] * k * 0.7), r1 = W2S(m[0] - u[0] * k + u[1] * k * 0.7, m[1] - u[1] * k - u[0] * k * 0.7);
+      ctx.beginPath(); ctx.moveTo(tip[0], tip[1]); ctx.lineTo(l1[0], l1[1]); ctx.lineTo(r1[0], r1[1]); ctx.closePath(); ctx.fillStyle = '#ffffffdd'; ctx.fill(); ctx.strokeStyle = '#0b3d5c'; ctx.lineWidth = 1.5; ctx.stroke(); } } }

@@ -552,8 +552,9 @@ def export_plan(root, layout, P, opts):
     steps.append(lambda: write_lighting(_P(root), out, name))
     FOL = (json.load(open(layout, encoding="utf-8")).get("foliage") or {}); FD = FOL.get("default") or {}
     tiles = bool(C.get("ground_mix")) or bool(FD.get("grass_tiles"))          # grass on the grass ground (stock rule), else only foliage areas
-    if tiles or FOL.get("areas") or (FD.get("preset") or "auto") != "auto":
-        steps.append(["tools/layout/grass.py", out, name, "--layout", layout] + ([] if tiles else ["--no-tiles"]))
+    if C.get("grass") is not False and (tiles or FOL.get("areas") or (FD.get("preset") or "auto") != "auto"):     # a biome without grass (snow, chalk): none
+        gt_ = os.path.join(MB, C["grass_types"]) if C.get("grass_types") else None
+        steps.append(["tools/layout/grass.py", out, name, "--layout", layout] + ([] if tiles else ["--no-tiles"]) + (["--types", gt_] if gt_ and os.path.exists(gt_) else []))
     G = gameplay_get(root, P); CF = {c["id"]: c for c in G.get("configs", [])}; cust = os.path.join(root, "minimap_custom.png")
     for cid in sel:                                                  # one file set per configuration (stem), on the same terrain
         c = CF[cid]
@@ -1032,6 +1033,59 @@ BIOMES = {   # the stock look a new map starts from: ground tiles, lighting and 
                       stock_lighting="tools/data/biomes/temperate", template_sws=None),
     "desert": dict(label="Desert (from Los Alamos / 4th_mission)", layers=["textures/tiles/santa_fe_soil_grass_1", "textures/tiles/santa_fe_soil_2", "textures/tiles/santa_fe_soil_rocks_1", "textures/tiles/rocks_6"],
                    stock_lighting="tools/data/biomes/desert", template_sws=None)}
+# more biomes (user, 15 Dec 11:06): from an audit of all 139 stock maps (📄6.2a 15 Dec 11:40). layers = [flat, low ground, slopes,
+# cliffs] as the source map uses them; every tile, sky and plant is in the base game. road_materials swap the road and lot surfaces
+# (export.py, make_terrain.py); decor = the source map's own trees and bushes (decorate.py).
+_T = lambda *n: ["textures/tiles/" + x for x in n]
+_WET = {"asphalt_1_bright": "asphalt_1_wet", "asphalt_1": "asphalt_1_wet_2", "road_gravel_1": "soil_gravel_1_wet", "parking_2": "parking_2_wet", "asphalt_sandy_1": "asphalt_1_dirt_wet"}
+_BROADLEAF = [["big_tree_3", 2], ["big_tree_4", 2], ["big_tree_1", 2], ["big_tree_2", 2], ["big_tree_5", 1.5]]
+BIOMES.update({
+    "winter": dict(label="Winter snow (from the Canada missions)", layers=_T("_snw_cld_snow_01", "_snw_cld_snow_02", "_snw_cld_soil_04_snow", "_snw_hill_01_snow"),
+                   stock_lighting="tools/data/biomes/winter", template_sws=None, grass=False,
+                   road_materials={"asphalt_1_bright": "_snw_cld_asphalt_01", "asphalt_1": "_snw_cld_asphalt_01b", "road_gravel_1": "_snw_cld_soil_01",
+                                   "parking_2": "_snw_cld_asphalt_02", "asphalt_sandy_1": "_snw_cld_asphalt_01a"},
+                   decor=dict(trees_main=[["tree5_winter", 3], ["tree1_winter", 2], ["tree8v2_winter", 2], ["tree4_winter", 2], ["tree7v2_winter", 1.5], ["tree9_winter", 1], ["tree6v2_winter", 1]],
+                              trees_near_houses=[["tm_lincoln_naked_tree_6", 1], ["tm_lincoln_naked_tree_8", 1], ["tm_lincoln_naked_tree_10", 1]],
+                              bushes=[["tm_naked_bush_2", 2], ["tm_naked_bush_1", 1]])),
+    "autumn": dict(label="Autumn, wet (from skirmish_dlc_6)", layers=_T("soil_grass_3b_fall_wet", "soil_grass_2a_fall_wet", "soil_forest_02_fall_wet", "stone_1st"),
+                   stock_lighting="tools/data/biomes/autumn", template_sws=None, road_materials=_WET,
+                   decor=dict(trees_main=_BROADLEAF, trees_near_houses=_BROADLEAF,
+                              bushes=[["tm_bush_3_ds_sm", 2], ["tm_bush_3_ds_sm_v2", 2], ["tm_bush_4_ds_sm", 2], ["tm_bush_4_ds_sm_v2", 2], ["tm_bush_3_ds", 1.5], ["bush_4", 1], ["bush_3", 1], ["bush_5", 1]])),
+    "rainy": dict(label="Rainy (from the 7th mission)", layers=_T("soil_grass_1a_wet", "soil_grass_2a_wet", "soil_gravel_1_wet", "rocks_6"),
+                  stock_lighting="tools/data/biomes/rainy", template_sws=None, road_materials=_WET),
+    "burnt": dict(label="Burnt forest (from the 10th mission)", layers=_T("burnt_groundforest_1", "soil_11_10th", "rocks_3_10th", "hill_soil_5_10th"),
+                  stock_lighting="tools/data/biomes/burnt", template_sws=None, road_materials={"asphalt_1_bright": "asphalt_1"},
+                  decor=dict(trees_main=[["burnt_pine_2", 3], ["burnt_pine_6", 2.5], ["burnt_pine_3", 1.5], ["burnt_pine_5", 1.5], ["burnt_pine_1", 1], ["burnt_pine_4", 1], ["burnt_pine_7", 0.5]],
+                             trees_near_houses=[["burnt_pine_2", 1], ["burnt_pine_6", 1], ["burnt_pine_3", 1]],
+                             bushes=[["burnt_bush", 2], ["burnt_bush_2", 1], ["burnt_bush_3", 1], ["bush_1", 1]])),
+    "grassland": dict(label="Grassland (from sk_map01)", layers=_T("soil_grass_2", "santa_fe_soil_grass_4_dark", "santa_fe_soil_grass_6", "rocks_3"),
+                      stock_lighting="tools/data/biomes/grassland", template_sws=None,
+                      decor=dict(trees_main=[["tree2", 2], ["tree4", 2], ["tree1", 2], ["tree3", 1], ["tree5", 1]],
+                                 bushes=[["bush_1_1", 2], ["bush_3", 2], ["bush_6", 2], ["bush_5", 2], ["bush_4", 2], ["big_bush_1", 1], ["bush_1", 1]])),
+    "chalk": dict(label="Chalk hills (from the 2nd mission)", layers=_T("soil_11", "soil_1", "rocks_2", "cliff_1"),
+                  stock_lighting="tools/data/biomes/chalk", template_sws=None, grass=False),
+    "green_hills": dict(label="Green hills (from the 1st mission)", layers=_T("grass_1_2", "grass_soil_15", "stone_1st", "grass_rocks_4"),
+                        stock_lighting="tools/data/biomes/green_hills", template_sws=None,
+                        decor=dict(trees_main=[["tree2", 3], ["tree1", 3], ["tree3", 2.5], ["tree4", 2], ["tree5", 1]],
+                                   bushes=[["bush_yellow2", 2], ["bush_yellow4", 2], ["bush_yellow3", 2], ["bush_yellow", 2], ["big_bush_2", 1]])),
+    "scorched": dict(label="Scorched war zone (from the Legion finale)", layers=_T("gravi", "soil_scorched_3", "soil_scorched_2", "rocks_3"),
+                     stock_lighting="tools/data/biomes/scorched", template_sws=None,
+                     road_materials={"asphalt_1_bright": "asphalt_1_damaged", "asphalt_1": "asphalt_1_damaged", "parking_2": "asphalt_1_damaged_dark"},
+                     decor=dict(trees_main=[["tm_lincoln_naked_tree_7", 3], ["tm_lincoln_naked_tree_3", 2], ["tm_lincoln_naked_tree_6", 2], ["tm_lincoln_naked_tree_8", 1.5], ["tm_lincoln_naked_tree_5", 1]],
+                                trees_near_houses=[["tm_lincoln_naked_tree_7", 1], ["tm_lincoln_naked_tree_6", 1]],
+                                bushes=[["burnt_bush", 3], ["burnt_bush_2", 2], ["burnt_bush_3", 2], ["burnt_bush_4", 1], ["tm_naked_bush_1", 1]]))})
+def biome_cfg(B):
+    """a biome's map settings beyond its ground: road and lot surfaces, plants"""
+    out = {}; rm = B.get("road_materials") or {}
+    if rm:
+        out["road_materials"] = rm
+        for k, d in (("road_layer", "asphalt_1"), ("dirt_layer", "road_gravel_1")):   # the terrain build's own road paint (export maps lots itself)
+            if d in rm: out[k] = "textures/tiles/" + rm[d]
+    if B.get("decor"): out["decor"] = B["decor"]
+    gt = os.path.join(MB, B["stock_lighting"] + ".grass_types.json")             # the source map's own grass kinds
+    if B.get("grass") is False: out["grass"] = False
+    elif os.path.exists(gt): out["grass_types"] = paths.rel(gt)
+    return out
 def biomes(): return {k: v["label"] for k, v in BIOMES.items() if os.path.exists(os.path.join(MB, v["stock_lighting"] + ".lighting"))}
 def stock_maps():
     """the game's own maps, read from the user's install (gamepak.py; Preferences finds the game)"""
@@ -1131,7 +1185,7 @@ def _place():
     import place, importlib; return importlib.reload(place)
 def place_find(q): return _place().find(q)
 def place_check(lat, lon): return _place().check(float(lat), float(lon))
-def new_from_place(work, title, game_name, lat, lon, size, scale, play, biome, roads=True, buildings=True, photos=True):
+def new_from_place(work, title, game_name, lat, lon, size, scale, play, biome, roads=True, buildings=True, photos=True, rot=0.0):
     """play: [x0, y0, x1, y1] fractions of the map square (y down = north at the top). Returns (folder, steps): the downloads
     run as job steps (their progress shows in the log), then the terrain build, roads, buildings and the editor."""
     import numpy as np
@@ -1143,7 +1197,7 @@ def new_from_place(work, title, game_name, lat, lon, size, scale, play, biome, r
     if os.path.exists(os.path.join(work, folder)): raise ValueError(f"A project folder {folder} already exists: choose another name.")
     x0, y0, x1, y1 = [float(v) for v in play]
     if not (0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1) or (x1 - x0) * size < 200 or (y1 - y0) * size < 200: raise ValueError("Draw a play area of at least 200 m inside the map.")
-    PL = _place(); C = int(math.ceil(size / scale)); F = PL.frame(float(lat), float(lon), C)
+    PL = _place(); C = int(math.ceil(size / scale)); F = PL.frame(float(lat), float(lon), C, float(rot or 0))
     tmp = os.path.join(work, "_downloads", folder); os.makedirs(tmp, exist_ok=True)
     short = folder[:12]; root = os.path.join(work, folder); cfgp = os.path.join(root, short + "_map.json"); lay = os.path.join(root, short + "_layout.json")
     say = lambda m: print(m, flush=True)
@@ -1168,10 +1222,11 @@ def new_from_place(work, title, game_name, lat, lon, size, scale, play, biome, r
         A = np.load(os.path.join(tmp, "real.npy")); N = size + 1
         Z = ndimage.zoom(A, N / A.shape[0], order=1)[:N, :N] * scale            # plan and heights scaled alike (📄5.2c phase A)
         feats = json.load(open(os.path.join(tmp, "osm.json")))["features"] if os.path.exists(os.path.join(tmp, "osm.json")) else None
-        water = _osm_water(feats, size) if feats else None; wm = _water_mask(feats, size) if feats else None     # before the folder exists: a failure leaves nothing half made
+        water = _osm_water(feats, size) if feats else None; wm = _water_mask(feats or [], size)     # before the folder exists: a failure leaves nothing half made
+        # (wm always an array: a place with no OpenStreetMap features saved None, and from_osm.py could not load it; user, 15 Dec)
         fo, _ = _new_map(work, title, game_name, Z.astype(np.float64), size, [x0, y0, x1, y1], biome, [], f"real place {float(lat):.5f}, {float(lon):.5f}")
         P2 = json.load(open(os.path.join(root, "project.json"), encoding="utf-8")); fr = json.load(open(os.path.join(tmp, "frame.json")))
-        P2.update(place=dict(lat=float(lat), lon=float(lon), scale=scale, real_size_m=C, heights=fr.get("heights")))
+        P2.update(place=dict(lat=float(lat), lon=float(lon), scale=scale, real_size_m=C, heights=fr.get("heights"), rot=float(rot or 0) % 360))
         L = json.load(open(lay, encoding="utf-8"))
         if os.path.exists(os.path.join(tmp, "osm.json")):
             shutil.copyfile(os.path.join(tmp, "osm.json"), os.path.join(root, short + "_osm.json")); P2["osm"] = short + "_osm.json"
@@ -1691,6 +1746,7 @@ def _new_map(work, title, game_name, Z, size, play, biome, blds, source, spines=
                road_mask=R_(os.path.join(root, "zero.npy")), buildings=R_(os.path.join(root, "buildings_empty.json")), guide_outlines=[], paint_guide=False,
                _why="made by the map editor's New map from " + source + " (📄5.2f); biome " + biome)
     if os.path.exists(bd): cfg["bridge"] = json.load(open(bd, encoding="utf-8"))
+    cfg.update(biome_cfg(B))
     short = folder[:12]; cfgp = os.path.join(root, short + "_map.json"); json.dump(cfg, open(cfgp, "w", encoding="utf-8"), indent=1)
     play_g = [round(x0 * size, 1), round((1 - y1) * size, 1), round(x1 * size, 1), round((1 - y0) * size, 1)]
     lay = os.path.join(root, short + "_layout.json")

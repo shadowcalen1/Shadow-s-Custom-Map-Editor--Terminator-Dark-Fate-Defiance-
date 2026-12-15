@@ -11,7 +11,8 @@ import landio, grassio
 
 a = [x for x in sys.argv[1:] if not x.startswith("--")]; build, name = a[:2]
 seed = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 5
-ref = sys.argv[sys.argv.index("--ref") + 1] if "--ref" in sys.argv else None   # default: tools/data/grass_types.json (from 5th_mission.grass, make_data.py)
+ref = sys.argv[sys.argv.index("--ref") + 1] if "--ref" in sys.argv else None
+types_json = sys.argv[sys.argv.index("--types") + 1] if "--types" in sys.argv else None   # a biome's grass kinds (tools/data/biomes/<biome>.grass_types.json)   # default: tools/data/grass_types.json (from 5th_mission.grass, make_data.py)
 d = open(os.path.join(build, name + ".land"), "rb").read()
 size, hm, H = landio.read_height(d); H = H.astype(np.float64); N = H.shape[0]; c = size / (N - 1); S = int(size)
 t = d.find(b"TMSK"); ms, gl = struct.unpack_from("<II", d, t + 4); ng, nl = gl >> 8, gl & 255; p = t + 13; G = []
@@ -19,7 +20,7 @@ for _ in range(ng):
     n = struct.unpack_from("<I", d, p)[0]; G.append(np.frombuffer(zlib.decompress(d[p + 4:p + 4 + n]), np.uint8).reshape(ms, ms, 4)); p += 4 + n
 l = d.find(b"LAYR"); cnt = struct.unpack_from("<I", d, l + 5)[0]; q = l + 9; names = []
 for _ in range(cnt): e = d.index(b"\0", q); names.append(d[q:e].decode()); q = e + 1 + 13
-gi = [i for i, nm in enumerate(names) if nm.split("/")[-1].startswith(("santa_fe_soil_grass", "soil_grass"))]   # ground grass tiles only (not a pitch zone); soil_grass: the temperate biome
+gi = [i for i, nm in enumerate(names) if nm.split("/")[-1].startswith(("santa_fe_soil_grass", "soil_grass", "grass_1_", "grass_soil_"))]   # ground grass tiles only (not a pitch zone); soil_grass: the temperate biome
 pv = [i for i, nm in enumerate(names) if any(w in nm.split("/")[-1] for w in ("asphalt", "parking", "road", "concrete", "purple_surface", "tiles_")) and "sandy" not in nm]
 W = np.zeros((ms, ms), np.float32); PV = np.zeros((ms, ms), np.float32)
 for i in gi: W += G[i // 4][:, :, i % 4]
@@ -69,7 +70,7 @@ if ref:
     types = collections.Counter(T.tolist()); tl = list(types); pr = np.array([types[t_] for t_ in tl], float); pr /= pr.sum()
     st = {t_: (A[T == t_, 6].mean(), A[T == t_, 6].std(), A[T == t_, 7].mean(), A[T == t_, 7].std()) for t_ in tl}
 else:
-    GT = json.load(open(os.path.join(os.path.dirname(HERE), "data", "grass_types.json")))["types"]
+    GT = json.load(open(types_json or os.path.join(os.path.dirname(HERE), "data", "grass_types.json")))["types"]
     tl = [g_["type"] for g_ in GT]; pr = np.array([g_["share"] for g_ in GT], float); pr /= pr.sum()
     st = {g_["type"]: (g_["m1"], g_["s1"], g_["m2"], g_["s2"]) for g_ in GT}
 rng = np.random.default_rng(seed)

@@ -254,7 +254,8 @@ def pfar(x, y, r=2.5):
 for s in L["spines"]:
     if s["kind"] != "road" or s["id"] not in curves: continue
     ln = LineString(curves[s["id"]]); hw = s["width_m"] / 2; cls = s.get("cls")
-    if cls in ("primary", "secondary", "tertiary"):               # street lights: every 35 m, sides alternating, arm over the road
+    if s.get("street"): step = None                                    # its own street settings place its lights at export (street.py): no poles either
+    elif cls in ("primary", "secondary", "tertiary"):               # street lights: every 35 m, sides alternating, arm over the road
         step, typ, off, kind = 35.0, "street_light_7b", hw + 1.5, "light"
     elif cls in ("residential", "unclassified", "service"):        # power poles: one side, every 40 m
         step, typ, off, kind = 40.0, rng.choice(["power_pole_4", "power_pole_3"]), hw + (1.0 if s.get("kerbs") else 2.5), "pole"   # in the verge where there are sidewalks
